@@ -1,0 +1,47 @@
+---
+// Sunday: when and where, the order of worship, the Lord's Table, the children, and a word to whoever does not believe yet.
+import Page from '../layouts/Page.astro';
+import Top from '../components/Top.astro';
+import Photo from '../../kit/Photo.astro';
+import { clock, lines } from '../../kit/church.mjs';
+import { order, school, worship } from '../facts.js';
+---
+<Page title="Sundays" description="A visit to Faith Alone Church, a test church: the times, the order of worship, the Lord’s Supper, and what there is for children.">
+  <Top name="meal" at="30% 58%" title="Sundays" ref="Psalm 100:4">Enter His gates with thanksgiving and His courts with praise; give thanks to Him and bless His name.</Top>
+
+  <section class="when">
+    <p>Sunday is the day Christ rose from the dead. On it the whole church comes together to thank God and to worship him, and visitors are welcome.</p>
+    <dl><div><dt>{clock(school.time)}</dt><dd>{school.name}<span>{school.note}</span></dd></div><div><dt>{clock(worship.time)}</dt><dd>{worship.name}<span>{lines().join(', ')}</span></dd></div></dl>
+  </section>
+
+  <section class="order">
+    <h2>What we do, and in what order</h2>
+    <ol>{order.map((o) => <li><h3>{o.name}</h3><p>{o.says}</p></li>)}</ol>
+  </section>
+
+  <section class="split">
+    <Photo src="lords-supper.webp" alt="Elders taking the bread along the pews while the pastor stands behind the table" sizes="(min-width: 56rem) 60vw, 140vw" style="--at: 50%" />
+    <div class="words"><h2>Bread and cup</h2><p class="verse">For as often as you eat this bread and drink this cup, you proclaim the Lord’s death until He comes. <span>1 Corinthians 11:26</span></p><p>We come to the Lord’s Table every Lord’s Day.</p></div>
+  </section>
+
+  <section class="split turned">
+    <Photo src="childrens-class.webp" alt="A teacher reading the Bible to a class of children" sizes="(min-width: 56rem) 60vw, 140vw" style="--at: 22%" />
+    <div class="words"><h2>Your children</h2><p>At {clock(school.time)} there are classes for children, youth and adults. The children learn the whole Bible, and the catechism alongside it.</p><p>In worship they sit with their parents. They are part of the church, and a little noise is no trouble.</p></div>
+  </section>
+
+  <section class="asking"><h2>If you are not a Christian</h2><div><p>Come and listen. Whether you have followed Christ for many years or have only begun to ask who he is, you are welcome to worship with us.</p><p class="ways"><a class="button" href="/what-we-believe/">Read what we believe</a> <a href="/sermons/">Hear a sermon first</a></p></div></section>
+</Page>
+<style>
+  .when, .order, .asking { padding: 1.5rem var(--edge) 2.5rem; } .when > p { font-size: 1.4rem; line-height: 1.42; }
+  dl { margin: 1.4rem 0 0; } dl div { display: grid; grid-template-columns: 5.6rem 1fr; align-items: baseline; border-top: 1px solid var(--line); padding: 0.6rem 0; } dt { font-size: 1.8rem; line-height: 1.1; } dd { margin: 0; } dd span { display: block; color: var(--quiet); }
+  h2 { font-size: clamp(2.3rem, 4vw, 3.2rem); }
+  .order { background: var(--mist); padding-block: 2.6rem; } ol { list-style: none; margin: 0; padding: 0; } li { border-top: 1px solid #b9c9cb; padding: 0.9rem 0; } h3 { font-size: 1.55rem; font-weight: 600; margin: 0; } li p { margin: 0; }
+  .split :global(img) { display: block; width: 100%; height: 100%; aspect-ratio: 6 / 5; object-fit: cover; object-position: var(--at) 60%; } .words { padding: 2.4rem var(--edge) 2.6rem; }
+  .verse { font-size: 1.6rem; line-height: 1.3; font-style: italic; } .verse span { font-style: normal; font-size: 1.25rem; color: var(--quiet); white-space: nowrap; }
+  .asking { padding-block: 2.6rem 3.5rem; } .asking p { font-size: 1.4rem; line-height: 1.42; } .ways { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; margin: 0; }
+  @media (min-width: 56rem) {
+    .when, .order, .asking { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; padding-block: 2.5rem 5rem; } dl { margin: 0; } .order { padding-block: 5rem; } .asking { padding-block: 5rem; } .asking h2 { margin: 0; }
+    li { display: grid; grid-template-columns: 15rem 1fr; gap: 1.5rem; align-items: baseline; }
+    .split { display: grid; grid-template-columns: 1.25fr 1fr; } .words { align-self: center; padding: 4rem var(--edge) 4rem 3.5rem; } .turned { grid-template-columns: 1fr 1.25fr; } .turned .words { order: -1; padding: 4rem 3.5rem 4rem var(--edge); }
+  }
+</style>

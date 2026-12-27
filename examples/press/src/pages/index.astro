@@ -1,0 +1,68 @@
+---
+// The title page, then the church in questions and answers, then the text of the latest sermon.
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import Question from '../components/Question.astro';
+import Verses from '../components/Verses.astro';
+import { latestSermon } from '../../kit/sermons.mjs';
+import { church, clock } from '../../kit/church.mjs';
+import { beliefs, elders, staff, life, outreach, said, school, worship } from '../facts.js';
+const s = latestSermon();
+---
+<Page>
+  <section class="title-page">
+    <h1><span>Faith</span> <span>Alone</span> <span>Church</span></h1>
+    <p class="motto">For we maintain that a man is justified by faith apart from works of the law.<cite>Romans 3:28</cite></p>
+    <Photo src="worship-open-bibles.webp" alt="Three people in a pew following the reading in their Bibles" sizes="(min-width: 60rem) 62rem, 120vw" style="--at: 70%" first />
+    <p class="imprint">Worship every Lord’s Day at {clock(worship.time)}<br /><span>{church.place.street}, {church.place.city}</span></p>
+  </section>
+
+  <div class="book">
+    <Question n={1} asks="What is Faith Alone Church?" texts={['Ephesians 2:8–9', 'Acts 2:42']}>
+      <p class="opening"><span class="cap">W</span>e are a Presbyterian church: sinners saved by the grace of God, who gather to worship him, to hear his word, and to love one another and our neighbors.</p>
+      <p>Whether you have followed Christ for many years or are only beginning to ask who he is, you are welcome here.</p>
+    </Question>
+
+    <Question n={2} asks="What is the good news that you preach?" texts={['Romans 3:21–28', 'Acts 4:12']}>
+      <p>That Jesus Christ, the Son of God, died for sinners and rose from the dead, and that God forgives and receives everyone who trusts in him. We say it in five short phrases:</p>
+      <ol class="heads">{beliefs.map((b) => <li><a href={`/what-we-believe/#${b.id}`}>{b.name}</a></li>)}</ol>
+    </Question>
+  </div>
+
+  <Photo class="plate" src="lords-supper.webp" alt="Elders bringing the bread along the pews, and the pastor behind the table" sizes="(min-width: 60rem) 62rem, 130vw" style="--at: 50%" />
+
+  <div class="book">
+    <Question n={3} asks="What do you do on the Lord’s Day?" texts={['Colossians 3:16', '1 Corinthians 11:26']}>
+      <p>We sing psalms and hymns. We confess our sins, and hear God’s promise of pardon in Christ. We pray. The Bible is read and preached. We come to the Lord’s Supper, every Lord’s Day.</p>
+      <dl class="hours"><div><dt>{school.name}</dt><dd>{clock(school.time)}</dd></div><div><dt>{worship.name}</dt><dd>{clock(worship.time)}</dd></div></dl>
+      <p class="sample">The times and the address are samples.</p>
+      <p><a href="/sundays/">Coming for the first time</a></p>
+    </Question>
+
+    <Question n={4} asks="Who leads the church?" texts={['1 Peter 5:1–4']}>
+      <p>Christ is its head. Under him it is led by elders, chosen by the congregation, who teach and shepherd its members.</p>
+      <ul class="people">{elders.map((p) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 60rem) 24rem, 75vw" style={`--at: ${p.at}`} /><h3>{p.name}</h3><p>{p.role}</p></li>)}</ul>
+      <ul class="people">{staff.map((p) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 60rem) 24rem, 75vw" style={`--at: ${p.at}`} /><h3>{p.name}</h3><p>{p.role}</p></li>)}</ul>
+      <p><a href="/leaders/">More about the elders and staff</a></p>
+    </Question>
+  </div>
+
+  <Photo class="plate" src="fellowship-meal.webp" alt="People of all ages eating together at long tables in the church hall" sizes="(min-width: 60rem) 62rem, 130vw" style="--at: 66%" />
+
+  <div class="book">
+    <Question n={5} asks="What do you do through the week?" texts={['Romans 12:4–13', 'Hebrews 10:24–25']}>
+      <p>We study the Bible, pray, eat together, and serve our neighbors in Christ’s name.</p>
+      <ul class="week">{[...life.filter((l) => l.id !== 'children'), outreach[0]].map((l) => <li><a href={`/life/#${l.id}`}>{l.name}</a> <span>{said(l)}</span></li>)}</ul>
+    </Question>
+  </div>
+
+  {s && <section class="lesson">
+    <div class="book">
+      <p class="kicker">The latest sermon</p>
+      <h2><a href={s.href}>{s.title}</a></h2>
+      <p class="by">{[s.speaker, s.dateText].filter(Boolean).join(', ')}</p>
+      <Verses passage={s.passage} />
+      <p class="acts"><a class="button" href={s.href}>{s.action} to the sermon</a> <a href="/sermons/">All sermons</a></p>
+    </div>
+  </section>}
+</Page>

@@ -1,0 +1,54 @@
+---
+// One piece of the harvest, by its name in src/scenes.js: <Harvest name="field" />. The page gives it its height, by the class `harvest`.
+// A piece with a file is that picture. A piece without one is drawn here: a hill or two, and wheat standing in front.
+import Photo from '../../kit/Photo.astro';
+import { scenes } from '../scenes.js';
+const { name, at, alt, sizes = '(min-width: 56rem) 100vw, 170vw', first } = Astro.props;
+const s = scenes[name];
+const SKY = { morning: ['#dfe9e6', '#f6ead0'], noon: ['#a9c6cc', '#e6eee6'], evening: ['#2f6373', '#f0c98a'] };
+const [high, low] = SKY[s.sky] || SKY.morning, id = `wheat-${name}`;
+// The same field every time it is built, and another for each name.
+let seed = [...name].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 11);
+const r = (from, to) => { seed = (seed * 1103515245 + 12345) >>> 0; return from + ((seed >>> 12) / 0xfffff) * (to - from); };
+const n = (v) => +v.toFixed(1);
+// Rows from far to near: how many ears, how high they stand, their size, and the colors behind them, above and below.
+const ROWS = [[96, 400, 0.6, '#c08a30', '#b27c26'], [84, 462, 0.9, '#cb9736', '#b9822a'], [74, 545, 1.35, '#d5a23d', '#a87223']];
+const rows = s.draw === 'sheaves' ? [] : ROWS.map(([count, y, size, top, foot], i) => {
+  const edge = Array.from({ length: 41 }, (_, k) => `L${k * 40} ${n(y + r(-4, 22) * size)}`).join('');
+  return { i, top, foot, back: `M0 720${edge}V720Z`, straw: Array.from({ length: 90 }, () => { const x = r(0, 1600); return `M${n(x)} ${n(y + r(20, 60) * size)}L${n(x + r(-14, 14))} 720`; }).join(''),
+    ears: Array.from({ length: count }, (_, k) => [n(((k + r(-0.4, 0.4)) * 1660) / (count - 1) - 30), n(y + r(-30, 34) * size), n(r(-9, 9)), (size * r(0.85, 1.12)).toFixed(2), r(0, 1) > 0.4 ? 1 : -1]).sort((a, b) => a[1] - b[1]) };
+});
+// Sheaves: from far to near, where they stand and how large they are. The rest of the field is stubble.
+const sheaves = s.draw === 'sheaves' ? [[150, 400, 0.42], [520, 392, 0.4], [905, 396, 0.42], [1330, 388, 0.4], [330, 430, 0.72], [1110, 428, 0.7], [1500, 440, 0.76], [700, 470, 1.18], [1290, 500, 1.3], [90, 505, 1.3]] : [];
+const stubble = sheaves.length ? Array.from({ length: 420 }, () => { const y = r(415, 712), k = (y - 380) / 300; return `M${n(r(0, 1600))} ${n(y)}l${n(r(-3, 3))} ${n(-6 - 12 * k)}`; }).join('') : '';
+const fan = [-52, -38, -25, -12, 0, 12, 25, 38, 52];
+---
+{s.src ? <Photo src={s.src} alt={alt ?? s.alt} sizes={sizes} style={`--at: ${at ?? s.at}`} class="harvest" first={first} /> : (
+<svg class="harvest" viewBox={s.draw === 'near' ? '380 240 860 480' : '0 0 1600 720'} preserveAspectRatio={s.draw === 'near' ? 'xMidYMid slice' : 'xMidYMax slice'} aria-hidden="true">
+  <defs>
+    <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color={high} /><stop offset="0.6" stop-color={low} /></linearGradient>
+    {rows.map((row) => <linearGradient id={`${id}-${row.i}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color={row.top} /><stop offset="1" stop-color={row.foot} /></linearGradient>)}
+    {/* One ear, bowed a little by its own weight: 0 0 is its neck. */}
+    <g id={`${id}-ear`} stroke-linecap="round">
+      <path d="M8 -50L13 -92M4 -46L-4 -88M12 -44L25 -80M0 -34L-13 -68M14 -32L31 -62" fill="none" stroke="#efd79b" stroke-width="1" />
+      <g fill="#e9b950" stroke="#a06d1d" stroke-width="0.9">{[0, 1, 2, 3, 4].map((k) => { const x = [0, 1, 2.6, 4.6, 7][k], y = -k * 10.5; return <><path d={`M${x} ${y}c-8 -1 -10 -9 -7 -16c5 2 7 8 7 16Z`} fill="#d59d33" /><path d={`M${x} ${y}c8 -1 11 -8 9 -15c-6 1 -9 7 -9 15Z`} /></>; })}<path d="M8 -46c-5 -5 -4 -12 1 -17c4 5 4 12 -1 17Z" fill="#f3cc6d" /></g>
+    </g>
+    <g id={`${id}-stalk`}><path d="M0 0C-3 50 2 130 0 300" fill="none" stroke="#99691d" stroke-width="2.2" /><path d="M-1 62C-18 40 -26 34 -44 40C-28 42 -16 54 -1 74Z" fill="#c08f35" /><use href={`#${id}-ear`} /></g>
+    {sheaves.length > 0 && <g id={`${id}-sheaf`}>
+      <ellipse cx="6" cy="150" rx="92" ry="13" fill="#7c5517" opacity="0.4" />
+      {fan.map((t) => <g transform={`rotate(${t}) translate(0 -46) scale(0.72)`}><path d="M0 0V60" stroke="#b98529" stroke-width="5" /><use href={`#${id}-ear`} /></g>)}
+      <path d="M-15 0C-24 50 -50 105 -74 148C-40 158 44 158 78 148C54 104 24 50 15 0C26 -18 34 -28 40 -36C14 -46 -14 -46 -40 -36C-34 -28 -24 -18 -15 0Z" fill="#d9a63f" />
+      <path d="M-10 6C-18 60 -38 110 -56 150M-4 6C-8 60 -20 112 -28 153M1 6C2 60 0 112 -2 154M6 6C12 60 22 112 28 153M11 6C22 60 42 110 60 150M-8 -6L-26 -36M0 -6V-40M8 -6L26 -36" fill="none" stroke="#a4701f" stroke-width="1.8" />
+      <path d="M-16 -5C-6 0 6 0 16 -5L17 5C6 10 -6 10 -17 5Z" fill="#8a5c17" />
+    </g>}
+  </defs>
+  <rect width="1600" height="720" fill={`url(#${id}-sky)`} />
+  <path d="M0 330C220 262 420 286 640 306S1120 236 1600 298V720H0Z" fill="#7fa396" />
+  <path d="M0 362C300 316 520 352 820 332S1330 300 1600 344V720H0Z" fill="#33685f" />
+  <path d="M0 402C340 356 700 396 980 370S1420 366 1600 384V720H0Z" fill={sheaves.length ? '#dcb25a' : '#c89438'} />
+  {rows.map((row) => <><path d={row.back} fill={`url(#${id}-${row.i})`} /><path d={row.straw} fill="none" stroke="#e3bb62" stroke-width="1.4" opacity="0.55" />{row.ears.map(([x, y, turn, k, way]) => <use href={`#${id}-stalk`} transform={`translate(${x} ${y})rotate(${turn})scale(${n(way * k * 100) / 100} ${k})`} />)}</>)}
+  {sheaves.length > 0 && <><path d={stubble} fill="none" stroke="#a97a2a" stroke-width="1.6" />{sheaves.map(([x, y, k]) => <use href={`#${id}-sheaf`} transform={`translate(${x} ${y})scale(${k})`} />)}</>}
+</svg>)}
+<style is:global>
+  .harvest { display: block; width: 100%; object-fit: cover; object-position: var(--at); }
+</style>

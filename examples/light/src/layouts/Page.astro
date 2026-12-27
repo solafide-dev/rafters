@@ -1,0 +1,19 @@
+---
+// The frame of every page: the bar, the page, the foot.
+import Head from '../../kit/Head.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/site.css';
+import '../styles/sermons.css';
+const { title, description, picture, kind } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head><Head {title} {description} {picture} {kind} /></head>
+  <body>
+    <a class="skip" href="#content">Skip to the content</a>
+    <Header />
+    <main id="content" tabindex="-1"><slot /></main>
+    <Footer />
+  </body>
+</html>

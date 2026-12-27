@@ -1,0 +1,67 @@
+---
+// Sunday: when and where, the order of worship, the Lord's Table, the children, and a word to whoever does not believe yet.
+import Page from '../layouts/Page.astro';
+import Opening from '../components/Opening.astro';
+import Photo from '../../kit/Photo.astro';
+import { clock, lines } from '../../kit/church.mjs';
+import { order, school, worship } from '../facts.js';
+import { glass } from '../windows.js';
+const panes = Object.values(glass);
+---
+<Page title="Sundays" description="A visit to Faith Alone Church, a test church: the times, the order of worship, the Lord’s Supper, and what there is for children.">
+  <Opening emblem="wheat" title="Sundays" ref="1 Corinthians 11:26">For as often as you eat this bread and drink this cup, you proclaim the Lord’s death until He comes.</Opening>
+
+  <section class="when">
+    <div>
+      <h2>Come and worship</h2>
+      <p>Sunday is the day Christ rose from the dead. On it the whole church comes together to worship God, and visitors are welcome.</p>
+    </div>
+    <dl>
+      <div><dt>{clock(school.time)}</dt><dd>{school.name}<span>{school.note}</span></dd></div>
+      <div><dt>{clock(worship.time)}</dt><dd>{worship.name}<span>{lines().join(', ')}</span></dd></div>
+    </dl>
+  </section>
+
+  <Photo src="after-the-service.webp" alt="People talking outside the stone church after the service, and the pastor shaking hands at the door" sizes="(min-width: 60rem) 100vw, 160vw" class="across" />
+
+  <section class="order">
+    <div><h2>The order of worship</h2><p>The service follows the same order each week, and all of it comes from the Bible or is measured by it.</p></div>
+    <ol>{order.map((o, i) => <li><svg viewBox="0 0 14 21" aria-hidden="true"><path d="M7 1L13 10.5L7 20L1 10.5Z" fill={panes[i % panes.length].field} stroke="#1b2230" stroke-width="1.4" stroke-linejoin="round" /></svg><h3>{o.name}</h3><p>{o.says}</p></li>)}</ol>
+  </section>
+
+  <section class="beside">
+    <Photo src="lords-supper.webp" alt="Elders taking the bread along the pews while the pastor stands behind the table" sizes="(min-width: 60rem) 60vw, 140vw" style="--at: 50%" />
+    <div><h2>The Lord’s Table</h2><p>We come to the Table every Lord’s Day, after the sermon. The elders take the bread along the pews.</p><p>What the sermon says to our ears, the bread and the cup show to our eyes: Christ died for sinners, and he will come again.</p></div>
+  </section>
+
+  <section class="beside turned">
+    <Photo src="childrens-class.webp" alt="A teacher reading the Bible to a class of children" sizes="(min-width: 60rem) 60vw, 140vw" style="--at: 22%" />
+    <div><h2>Children</h2><p>At {clock(school.time)} there are classes for children, youth and adults. The children learn the whole Bible, and the catechism alongside it.</p><p>In worship they sit with their parents. They are part of the church, and a little noise is no trouble.</p></div>
+  </section>
+
+  <section class="asking">
+    <h2>If you are not a Christian</h2>
+    <p>Come and listen. Whether you have followed Christ for many years or have only begun to ask who he is, you are welcome to worship with us.</p>
+    <p><a class="button light" href="/what-we-believe/">Read what we believe</a> <a class="also" href="/sermons/">Hear a sermon first</a></p>
+  </section>
+</Page>
+<style>
+  section { padding: 3rem var(--side); }
+  dl { margin: 1.5rem 0 0; } dl div { display: grid; grid-template-columns: 5.5rem 1fr; padding: 0.9rem 0; border-top: 1px solid var(--hair); align-items: baseline; }
+  dt { font: 600 1.6rem/1.1 var(--serif); font-feature-settings: 'lnum'; } dd { margin: 0; font-weight: 600; } dd span { display: block; font-weight: 400; color: var(--quiet); }
+  :global(.across) { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 100%; }
+  .order { background: var(--pale); }
+  ol { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 1.4rem; }
+  li { display: grid; grid-template-columns: 1.5rem 1fr; column-gap: 1rem; align-content: start; } li svg { width: 1.5rem; height: auto; grid-row: 1 / 3; margin-top: 0.1rem; } li h3 { margin: 0; } li p { margin: 0; color: var(--quiet); }
+  .beside { padding: 0; } .beside > div { padding: 2.5rem var(--side) 3rem; }
+  .beside :global(img) { display: block; width: 100%; height: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: var(--at) 50%; }
+  .asking { background: var(--night); color: #fff; --link: #fff; } .asking p { max-width: 36rem; } .asking p:last-child { margin: 1.6rem 0 0; display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; } .also { font-weight: 600; }
+  @media (min-width: 60rem) {
+    section { padding-block: 5rem; }
+    .when, .order { display: grid; grid-template-columns: 1fr 1.25fr; gap: 5rem; } .when dl, .order ol { margin: 0; }
+    :global(.across) { aspect-ratio: 21 / 8; object-position: 50% 88%; }
+    .order ol { grid-template-columns: 1fr 1fr; gap: 2.2rem 2.5rem; }
+    .beside { padding: 0; display: grid; grid-template-columns: 1.25fr 1fr; } .beside > div { align-self: center; padding: 4rem var(--side) 4rem 4rem; }
+    .turned { grid-template-columns: 1fr 1.25fr; } .turned > div { order: -1; padding: 4rem 4rem 4rem var(--side); }
+  }
+</style>

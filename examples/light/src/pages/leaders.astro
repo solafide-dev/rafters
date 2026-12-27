@@ -1,0 +1,30 @@
+---
+// The elders and the staff: each with a portrait and what they do.
+import Page from '../layouts/Page.astro';
+import Opening from '../components/Opening.astro';
+import Photo from '../../kit/Photo.astro';
+import { elders, staff } from '../facts.js';
+const groups = [
+  ['The elders', 'The elders are chosen by the congregation. They teach, pray, and care for the members of the church. The pastor is one of them.', elders],
+  ['The staff', 'The staff serve the church through the week.', staff],
+];
+---
+<Page title="Elders and staff" description="The elders and staff of Faith Alone Church, a test church. Their names and portraits are samples.">
+  <Opening emblem="sheep" title="Elders and staff" ref="1 Peter 5:2">Be shepherds of God’s flock that is among you, watching over them not out of compulsion, but willingly, as God would have you.</Opening>
+  {groups.map(([name, says, people], g) => (
+    <section class:list={{ pale: g }}>
+      <div class="about"><h2>{name}</h2><p>{says}</p></div>
+      <ul>{people.map((p, i) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 60rem) 40rem, 100vw" style={`--at: ${p.at}`} first={!g && !i} /><div><h3>{p.name}</h3><p class="role">{p.role}</p><p>{p.about}</p></div></li>)}</ul>
+    </section>))}
+  <p class="sample">The names, the portraits and the duties are samples.</p>
+</Page>
+<style>
+  section { padding: 3rem var(--side); } .pale { background: var(--pale); } .about { max-width: 38rem; }
+  ul { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.8rem; }
+  li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1.25rem; align-items: center; }
+  li :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--at) 50%; border-radius: 0.3rem; }
+  h3 { font-size: 1.5rem; margin: 0; } li p { margin: 0; line-height: 1.45; } .role { color: var(--quiet); font-weight: 600; margin-bottom: 0.5rem; }
+  .sample { margin: 0; padding: 1.5rem var(--side); color: var(--quiet); }
+  @media (max-width: 23rem) { li { grid-template-columns: 6.4rem 1fr; gap: 1rem; } }
+  @media (min-width: 46rem) { section { padding-block: 4.5rem; } ul { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 2.5rem; } li { grid-template-columns: 1fr; align-content: start; } }
+</style>

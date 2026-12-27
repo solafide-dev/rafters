@@ -1,0 +1,10 @@
+/* The sermon pages in this website's colours. ChurchKit makes what is inside them. */
+:root {
+  --ck-text: var(--ink); --ck-muted: var(--quiet); --ck-line: var(--hair); --ck-surface: var(--wall);
+  --ck-accent: var(--link); --ck-on-accent: #ffffff; --ck-accent-soft: var(--pale);
+  --ck-mark: #f0c75a; --ck-on-mark: #14233f; --ck-reading: #eaf0fa;
+  --ck-display: var(--serif); --ck-sans: var(--sans); --ck-radius: 0.4rem; --ck-pill-radius: 0.3rem;
+}
+body .ck .ck-row-title { font: 600 1.4rem/1.15 var(--serif); }
+body .ck .ck-transcript { font-size: 1.12rem; line-height: 1.65; }
+body .ck-top .ck-pill { border: 0; background: none; padding: 0; text-decoration: underline; text-underline-offset: 0.2em; }

@@ -1,0 +1,29 @@
+---
+// One question for each thing in the week. What it is, when it is and its picture come from facts.js; the question and the places in Scripture are here.
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import Question from '../components/Question.astro';
+import { life, outreach, said } from '../facts.js';
+const asks = {
+  groups: ['When do you study the Bible together?', ['Acts 2:42', 'Acts 17:11']],
+  prayer: ['When do you pray?', ['Colossians 4:2', '1 Timothy 2:1–2']],
+  children: ['What do the children learn?', ['Deuteronomy 6:6–7', 'Psalm 78:4']],
+  youth: ['What is there for the youth?', ['Ecclesiastes 12:1', '1 Timothy 4:12']],
+  music: ['Who sings in the choir?', ['Psalm 96:1', 'Ephesians 5:19']],
+  meal: ['Do you eat together?', ['Acts 2:46', 'Romans 12:13']],
+  pantry: ['How do you serve your neighbors?', ['Galatians 6:10', 'James 2:15–17']],
+  missions: ['How do you serve those far away?', ['Matthew 28:19–20', 'Romans 10:14–15']],
+};
+const all = [...life, ...outreach].map((l) => { if (!asks[l.id]) throw new Error(`src/pages/life.astro has no question for "${l.id}" in facts.js`); return { ...l, asks: asks[l.id][0], texts: asks[l.id][1] }; });
+---
+<Page title="Church life" description="Small groups, prayer, children, youth, choir, meals and outreach at Faith Alone Church, a test church.">
+  <header class="chapter"><h1>Church life</h1><p>What the people of the church do together from one Lord’s Day to the next, and for whom.</p></header>
+  <div class="book weekbook">
+    {all.map((l, i) => <Question n={i + 1} asks={l.asks} texts={l.texts} id={l.id}>
+      {l.photo && <Photo class="inset" src={l.photo} alt={l.alt} sizes="(min-width: 60rem) 36rem, 110vw" style={`--at: ${l.at}`} first={i === 0} />}
+      <p class="time"><strong>{l.name}.</strong> {said(l)}.</p>
+      <p>{l.says}</p>
+    </Question>)}
+    <p class="sample end">The days, the times and the events are samples.</p>
+  </div>
+</Page>

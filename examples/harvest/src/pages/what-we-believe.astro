@@ -1,0 +1,34 @@
+---
+// The five beliefs: a question, its answer, the words of Scripture it rests on, and a sermon. A piece of the harvest stands between them.
+import Page from '../layouts/Page.astro';
+import Top from '../components/Top.astro';
+import Scene from '../components/Scene.astro';
+import { sermons } from '../../kit/sermons.mjs';
+import { beliefs } from '../facts.js';
+const all = sermons();
+const verses = {
+  scripture: ['All Scripture is God-breathed and is useful for instruction, for conviction, for correction, and for training in righteousness.', '2 Timothy 3:16'],
+  grace: ['For it is by grace you have been saved through faith, and this not from yourselves; it is the gift of God.', 'Ephesians 2:8'],
+  faith: ['For we maintain that a man is justified by faith apart from works of the law.', 'Romans 3:28'],
+  christ: ['Salvation exists in no one else, for there is no other name under heaven given to men by which we must be saved.', 'Acts 4:12'],
+  glory: ['For from Him and through Him and to Him are all things. To Him be the glory forever! Amen.', 'Romans 11:36'],
+};
+const parts = [beliefs.slice(0, 3), beliefs.slice(3)];
+---
+<Page title="What we believe" description="What Faith Alone Church believes: Scripture alone, grace alone, faith alone, Christ alone, to the glory of God alone.">
+  <Top name="gap" at="30% 45%" title="What we believe">Five short phrases that Christians have used for five hundred years to say what the good news is. Each one answers a question.</Top>
+  {parts.map((part, i) => <>
+    <div class="beliefs">{part.map((b) => { const s = all.find((x) => x.id === b.sermon), [verse, ref] = verses[b.id]; return (
+      <article id={b.id}>
+        <div><p class="asks">{b.asks}</p><h2>{b.name}</h2></div>
+        <div><p class="says">{b.says}</p><blockquote><p>{verse}</p><cite>{ref}</cite></blockquote>{s && <p class="hear">Hear a sermon on it: <a href={s.href}>{s.title}</a></p>}</div>
+      </article>); })}</div>
+    {i === 0 && <Scene name="field" at="75% 80%" ref="Mark 4:20">They hear the word, receive it, and produce a crop</Scene>}
+  </>)}
+</Page>
+<style>
+  .beliefs { padding: 1rem var(--edge) 2rem; } article { padding: 2rem 0; border-top: 1px solid var(--line); } article:first-child { border: 0; }
+  .asks { font-style: italic; font-size: 1.35rem; color: var(--quiet); margin: 0 0 0.2rem; } h2 { font-size: clamp(2.5rem, 4.4vw, 3.8rem); margin-bottom: 0.4em; } .says { font-size: 1.4rem; line-height: 1.42; }
+  blockquote { margin: 0 0 1.2rem; padding: 0.2rem 0 0.2rem 1.2rem; border-left: 4px solid var(--wheat); } blockquote p { font-size: 1.4rem; line-height: 1.35; font-style: italic; margin: 0 0 0.2rem; } cite { font-style: normal; color: var(--quiet); } .hear { margin: 0; }
+  @media (min-width: 56rem) { .beliefs { padding-block: 2rem 4rem; } article { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; padding: 3.5rem 0; } }
+</style>

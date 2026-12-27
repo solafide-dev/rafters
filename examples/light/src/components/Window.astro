@@ -1,0 +1,49 @@
+---
+// A sermon's window: <Window sermon={s} />. How it is chosen is in src/windows.js. It is 100 wide and 214 tall.
+// Another page's window: <Window emblem="wheat" words="Sundays" />, with the words at its foot, or none.
+import Emblem from './Emblem.astro';
+import { glassOf, said, windowOf } from '../windows.js';
+const { sermon, emblem: named, words = '', ...rest } = Astro.props;
+const { emblem, glass: g } = sermon ? windowOf(sermon) : { emblem: named, glass: glassOf(named) };
+const its = sermon?.id ?? `page-${named}`;
+const id = `w${its.replace(/\W/g, '')}`;
+// A pointed arch, `i` in from the edge.
+const arch = (i) => `M${i} ${214 - i}V88A${100 - i} ${100 - i} 0 0 1 50 ${(88 - Math.sqrt((100 - i) ** 2 - 2500)).toFixed(2)}A${100 - i} ${100 - i} 0 0 1 ${100 - i} 88V${214 - i}Z`;
+// The diamonds, each tinted a little differently, always in the same way for the same sermon.
+let seed = [...its].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
+const next = () => ((seed = (seed * 1103515245 + 12345) >>> 0) >>> 16);
+const W = 14, H = 21, panes = [];
+for (let r = 0; r <= 22; r++) for (let c = 0; c <= 8; c++) {
+  const x = 50 + (c - 4) * W + (r % 2 ? W / 2 : 0), y = r * (H / 2);
+  panes.push([`M${x} ${y - H / 2}L${x + W / 2} ${y}L${x} ${y + H / 2}L${x - W / 2} ${y}Z`, g.pale[next() % 4]]);
+}
+const passage = (sermon ? sermon.passage || '' : words).replace('-', '–');
+---
+<svg class="window" viewBox="-3 -3 106 220" role="img" aria-label={`A window with ${said(emblem)}`} {...rest}>
+  <defs>
+    <clipPath id={id}><path d={arch(8)} /></clipPath>
+    <radialGradient id={`${id}l`} cx="0.5" cy="0.35" r="0.8"><stop offset="0" stop-color="#fff" stop-opacity="0.42" /><stop offset="0.55" stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-color="#0b1630" stop-opacity="0.34" /></radialGradient>
+  </defs>
+  <g clip-path={`url(#${id})`} stroke="#2b3342" stroke-width="0.75">{panes.map(([d, fill]) => <path d={d} fill={fill} />)}</g>
+  {/* The border: two colours in turn, with lead where they meet. */}
+  <g fill="none">
+    <path d={arch(4)} stroke={g.a} stroke-width="8" />
+    <path d={arch(4)} stroke={g.b} stroke-width="8" pathLength="520" stroke-dasharray="13 13" />
+    <path d={arch(4)} stroke="#1b2230" stroke-width="8" pathLength="520" stroke-dasharray="1 12" />
+    <path d={arch(8)} stroke="#1b2230" stroke-width="1.4" />
+  </g>
+  {/* The roundel, with the emblem in it. */}
+  <g transform="translate(50 100)">
+    <circle r="35" fill={g.b === g.field ? g.a : g.b} stroke="#1b2230" stroke-width="1.4" />
+    {Array.from({ length: 16 }, (_, i) => <path d="M0 -35V-29" stroke="#1b2230" transform={`rotate(${i * 22.5})`} />)}
+    <circle r="29.5" fill={g.field} stroke="#1b2230" stroke-width="1.4" />
+    <Emblem name={emblem} />
+  </g>
+  {passage && <><rect x="8" y="176" width="84" height="17" fill="#fbf1d3" stroke="#1b2230" stroke-width="1.2" /><text x="50" y="187.6" text-anchor="middle" textLength={passage.length > 17 ? 78 : undefined} lengthAdjust="spacingAndGlyphs">{passage}</text></>}
+  <path d={arch(0)} fill={`url(#${id}l)`} />
+  <path d={arch(0)} fill="none" stroke="#1b2230" stroke-width="2.2" />
+</svg>
+<style>
+  svg { display: block; width: 100%; height: auto; }
+  text { font: 600 9px var(--serif); font-feature-settings: "lnum"; fill: #1b2230; }
+</style>

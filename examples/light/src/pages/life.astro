@@ -1,0 +1,49 @@
+---
+// The church's week, a day at a time from Sunday to Saturday, and what it does for others.
+import Page from '../layouts/Page.astro';
+import Opening from '../components/Opening.astro';
+import Photo from '../../kit/Photo.astro';
+import { clock } from '../../kit/church.mjs';
+import { life, outreach, said, worship } from '../facts.js';
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const pantry = outreach.filter((l) => l.day), others = outreach.filter((l) => !l.day);
+const things = [...life.map((l) => ({ ...l, day: l.day || 'Sunday' })), ...pantry];
+const week = DAYS.map((day) => [day, things.filter((l) => l.day === day)]).filter(([, l]) => l.length);
+---
+<Page title="Church life" description="The week at Faith Alone Church, a test church: small groups, prayer, children, youth, choir, meals and a food pantry.">
+  <Opening emblem="vine" title="Church life" ref="John 15:5">I am the vine and you are the branches. The one who remains in Me, and I in him, will bear much fruit.</Opening>
+  <p class="intro">On Sunday we worship. In the week we study, pray, sing, eat and serve together. All of it is open to members and visitors alike.</p>
+  {week.map(([day, list]) => (
+    <section>
+      <h2>{day}</h2>
+      <div class="list">
+        {day === worship.day && <p class="first"><a href="/sundays/">Worship</a> is at {clock(worship.time)}, with Sunday school before it.</p>}
+        {list.map((l) => <article id={l.id}><Photo src={l.photo} alt={l.alt} sizes="(min-width: 60rem) 45vw, 130vw" style={`--at: ${l.at}`} /><div><h3>{l.name}</h3><p class="at">{said(l)}</p><p>{l.says}</p></div></article>)}
+      </div>
+    </section>))}
+  <section class="others">
+    <h2>Beyond our walls</h2>
+    <div class="list">
+      <blockquote><p>Therefore, as we have opportunity, let us do good to everyone, and especially to the family of faith.</p><cite>Galatians 6:10</cite></blockquote>
+      {others.map((l) => <article id={l.id}><div><h3>{l.name}</h3><p class="at">{said(l)}</p><p>{l.says}</p></div></article>)}
+      <p>The <a href="#pantry">food pantry</a> on Saturdays is for our neighbors too.</p>
+    </div>
+  </section>
+  <p class="sample">The days, the times and the events are samples.</p>
+</Page>
+<style>
+  .intro { padding: 2.5rem var(--side) 0.5rem; margin: 0; font-size: 1.25rem; max-width: 46rem; }
+  section { padding: 2.2rem var(--side); }
+  .list { display: grid; gap: 2.5rem; } .first { margin: -0.5rem 0 -0.8rem; }
+  article :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: var(--at) 60%; border-radius: 0.3rem; margin-bottom: 1.1rem; }
+  h3 { font-size: 1.6rem; margin: 0; } .at { font-weight: 600; color: var(--quiet); margin: 0 0 0.5rem; } article p:last-child { margin: 0; }
+  .others { background: var(--night); color: #fff; --link: #fff; --quiet: #c3cde0; padding-block: 3rem; margin-top: 1.5rem; }
+  blockquote { margin: 0; font: 500 1.5rem/1.35 var(--serif); } blockquote p { margin: 0 0 0.3rem; } cite { font: 600 1rem/1.4 var(--sans); color: var(--lamp); } .others .list > p { margin: 0; }
+  .sample { margin: 0; padding: 1.5rem var(--side); color: var(--quiet); }
+  @media (min-width: 60rem) {
+    .intro { padding-top: 4rem; }
+    section { display: grid; grid-template-columns: 17rem 1fr; gap: 3rem; padding-block: 3.5rem; } section + section { border-top: 1px solid var(--hair); }
+    article { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: center; } article :global(img) { margin: 0; aspect-ratio: 3 / 2; }
+    .others { padding-block: 5rem; margin-top: 2rem; } .others article { grid-template-columns: 1fr; max-width: 40rem; } blockquote { max-width: 34rem; }
+  }
+</style>

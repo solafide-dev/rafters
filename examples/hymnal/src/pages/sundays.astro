@@ -1,0 +1,43 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import Opening from '../components/Opening.astro';
+import { church, clock } from '../../kit/church.mjs';
+import { order, school, worship } from '../facts.js';
+---
+<Page title="Sundays" description="When Faith Alone Church, a test church, gathers for worship, what happens in the service, and what there is for children.">
+  <Opening title="Sundays" stanza={3} line={1} words="O en- ter then his gates with praise,"><p class="lead">You are welcome to worship with us, whether you have sung this psalm all your life or have never been inside a church.</p></Opening>
+  <Photo class="wide" src="after-the-service.webp" alt="People of all ages talking outside the stone church after the service" sizes="(min-width: 60rem) 100vw, 160vw" style="--at: 42%" first />
+  <section class="part gather">
+    <div><h2>When we gather</h2><p class="lead">Worship is the center of our week. Come a few minutes early, take a hymnal from the pew, and sit wherever you like.</p></div>
+    <div>
+      <dl class="times">{[school, worship].map((m) => <div><dt>{clock(m.time)}</dt><dd><strong>{m.name}</strong>{m.note}</dd></div>)}</dl>
+      <p class="where">{church.place.street}, {church.place.city}<span>The times and the address are samples.</span></p>
+    </div>
+  </section>
+  <section class="service">
+    <div class="part">
+      <div><h2>The order of worship</h2><p class="lead">The service follows the same order each week. What we sing, pray and hear comes from the Bible.</p></div>
+      <ol class="numbered">{order.map((o) => <li><h3>{o.name}</h3><p>{o.says}</p></li>)}</ol>
+    </div>
+  </section>
+  <section class="gates supper">
+    <Photo src="lords-supper.webp" alt="Elders taking the bread along the pews while the pastor stands behind the table" sizes="(min-width: 60rem) 80vw, 170vw" style="--at: 50%" />
+    <div class="gates-words">
+      <h2>The Lord’s Table</h2>
+      <blockquote class="verse">For as often as you eat this bread and drink this cup, you proclaim the Lord’s death until He comes.<cite>1 Corinthians 11:26</cite></blockquote>
+      <p>We come to it every Lord’s Day.</p>
+    </div>
+  </section>
+  <section class="part">
+    <h2>Children</h2>
+    <ul class="life two">
+      <li><Photo src="childrens-class.webp" alt="A teacher reading the Bible to a class of children" sizes="(min-width: 60rem) 45vw, 100vw" style="--at: 22%" /><h3>In Sunday school</h3><p class="when">{clock(school.time)}</p><p>There is a class for every age. The children learn the whole Bible, and the catechism alongside it.</p></li>
+      <li><Photo src="worship-prayer.webp" alt="People in the pews with their heads bowed, a father holding a sleeping child" sizes="(min-width: 60rem) 45vw, 100vw" style="--at: 78%" /><h3>In worship</h3><p class="when">{clock(worship.time)}</p><p>Children worship with their parents, and learn the psalms and hymns by singing them with everyone else.</p></li>
+    </ul>
+  </section>
+  <section class="truth part asked">
+    <h2>If you are not a Christian</h2>
+    <div><p class="lead">Please come. Sit, listen, and take your time. Afterward the pastor or one of the elders will be glad to talk with you about Jesus Christ.</p><p class="acts"><a class="button" href="/what-we-believe/">What we believe</a><a href="/sermons/">Listen to a sermon first</a></p></div>
+  </section>
+</Page>

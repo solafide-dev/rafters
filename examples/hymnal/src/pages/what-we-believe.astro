@@ -1,0 +1,34 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import Opening from '../components/Opening.astro';
+import { sermons } from '../../kit/sermons.mjs';
+import { beliefs } from '../facts.js';
+// The verse under each belief, word for word from the Berean Standard Bible.
+const verse = {
+  scripture: ['All Scripture is God-breathed and is useful for instruction, for conviction, for correction, and for training in righteousness…', '2 Timothy 3:16'],
+  grace: ['For it is by grace you have been saved through faith, and this not from yourselves; it is the gift of God, not by works, so that no one can boast.', 'Ephesians 2:8–9'],
+  faith: ['For we maintain that a man is justified by faith apart from works of the law.', 'Romans 3:28'],
+  christ: ['Salvation exists in no one else, for there is no other name under heaven given to men by which we must be saved.', 'Acts 4:12'],
+  glory: ['For from Him and through Him and to Him are all things. To Him be the glory forever! Amen.', 'Romans 11:36'],
+};
+const all = sermons();
+---
+<Page title="What we believe" description="What Faith Alone Church believes: Scripture alone, grace alone, faith alone, Christ alone, to the glory of God alone.">
+  <Opening title="What we believe" stanza={2} line={1} words="Know that the Lord is God in- deed;"><p class="lead">Five short phrases that Christians have used for five hundred years to say what the good news is.</p></Opening>
+  <ol class="creeds">
+    {beliefs.map((b, i) => { const s = all.find((x) => x.id === b.sermon); return (
+      <li id={b.id}>
+        <div class="creed-in">
+          <span class="no" aria-hidden="true">{i + 1}</span>
+          <div class="creed-says"><h2>{b.name}</h2><p class="asks">{b.asks}</p><p class="lead">{b.says}</p>{s && <p class="hear"><a href={s.href}>{s.title}</a><span>A sermon{s.passage && ` on ${s.passage.replace(/-/g, '–')}`}</span></p>}</div>
+          <blockquote>{verse[b.id][0]}<cite>{verse[b.id][1]}</cite></blockquote>
+        </div>
+      </li>); })}
+  </ol>
+  <Photo class="wide" src="pulpit-bible.webp" alt="An open Bible on the pulpit" sizes="(min-width: 60rem) 100vw, 150vw" style="--at: 62%" />
+  <section class="part asked">
+    <h2>Come and hear it preached</h2>
+    <div><p class="lead">The pastor and the elders will gladly answer your questions after any service.</p><p class="acts"><a class="button" href="/sundays/">Plan a visit</a><a href="/sermons/">Listen to the sermons</a></p></div>
+  </section>
+</Page>

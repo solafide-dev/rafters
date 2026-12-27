@@ -1,0 +1,52 @@
+---
+// The five beliefs, each with its emblem: the question, the answer, the words of Scripture it rests on, and a sermon.
+import Page from '../layouts/Page.astro';
+import Opening from '../components/Opening.astro';
+import Emblem from '../components/Emblem.astro';
+import Photo from '../../kit/Photo.astro';
+import { sermons } from '../../kit/sermons.mjs';
+import { beliefs } from '../facts.js';
+import { emblemOfBelief, glassOf } from '../windows.js';
+const all = sermons();
+const verses = {
+  scripture: ['All Scripture is God-breathed and is useful for instruction, for conviction, for correction, and for training in righteousness.', '2 Timothy 3:16'],
+  grace: ['For it is by grace you have been saved through faith, and this not from yourselves; it is the gift of God.', 'Ephesians 2:8'],
+  faith: ['For we maintain that a man is justified by faith apart from works of the law.', 'Romans 3:28'],
+  christ: ['Salvation exists in no one else, for there is no other name under heaven given to men by which we must be saved.', 'Acts 4:12'],
+  glory: ['For from Him and through Him and to Him are all things. To Him be the glory forever! Amen.', 'Romans 11:36'],
+};
+---
+<Page title="What we believe" description="What Faith Alone Church believes: Scripture alone, grace alone, faith alone, Christ alone, to the glory of God alone.">
+  <Opening emblem="book" title="What we believe" ref="Psalm 119:105">Your word is a lamp to my feet and a light to my path.</Opening>
+  <p class="intro">Five short phrases that Christians have used for five hundred years to say what the good news is. Each one answers a question.</p>
+  {beliefs.map((b) => { const s = all.find((x) => x.id === b.sermon), e = emblemOfBelief[b.id], [verse, ref] = verses[b.id]; return (
+    <article id={b.id} style={`--glass: ${glassOf(e).field}`}>
+      <svg viewBox="-33 -33 66 66" aria-hidden="true"><circle r="31" fill={glassOf(e).field} stroke="#1b2230" stroke-width="2" /><Emblem name={e} /></svg>
+      <div>
+        <p class="asks">{b.asks}</p>
+        <h2>{b.name}</h2>
+        <p class="says">{b.says}</p>
+        <blockquote><p>{verse}</p><cite>{ref}</cite></blockquote>
+        {s && <p class="hear">Hear a sermon on it: <a href={s.href}>{s.title}</a></p>}
+      </div>
+    </article>); })}
+  <section class="heard">
+    <Photo src="worship-open-bibles.webp" alt="Three people in a pew following the reading in their Bibles" sizes="(min-width: 60rem) 60vw, 140vw" />
+    <div><h2>Come and hear it</h2><p>We hear these things every Sunday, with the Bible open. You do not have to believe them all before you come.</p><p><a class="button" href="/sundays/">Sundays</a></p></div>
+  </section>
+</Page>
+<style>
+  .intro { max-width: 62rem; margin: 0 auto; padding: 2.5rem var(--side) 1rem; font-size: 1.25rem; }
+  article { max-width: 62rem; margin-inline: auto; padding: 2.5rem var(--side); display: grid; gap: 1.2rem; }
+  article svg { width: 7rem; height: auto; }
+  .asks { margin: 0 0 0.3rem; font-weight: 600; color: var(--quiet); } .says { font-size: 1.2rem; }
+  blockquote { margin: 1.4rem 0; padding-left: 1.2rem; border-left: 4px solid var(--glass); } blockquote p { font: 500 1.35rem/1.4 var(--serif); margin: 0 0 0.3rem; } cite { font-style: normal; font-weight: 600; color: var(--quiet); }
+  .hear { margin: 0; }
+  .heard { background: var(--pale); margin-top: 2rem; } .heard > div { padding: 2.5rem var(--side) 3rem; } .heard p:last-child { margin: 0; }
+  .heard :global(img) { display: block; width: 100%; height: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 72% 50%; }
+  @media (min-width: 46rem) {
+    article { grid-template-columns: 13rem 1fr; gap: 3.5rem; padding-block: 3rem; } article svg { width: 100%; } article + article { border-top: 1px solid var(--hair); }
+    .intro { padding-block: 3.5rem 1.5rem; }
+  }
+  @media (min-width: 60rem) { .heard { display: grid; grid-template-columns: 1.25fr 1fr; } .heard > div { align-self: center; padding: 4rem var(--side) 4rem 4rem; } }
+</style>

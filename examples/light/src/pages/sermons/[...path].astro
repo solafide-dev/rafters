@@ -1,0 +1,31 @@
+---
+// Every page under /sermons/. ChurchKit makes what is inside. A sermon's heading stands beside its window.
+import Page from '../../layouts/Page.astro';
+import SermonBody from '../../../kit/SermonBody.astro';
+import Opening from '../../components/Opening.astro';
+import { sermonPage, sermonPaths, sermons } from '../../../kit/sermons.mjs';
+export const getStaticPaths = () => sermonPaths();
+const page = sermonPage(Astro.params.path);
+const sermon = page.kind === 'sermon' && sermons().find((s) => s.href === `/sermons/${page.path}/`);
+---
+<Page title={page.title} description={page.description} picture={page.picture} kind={sermon ? 'article' : 'website'}>
+  <nav class="within" aria-label="Sermons"><ul>{page.nav.map((n) => <li><a href={n.href} aria-current={n.current ? 'page' : undefined}>{n.label}</a></li>)}</ul></nav>
+  {sermon ? (<>
+    <Opening sermon={sermon}><SermonBody slot="heading" page={page} part="top" /></Opening>
+    <div class="around"><SermonBody page={page} part="main" /></div>
+  </>) : <div class="around"><SermonBody page={page} /></div>}
+  <aside class="around" aria-label="About these pages">
+    <p>This church’s sermons are written and voiced by AI, for testing. Each one opens by saying so.</p>
+    {page.listen && <p><a href={page.listen.href}>{page.listen.label}</a></p>}
+    {page.notes.map((n) => <p set:html={n} />)}
+  </aside>
+</Page>
+<style>
+  .around, .within ul { max-width: 62rem; margin-inline: auto; padding-inline: var(--side); }
+  .around { padding-top: 2rem; }
+  .within { background: var(--pale); }
+  .within ul { list-style: none; margin-block: 0; padding-block: 0.3rem; display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .within a { display: block; padding: 0.45rem 0; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 1rem; }
+  .within a:hover, .within a[aria-current] { box-shadow: inset 0 -3px var(--link); }
+  aside { margin-block: 2rem 3.5rem; color: var(--quiet); font-size: 0.95rem; } aside p { margin: 0 0 0.4em; }
+</style>

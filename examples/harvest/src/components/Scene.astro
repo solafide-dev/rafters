@@ -1,0 +1,13 @@
+---
+// A piece of the harvest with a verse below it: <Scene name="meal" ref="Acts 2:46">the words</Scene>
+// `name` is one of src/scenes.js. `at` moves what stays in view, if this place needs another part than usual.
+import Harvest from './Harvest.astro';
+const { name, at, ref } = Astro.props;
+---
+<section class="scene"><Harvest name={name} at={at} /><blockquote><p><slot /></p><cite>{ref}</cite></blockquote></section>
+<style>
+  .scene { position: relative; } .scene :global(.harvest) { height: 27rem; }
+  blockquote { margin: 0; background: var(--deep); color: #fff; padding: 1.5rem var(--edge) 1.4rem; }
+  p { margin: 0 0 0.35rem; font-size: 1.75rem; line-height: 1.18; font-style: italic; max-width: 24em; text-wrap: balance; } cite { font-style: normal; color: #f0cf83; }
+  @media (min-width: 56rem) { .scene :global(.harvest) { height: min(46rem, 78vh); } blockquote { position: absolute; left: 0; bottom: 0; max-width: 44rem; padding: 2rem 3.5rem 2rem var(--edge); } p { font-size: 2.3rem; } }
+</style>

@@ -1,0 +1,20 @@
+---
+// The top of every page but the first: its window at the left, what it is called and a verse at the right, on the blue of the evening.
+//   <Opening emblem="vine" title="Church life" ref="John 15:5">the verse</Opening>
+// `ref` stands at the foot of the window too. A sermon's page gives `sermon` in place of all three, and its own heading in the slot "heading".
+import Window from './Window.astro';
+const { emblem, title, ref, sermon } = Astro.props;
+---
+<div class="opening"><div class="in">
+  <div class="glass"><Window sermon={sermon} emblem={emblem} words={ref} /></div>
+  <div class="heading"><slot name="heading"><h1>{title}</h1><p class="verse"><slot /></p>{ref && <p class="ref">{ref}</p>}</slot></div>
+</div></div>
+<style>
+  .opening { background: var(--night); color: #fff; --link: #fff; --ck-text: #fff; --ck-muted: #c3cde0; --ck-accent: #fff; --ck-accent-soft: transparent; --ck-line: rgb(255 255 255 / 0.4); }
+  .in { max-width: 62rem; margin-inline: auto; padding: 2rem var(--side) 2.5rem; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.25rem; align-items: center; }
+  .glass { filter: drop-shadow(0 0 2rem rgb(255 225 150 / 0.3)); }
+  .heading :global(h1) { font-size: clamp(1.8rem, 5vw, 3.6rem); }
+  .verse { margin: 0 0 0.5rem; line-height: 1.4; } .ref { margin: 0; color: var(--lamp); font-weight: 600; }
+  @media (max-width: 23rem) { .in { grid-template-columns: 6.4rem minmax(0, 1fr); gap: 1rem; } }
+  @media (min-width: 46rem) { .in { grid-template-columns: 13rem minmax(0, 1fr); gap: 3.5rem; padding-block: 3rem; } .verse { font-size: 1.3rem; max-width: 30rem; } }
+</style>

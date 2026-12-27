@@ -1,0 +1,13 @@
+---
+// The top of an inner page: a piece of the harvest, the page's name, and a verse.
+//   <Top name="field" title="Church life" ref="Galatians 6:9">the verse</Top>
+import Harvest from './Harvest.astro';
+const { name, at, title, ref } = Astro.props;
+---
+{name && <div class="picture"><Harvest name={name} at={at} first /></div>}
+<div class="head"><h1>{title}</h1><p><slot />{ref && <span> {ref}</span>}</p></div>
+<style>
+  .picture :global(.harvest) { height: 40svh; }
+  .head { padding: 2.2rem var(--edge) 0.5rem; } h1 { margin-bottom: 0.25em; } p { font-size: 1.4rem; line-height: 1.4; margin: 0; } span { color: var(--quiet); white-space: nowrap; }
+  @media (min-width: 56rem) { .picture :global(.harvest) { height: 50vh; } .head { padding-top: 4rem; display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: end; } h1 { margin: 0; } p { padding-bottom: 0.4rem; } }
+</style>

@@ -1,0 +1,109 @@
+---
+// The first page: the newest sermon and its window, the ones before it, then Sunday, what we believe, and the people.
+import Page from '../layouts/Page.astro';
+import Window from '../components/Window.astro';
+import Emblem from '../components/Emblem.astro';
+import Photo from '../../kit/Photo.astro';
+import { lines, clock } from '../../kit/church.mjs';
+import { sermons } from '../../kit/sermons.mjs';
+import { beliefs, elders, staff, life, outreach, said, school, worship } from '../facts.js';
+import { emblemOfBelief, glassOf } from '../windows.js';
+const [latest, ...before] = sermons(5);
+---
+<Page>
+  <section class="night open">
+    <div class="verse"><h1>The unfolding of Your words gives light</h1><p>Psalm 119:130</p></div>
+    {latest && <article class="latest">
+      <a class="glass" href={latest.href} tabindex="-1" aria-hidden="true"><Window sermon={latest} /></a>
+      <div>
+        <p class="which">The latest sermon</p>
+        <h2><a href={latest.href}>{latest.title}</a></h2>
+        <p>{latest.passage}</p>
+        <p class="by">{latest.speaker}<br />{latest.dateText}</p>
+        <a class="button light" href={latest.href}>{latest.action}</a>
+      </div>
+    </article>}
+  </section>
+
+  {before.length > 0 && <section class="night earlier">
+    <h2>Earlier sermons</h2>
+    <ul>{before.map((s) => <li><a href={s.href}><Window sermon={s} aria-hidden="true" /><h3>{s.title}</h3></a></li>)}</ul>
+    <form action="/sermons/" role="search"><label for="find">Search every sermon</label><div><input id="find" type="search" name="q" /><button class="button light">Search</button></div></form>
+  </section>}
+
+  <section class="sunday">
+    <Photo src="worship-singing.webp" alt="The congregation standing to sing from hymn books, under tall leaded windows" sizes="(min-width: 60rem) 60vw, 150vw" />
+    <div class="words">
+      <h2>Worship with us on Sunday</h2>
+      <p>Faith Alone is a Presbyterian church. Each Lord’s Day we read God’s word and hear it preached. We pray, we sing psalms and hymns, and we come to the Lord’s Table.</p>
+      <dl><div><dt>{clock(school.time)}</dt><dd>Sunday school<span>{school.note}</span></dd></div><div><dt>{clock(worship.time)}</dt><dd>Worship<span>{lines().join(', ')}</span></dd></div></dl>
+      <p><a class="button" href="/sundays/">Coming for the first time</a></p>
+    </div>
+  </section>
+
+  <section class="beliefs">
+    <h2>What we believe</h2>
+    <p class="intro">Five short phrases Christians have used for five hundred years to say what the good news is.</p>
+    <ul>{beliefs.map((b) => <li><a href={`/what-we-believe/#${b.id}`}><svg viewBox="-33 -33 66 66" aria-hidden="true"><circle r="31" fill={glassOf(emblemOfBelief[b.id]).field} stroke="#1b2230" stroke-width="2" /><Emblem name={emblemOfBelief[b.id]} /></svg><div><h3>{b.name}</h3><p>{b.asks}</p></div></a></li>)}</ul>
+  </section>
+
+  <section class="people">
+    <h2>Elders and staff</h2>
+    <ul>{[...elders, ...staff].map((p) => <li><Photo src={p.photo} alt="" sizes="(min-width: 60rem) 26rem, 80vw" style={`--at: ${p.at}`} /><h3>{p.name}</h3><p>{p.role}</p></li>)}</ul>
+    <p class="more"><a href="/leaders/">What each of them does</a></p>
+  </section>
+
+  <section class="week">
+    <Photo src="fellowship-meal.webp" alt="People of all ages eating together at long tables in the church hall" sizes="(min-width: 60rem) 60vw, 140vw" />
+    <div class="words">
+      <h2>One body in Christ</h2>
+      <p>So in Christ we who are many are one body, and each member belongs to one another. <span class="ref">Romans 12:5</span></p>
+      <ul>{[...life, outreach[0]].map((l) => <li><a href={`/life/#${l.id}`}>{l.name}</a><span>{said(l)}</span></li>)}</ul>
+    </div>
+  </section>
+</Page>
+<style>
+  .night { background: var(--night); color: #fff; --link: #fff; padding-inline: var(--side); }
+  .open { padding-block: 1.8rem 2.5rem; }
+  .verse h1 { margin-bottom: 0.25em; max-width: 11em; }
+  .verse p { color: var(--lamp); font-weight: 600; margin-bottom: 1.6rem; }
+  .latest { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.25rem; align-items: center; }
+  .glass { filter: drop-shadow(0 0 2.2rem rgb(255 225 150 / 0.32)); }
+  .latest h2 { font-size: clamp(1.7rem, 4vw, 3.4rem); } .latest h2 a, .earlier a { color: inherit; text-decoration: none; }
+  .latest h2 a:hover, .earlier a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
+  .which { color: var(--lamp); font-weight: 600; line-height: 1.25; margin-bottom: 0.6rem; }
+  .latest div p { margin-bottom: 0.5rem; } .by { color: #c3cde0; font-size: 1rem; } .latest .button { margin-top: 0.6rem; }
+  .earlier { padding-block: 1rem 3.5rem; }
+  .earlier ul { list-style: none; margin: 1.2rem 0 2.5rem; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
+  .earlier h3 { margin: 0.8rem 0 0; font-size: 1.3rem; text-align: center; }
+  form { max-width: 34rem; } label { display: block; font-weight: 600; margin-bottom: 0.4rem; } form div { display: flex; gap: 0.5rem; }
+  input { flex: 1; min-width: 0; border: 0; border-radius: 0.3rem; padding: 0.7rem 0.9rem; font: inherit; }
+  .words { padding: 2.5rem var(--side) 3.5rem; }
+  .sunday :global(img), .week :global(img) { display: block; width: 100%; height: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 45% 50%; }
+  .week :global(img) { object-position: 68% 50%; }
+  dl { margin: 1.5rem 0 2rem; } dl div { display: grid; grid-template-columns: 5.5rem 1fr; padding: 0.9rem 0; border-top: 1px solid var(--hair); align-items: baseline; }
+  dt { font: 600 1.6rem/1.1 var(--serif); font-feature-settings: 'lnum'; } dd { margin: 0; font-weight: 600; } dd span { display: block; font-weight: 400; color: var(--quiet); }
+  .beliefs { background: var(--pale); padding: 3.5rem var(--side); }
+  .intro { max-width: 34rem; }
+  .beliefs ul { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.4rem; }
+  .beliefs a { display: grid; grid-template-columns: 5rem 1fr; gap: 1.1rem; align-items: center; color: inherit; text-decoration: none; }
+  .beliefs li p { margin: 0; color: var(--quiet); line-height: 1.35; } .beliefs a:hover h3 { text-decoration: underline; }
+  .people { padding: 3.5rem var(--side); }
+  .people ul { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 0.9rem; }
+  .people :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--at) 50%; border-radius: 0.3rem; }
+  .people h3 { font-size: 1.15rem; margin: 0.6rem 0 0; } .people li p { margin: 0; color: var(--quiet); font-size: 1rem; line-height: 1.3; }
+  .more { margin: 1.8rem 0 0; font-weight: 600; }
+  .ref { color: var(--quiet); white-space: nowrap; }
+  .week ul { list-style: none; margin: 1.5rem 0 0; padding: 0; } .week li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; border-top: 1px solid var(--hair); padding: 0.7rem 0; } .week li a { font-weight: 600; } .week li span { color: var(--quiet); }
+  @media (min-width: 60rem) {
+    .open { display: grid; grid-template-columns: 1fr 1.15fr; gap: 4rem; align-items: center; padding-block: 2.5rem 3.5rem; }
+    .latest { grid-template-columns: 17rem 1fr; gap: 2.5rem; }
+    .earlier { padding-block: 2.5rem 4.5rem; border-top: 1px solid rgb(255 255 255 / 0.2); display: grid; grid-template-columns: 1fr auto; align-items: end; }
+    .earlier ul { grid-column: 1 / -1; order: 3; grid-template-columns: repeat(4, 11rem); justify-content: space-between; margin: 2.5rem 0 0; }
+    .earlier h2 { margin: 0; }
+    .sunday, .week { display: grid; grid-template-columns: 1.25fr 1fr; } .week .words { order: -1; } .week { grid-template-columns: 1fr 1.25fr; }
+    .words { padding-block: 4.5rem; align-self: center; }
+    .beliefs { padding-block: 5rem; } .beliefs ul { grid-template-columns: repeat(5, 1fr); gap: 2rem; } .beliefs a { grid-template-columns: 1fr; justify-items: center; text-align: center; align-content: start; } .beliefs svg { width: 8rem; }
+    .people { padding-block: 5rem; } .people ul { grid-template-columns: repeat(6, 1fr); gap: 1.5rem; }
+  }
+</style>

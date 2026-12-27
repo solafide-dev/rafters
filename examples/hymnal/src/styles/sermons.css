@@ -1,0 +1,4 @@
+/* The sermon pages in this website's look. ChurchKit makes what is inside them. */
+:root { --ck-text: var(--ink); --ck-muted: var(--quiet); --ck-line: var(--line); --ck-surface: var(--paper); --ck-accent: var(--cloth); --ck-on-accent: #fff; --ck-accent-soft: var(--wall); --ck-mark: #f3d9a4; --ck-on-mark: var(--ink); --ck-reading: #e6eeec; --ck-shadow: none; --ck-display: var(--face); --ck-sans: var(--face); --ck-radius: 0px; --ck-pill-radius: 0px; }
+/* "All 5 sermons →" stays on one line. */
+body .ck a[href$="/all/"] { white-space: nowrap; }

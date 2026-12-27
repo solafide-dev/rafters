@@ -1,0 +1,28 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import Question from '../components/Question.astro';
+import Verses from '../components/Verses.astro';
+import { elders, staff } from '../facts.js';
+---
+<Page title="Elders and staff" description="The elders and staff of Faith Alone Church, a test church. Their names and portraits are samples.">
+  <header class="chapter"><h1>Elders and staff</h1><p>Four questions about the people who lead the church and serve it.</p></header>
+  <div class="book">
+    <Question n={1} asks="Who is the head of the church?" texts={['Colossians 1:18', 'Ephesians 1:22']}>
+      <p class="opening"><span class="cap">J</span>esus Christ. The church is his, and everyone who serves in it answers to him.</p>
+    </Question>
+    <Question n={2} asks="Who are the elders?" texts={['Acts 14:23', 'Titus 1:5–9']}>
+      <p>The congregation chooses them to teach, to pray, and to care for its members. The pastor is one of them.</p>
+      <ul class="persons">{elders.map((p, i) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 60rem) 30rem, 90vw" style={`--at: ${p.at}`} first={i === 0} /><div><h3>{p.name}</h3><p class="role">{p.role}</p><p>{p.about}</p></div></li>)}</ul>
+    </Question>
+    <Question n={3} asks="How are they to lead?" texts={['Hebrews 13:17']}>
+      <p>As shepherds, and not as masters.</p>
+      <Verses passage="1 Peter 5:2-4" />
+    </Question>
+    <Question n={4} asks="Who serves through the week?" texts={['1 Peter 4:10']}>
+      <p>The staff of the church. For a baptism, a wedding or a funeral, ask in the church office.</p>
+      <ul class="persons">{staff.map((p) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 60rem) 30rem, 90vw" style={`--at: ${p.at}`} /><div><h3>{p.name}</h3><p class="role">{p.role}</p><p>{p.about}</p></div></li>)}</ul>
+      <p class="sample">The names, the portraits and the duties are samples.</p>
+    </Question>
+  </div>
+</Page>

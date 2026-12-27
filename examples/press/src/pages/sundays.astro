@@ -1,0 +1,44 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import Question from '../components/Question.astro';
+import Verses from '../components/Verses.astro';
+import { church, clock } from '../../kit/church.mjs';
+import { order, school, worship } from '../facts.js';
+---
+<Page title="Sundays" description="Questions people ask before they come to Faith Alone Church, a test church, for the first time.">
+  <header class="chapter"><h1>Sundays</h1><p>Six questions people ask before they come to church for the first time, or for the first time in years.</p></header>
+  <div class="book">
+    <Question n={1} asks="When do you worship, and where?" texts={['Psalm 122:1', 'Hebrews 10:25']}>
+      <p class="opening"><span class="cap">O</span>n Sunday, the Lord’s Day, because on that day Christ rose from the dead. The service begins at {clock(worship.time)}. Before it, at {clock(school.time)}, there is Sunday school for every age.</p>
+      <dl class="hours"><div><dt>{school.name}</dt><dd>{clock(school.time)}</dd></div><div><dt>{worship.name}</dt><dd>{clock(worship.time)}</dd></div><div><dt>{church.place.street}</dt><dd>{church.place.city}</dd></div></dl>
+      <p class="sample">The times and the address are samples.</p>
+    </Question>
+  </div>
+  <Photo class="plate" src="after-the-service.webp" alt="People of all ages talking outside the stone church after the service" sizes="(min-width: 60rem) 62rem, 150vw" style="--at: 42%" first />
+  <div class="book">
+    <Question n={2} asks="What happens in the service?" texts={['Colossians 3:16', '1 Timothy 4:13']}>
+      <p>Seven things, in the same order each week:</p>
+      <ol class="rite">{order.map((o) => <li><h3>{o.name}</h3><p>{o.says}</p></li>)}</ol>
+    </Question>
+    <Question n={3} asks="What is the Lord’s Supper?" texts={['Matthew 26:26–28']}>
+      <p>It is the meal that Christ gave his church. We come to his table every Lord’s Day, to remember his death and to proclaim it.</p>
+      <Verses passage="1 Corinthians 11:26" />
+    </Question>
+  </div>
+  <Photo class="plate" src="lords-supper.webp" alt="Elders bringing the bread along the pews, and the pastor behind the table" sizes="(min-width: 60rem) 62rem, 130vw" style="--at: 50%" />
+  <div class="book">
+    <Question n={4} asks="May I bring my children?" texts={['Matthew 19:14', 'Deuteronomy 6:6–7']}>
+      <p>Please do. They have their own classes in Sunday school, where they learn the whole Bible and the catechism alongside it. In worship they sit with their parents, and they need not be silent.</p>
+      <Photo class="inset" src="childrens-class.webp" alt="A teacher reading the Bible to a class of children" sizes="(min-width: 60rem) 36rem, 100vw" style="--at: 22%" />
+    </Question>
+    <Question n={5} asks="What will be asked of me?" texts={['Isaiah 55:1']}>
+      <p>Nothing. You may sing, or only listen. The words of the psalms and hymns are in the hymnal in the pew.</p>
+    </Question>
+    <Question n={6} asks="What if I am not a Christian?" texts={['John 6:37']}>
+      <p>Then we are especially glad that you would come. Hear what Christ says, and ask us anything.</p>
+      <Verses passage="Matthew 11:28" />
+      <p class="acts"><a class="button" href="/what-we-believe/">What we believe</a> <a href="/sermons/">Listen to a sermon first</a></p>
+    </Question>
+  </div>
+</Page>

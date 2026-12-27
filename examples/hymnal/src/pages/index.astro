@@ -1,0 +1,87 @@
+---
+// Psalm 100, stanza by stanza. Each one opens a part of the page.
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import Tune from '../components/Tune.astro';
+import Stanza from '../components/Stanza.astro';
+import { psalm, tune } from '../psalm.js';
+import { latestSermon } from '../../kit/sermons.mjs';
+import { church, clock } from '../../kit/church.mjs';
+import { beliefs, elders, staff, life, outreach, said, school, worship } from '../facts.js';
+const s = latestSermon();
+const inTheWeek = [...life, outreach[0]];
+---
+<Page>
+  <section class="open">
+    <div class="open-music">
+      <h1 class="said">{psalm[0].slice(0, 2).join(' ')}</h1>
+      <Tune notes={tune[0]} words="All peo- ple that on earth do dwell," no="1" />
+      <Tune notes={tune[1]} words="Sing to the Lord with cheer- ful voice." />
+      <p class="ref">Psalm 100, to the tune Old Hundredth</p>
+    </div>
+    <Photo src="worship-singing.webp" alt="The congregation standing to sing from hymn books" sizes="(min-width: 60rem) 90vw, 200vw" style="--at: 30%" first />
+  </section>
+
+  <section class="part gather">
+    <div>
+      <p class="rest">{psalm[0].slice(2).map((l) => <span>{l} </span>)}</p>
+      <h2>Worship with us on Sundays at {clock(worship.time)}</h2>
+      <p class="lead">Faith Alone is a Presbyterian church. Each Lord’s Day we gather to praise God, to hear his word preached, and to come to the Lord’s Table.</p>
+    </div>
+    <div>
+      <dl class="times">{[school, worship].map((m) => <div><dt>{clock(m.time)}</dt><dd><strong>{m.name}</strong>{m.note}</dd></div>)}</dl>
+      <p class="where">{church.place.street}, {church.place.city}<span>The times and the address are samples.</span></p>
+      <p><a class="button" href="/sundays/">Plan a visit</a></p>
+    </div>
+  </section>
+
+  <section class="folk">
+    <div class="part">
+      <Stanza n={2} />
+      <div><h2>The people of the church</h2><p>We belong to Christ, and so to one another. Through the week we study the Bible, pray, eat together and serve our neighbors.</p></div>
+    </div>
+    <Photo class="wide" src="fellowship-meal.webp" alt="People of all ages eating together at long tables in the church hall" sizes="(min-width: 60rem) 100vw, 140vw" style="--at: 66%" />
+    <div class="part index-part">
+      <ul class="index">{inTheWeek.map((l) => <li><a href={`/life/#${l.id}`}>{l.name}</a><span>{said(l)}</span></li>)}</ul>
+      <div class="pair">
+        <Photo src="small-group.webp" alt="Eight people in a living room with open Bibles" sizes="(min-width: 60rem) 45vw, 90vw" />
+        <Photo src="food-pantry.webp" alt="A volunteer handing a bag of groceries to a neighbor" sizes="(min-width: 60rem) 45vw, 90vw" />
+      </div>
+    </div>
+    <div class="part">
+      <h2>Elders and staff</h2>
+      <p class="lead">The elders shepherd the church under Christ. They teach, they pray, and they care for its members.</p>
+      <ul class="people">{elders.map((p) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 60rem) 45rem, 70vw" style={`--at: ${p.at}`} /><h3>{p.name}</h3><p>{p.role}</p></li>)}</ul>
+      <ul class="staff">{staff.map((p) => <li><h3>{p.name}</h3><p>{p.role}</p></li>)}</ul>
+      <p><a href="/leaders/">Meet the elders and staff</a></p>
+    </div>
+  </section>
+
+  <section class="gates">
+    <Photo src="outside-autumn.webp" alt="The stone church in autumn, with its square tower and oak door" sizes="(min-width: 60rem) 60vw, 190vw" style="--at: 52%" />
+    <div class="gates-words">
+      <Stanza n={3} />
+      <h2>Your first Sunday</h2>
+      <p>The service begins at {clock(worship.time)}. We sing psalms and hymns, confess our sins, hear God’s promise of pardon, and listen to a sermon from the Bible. Children are welcome to worship with their parents.</p>
+      <p><a class="button light" href="/sundays/">What a Sunday is like</a></p>
+    </div>
+  </section>
+
+  <section class="truth part">
+    <Stanza n={4} />
+    <div class="truth-cols">
+      <div>
+        <h2>What we believe</h2>
+        <p>Five short phrases that Christians have used for five hundred years to say what the good news is.</p>
+        <ul class="solas">{beliefs.map((b) => <li><a href={`/what-we-believe/#${b.id}`}>{b.name}</a></li>)}</ul>
+      </div>
+      {s && <div>
+        <h2>The latest sermon</h2>
+        <Photo src="worship-preaching-near.webp" alt="The pastor preaching from the pulpit" sizes="(min-width: 60rem) 45vw, 100vw" style="--at: 60%" />
+        <h3 class="title"><a href={s.href}>{s.title}</a></h3>
+        <p>{s.passage && <>{s.passage.replace(/-/g, '–')}<br /></>}{[s.speaker, s.dateText].filter(Boolean).join(', ')}</p>
+        <p class="acts"><a class="button" href={s.href}>{s.action} to the sermon</a><a href="/sermons/">All sermons</a></p>
+      </div>}
+    </div>
+  </section>
+</Page>

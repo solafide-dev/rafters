@@ -1,0 +1,23 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import Question from '../components/Question.astro';
+import Verses from '../components/Verses.astro';
+import { beliefs } from '../facts.js';
+import { sermons } from '../../kit/sermons.mjs';
+const text = { scripture: '2 Timothy 3:16-17', grace: 'Ephesians 2:8-9', faith: 'Romans 3:22-24', christ: 'Acts 4:12', glory: 'Romans 11:36' };
+const all = sermons();
+const sermon = (b) => all.find((s) => s.id.includes(b.sermon) || b.sermon.includes(s.id));
+---
+<Page title="What we believe" description="Five questions about the good news of Jesus Christ, answered from Scripture.">
+  <header class="chapter"><h1>What we believe</h1><p>Five questions about the good news of Jesus Christ, each one answered from Scripture. Christians have given these answers for five hundred years.</p></header>
+  <div class="book beliefs">
+    {beliefs.map((b, i) => { const s = sermon(b); return <Question n={i + 1} asks={b.asks} id={b.id}>
+      <p class="short">{b.name}.</p>
+      <p>{b.says}</p>
+      <Verses passage={text[b.id]} />
+      {s && <p class="hear"><a href={s.href}>{s.action} to the sermon<span class="said">: {s.title}</span></a></p>}
+    </Question>; })}
+  </div>
+  <Photo class="plate" src="pulpit-bible.webp" alt="An open Bible on the pulpit" sizes="(min-width: 60rem) 62rem, 130vw" style="--at: 65%" />
+</Page>

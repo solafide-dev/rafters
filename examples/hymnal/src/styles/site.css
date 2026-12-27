@@ -1,0 +1,75 @@
+@import '@fontsource-variable/besley';
+@import '@fontsource-variable/besley/wght-italic.css';
+/* The cloth of a hymnal, its paper, and the pale wall behind the singers. */
+:root {
+  --cloth: #17404a; --deep: #0f2f37; --wall: #d8e5e2; --paper: #fdfcf8; --ink: #15272b; --quiet: #4b6064; --line: #b4c6c4; --wood: #8a4a1c; --mark-cross: #8a4a1c;
+  --face: 'Besley Variable', 'Century Schoolbook', Georgia, serif;
+  --side: max(clamp(1.25rem, 5vw, 5rem), (100vw - 84rem) / 2);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--face); }
+img, video { display: block; max-width: 100%; height: auto; } picture { display: contents; } source { display: none; }
+h1, h2, h3, p, ul, ol, dl, dd, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+h1, h2 { font-weight: 500; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; } h1 { font-size: clamp(2.5rem, 5vw, 4rem); } h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); } h3 { font-size: 1.125rem; font-weight: 650; line-height: 1.35; }
+a { color: var(--cloth); text-underline-offset: .22em; text-decoration-thickness: 1px; font-weight: 550; } a:hover { text-decoration-thickness: 2px; } :focus-visible { outline: 3px solid #2f8296; outline-offset: 3px; }
+cite { display: block; font-style: normal; font-size: 1rem; font-weight: 600; margin-top: .75rem; }
+.said, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lead { font-size: 1.1875rem; line-height: 1.55; } .button { display: inline-block; background: var(--cloth); color: #fff; padding: .7rem 1.3rem; text-decoration: none; font-weight: 600; } .button:hover { background: var(--deep); } .button.light { background: #fff; color: var(--deep); }
+.part { padding: 3.25rem var(--side); } .part h2 + * { margin-top: .75rem; }
+
+.test { background: var(--cloth); color: #fff; font-size: .875rem; line-height: 1.4; padding: .55rem var(--side); }
+.top { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: .8rem var(--side); background: var(--wall); }
+.name { display: flex; align-items: center; gap: .6rem; font-size: 1.1875rem; font-weight: 600; letter-spacing: -.02em; color: var(--ink); text-decoration: none; } .name svg { height: 2.1rem; }
+[data-menu-button] { font: 600 1rem var(--face); color: var(--cloth); background: none; border: 1.5px solid var(--cloth); padding: .5rem .9rem; }
+.top nav a { display: block; color: var(--ink); text-decoration: none; } .top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--wood); text-decoration-thickness: 2px; }
+@media (max-width: 63.99rem) { kit-menu:defined:not([data-open]) [data-menu] { display: none; } .top nav { position: absolute; inset: 100% 0 auto; background: var(--paper); padding: .5rem var(--side) 1rem; box-shadow: 0 1rem 1.5rem #0002; } .top nav a { padding: .8rem 0; font-size: 1.1875rem; border-bottom: 1px solid var(--line); } }
+@media (min-width: 64rem) { [data-menu-button] { display: none; } .top ul { display: flex; gap: 2rem; } .top nav a { padding: .5rem 0; font-size: 1rem; } }
+
+/* The first line of the psalm, with its tune. */
+.open { background: var(--wall); } .open-music { padding: .75rem var(--side) 1.25rem; color: var(--deep); } .open-music .tune + .tune { margin-top: .4rem; } .open .ref { font-style: italic; color: var(--quiet); margin-top: .5rem; }
+.open img { width: 100%; height: 17rem; object-fit: cover; object-position: var(--at) 100%; }
+@media (min-width: 64rem) { .open { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; } .open-music { padding-right: 3.5rem; } .open img { height: min(44rem, 74vh); } .open-music .tune + .tune { margin-top: 1.5rem; } .open .ref { margin-top: 1.25rem; font-size: 1.125rem; } }
+
+.gather { padding-top: 1.5rem; } .times { border-top: 1px solid var(--line); margin-top: 1.75rem; } .times > div { display: grid; grid-template-columns: 6.25rem 1fr; padding: .9rem 0; border-bottom: 1px solid var(--line); } .times dt { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; } .times strong { display: block; font-weight: 650; } .times dd { line-height: 1.45; }
+.where { margin: 1rem 0 1.25rem; font-weight: 600; } .where span { display: block; font-weight: 400; font-size: .9375rem; color: var(--quiet); }
+
+/* A stanza: its number, and its four lines, each a little in from the last where there is no room. */
+.rest { font-size: clamp(.9375rem, 4.3vw, 1.5rem); line-height: 1.6; font-style: italic; letter-spacing: -.015em; margin-bottom: 1.1rem; } .rest span { display: block; }
+.stanza { display: grid; grid-template-columns: 1.4rem 1fr; } .stanza .no { font-size: 1.125rem; line-height: 1.7rem; font-weight: 700; color: var(--wood); } .stanza p { font-size: clamp(.9375rem, 4.3vw, 1.75rem); line-height: 1.6; font-style: italic; letter-spacing: -.015em; } .stanza p span { display: block; padding-left: 1em; text-indent: -1em; } .stanza + * { margin-top: 2rem; }
+.folk { background: var(--paper); border-top: 1px solid var(--line); } .wide { width: 100%; height: 19rem; object-fit: cover; object-position: var(--at) 60%; }
+.index li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); } .index li:first-child { border-top: 1px solid var(--line); } .index span { color: var(--quiet); }
+.pair { display: grid; gap: .5rem; margin-top: 2rem; } .pair img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; } .index-part { padding-bottom: 1rem; }
+.people { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-top: 1.5rem !important; } .people img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--at) 0; margin-bottom: .6rem; } .people h3, .staff h3 { font-size: 1rem; } .people p, .staff p { font-size: .9375rem; color: var(--quiet); line-height: 1.4; }
+.staff { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 1.25rem 0 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.gates { background: var(--cloth); color: #fff; } .gates img { width: 100%; height: 22rem; object-fit: cover; object-position: var(--at) 50%; } .gates-words { padding: 2.75rem var(--side) 3.25rem; } .gates .no { color: #f0c79f; } .gates h2 + p { margin: .75rem 0 1.5rem; }
+.truth { background: var(--wall); } .solas { margin-top: 1.25rem; border-top: 1px solid #9fb6b4; } .solas a { display: block; padding: .75rem 0; border-bottom: 1px solid #9fb6b4; font-size: 1.25rem; text-decoration: none; } .solas a:hover { text-decoration: underline; }
+.truth-cols > div + div { margin-top: 3rem; } .truth img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: var(--at) 50%; margin-top: 1rem; } .title { font-size: 1.625rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; margin: 1.25rem 0 .4rem; } .title a { text-decoration: none; font-weight: inherit; } .acts { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.25rem; }
+
+.verse { font-size: clamp(1.1875rem, 2vw, 1.625rem); line-height: 1.5; font-style: italic; margin-top: 1rem; max-width: 46rem; }
+.life { display: grid; gap: 2.5rem; margin-top: 1.5rem !important; } .life img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: var(--at) 50%; margin-bottom: 1rem; } .life h3 { font-size: 1.375rem; font-weight: 550; } .when { color: var(--wood); font-weight: 600; margin-bottom: .3rem; }
+
+.foot { background: var(--deep); color: #eef5f3; padding: 3.25rem var(--side) 2.5rem; } .foot a { color: #fff; } .dox p { font-size: clamp(.9375rem, 4.3vw, 1.625rem); line-height: 1.5; font-style: italic; } .dox p span { display: block; } .dox-tune { margin-top: 1.5rem; max-width: 34rem; }
+.foot-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; margin: 2.5rem 0 1.75rem; } .foot-cols p { grid-column: 1 / -1; } .foot-cols li a { display: inline-block; padding: .35rem 0; } .foot .small { font-size: .875rem; line-height: 1.55; color: #bdd0cf; max-width: 52rem; }
+@media (min-width: 64rem) {
+  .part, .gather { padding-block: 5.5rem; } .gather, .folk > .part:first-child { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; } .gather .times { margin-top: 0; } .stanza + * { margin-top: 0; } .stanza { grid-template-columns: 2.5rem 1fr; } .stanza .no { font-size: 1.5rem; line-height: 2.8rem; }
+  .wide { height: 36rem; } .index-part { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; } .pair { margin: 0; align-content: start; } .people { gap: 2rem; } .staff { gap: 2rem; } .people img { aspect-ratio: 1; }
+  .gates { display: grid; grid-template-columns: 1.1fr 1fr; } .gates img { height: 100%; } .gates-words { padding: 5rem var(--side) 5rem 4.5rem; } .gates .stanza + h2 { margin-top: 2.5rem; } .gates .stanza p { font-size: 1.4rem; } .gates .stanza .no { line-height: 2.2rem; } .truth-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-top: 3.5rem !important; } .truth-cols > div + div { margin: 0; } .truth img { aspect-ratio: 16 / 9; }
+  .life { grid-template-columns: repeat(3, 1fr); } .dox { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; } .dox-tune { margin: 0; } .foot-cols { grid-template-columns: 2fr 1fr 1fr; } .foot-cols p { grid-column: auto; }
+}
+/* Inner pages. Each opens on the wall's green, with its name and a line of the psalm. */
+.opening { background: var(--wall); padding: 1.75rem var(--side) 2rem; } .opening .lead { margin-top: .75rem; max-width: 36rem; } .opening figure { margin: 1.5rem 0 0; color: var(--deep); } .opening figcaption { font-size: .9375rem; font-style: italic; color: var(--quiet); margin-top: .25rem; } .opening .acts { margin-top: 1.5rem; } .lost { padding-block: 3rem 5rem; }
+.samples { font-size: .9375rem; color: var(--quiet); margin-top: 2rem; }
+.service { background: var(--wall); } .numbered { counter-reset: n; margin-top: 1.5rem; } .numbered li { counter-increment: n; display: grid; grid-template-columns: 2.75rem 1fr; padding: .9rem 0; border-top: 1px solid #9fb6b4; } .numbered li::before { content: counter(n); grid-row: span 2; font-size: 1.75rem; line-height: 1.1; color: var(--wood); } .numbered h3 { font-size: 1.25rem; font-weight: 550; }
+.gates .verse { margin: 1rem 0; } .gates .when { color: #f0c79f; margin: .5rem 0 .3rem; } .gates .when + p { margin: 0; } .choir .when { margin-top: .5rem; } .choir .verse { margin-top: 1.75rem; } .week { padding-top: 0; }
+.asked > * + * { margin-top: .75rem; }
+.creeds .creed-in { padding: 2.5rem var(--side); display: grid; grid-template-columns: 2.1rem 1fr; } .creeds li:nth-child(even) { background: var(--wall); } .creeds .no { font-size: 1.75rem; line-height: 1.12; color: var(--wood); } .asks { font-style: italic; margin: .5rem 0 .9rem; } .creeds blockquote { grid-column: 2; margin-top: 1.4rem; padding-left: 1rem; border-left: 2px solid var(--wood); } .hear { margin-top: 1.1rem; line-height: 1.4; } .hear span { display: block; font-size: .9375rem; color: var(--quiet); }
+.shepherds { display: grid; gap: 2.25rem; margin-top: 1.75rem; } .shepherds img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: var(--at) 0; margin-bottom: .9rem; } .shepherds h3 { font-size: 1.5rem; font-weight: 500; letter-spacing: -.02em; } .flock .verse + p { margin-top: 1.25rem; }
+@media (min-width: 40rem) and (max-width: 63.99rem) { .life, .shepherds { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 64rem) {
+  .opening { display: grid; grid-template-columns: 1fr 1.05fr; gap: 5rem; align-items: center; padding-block: 3.5rem; } .opening figure { margin: 0; } .lost { padding-block: 7rem; }
+  .service .part, .asked, .flock { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; } .numbered { margin: 0; } .asked > * + *, .flock .verse { margin-top: 0; } .choir .verse { margin: 0; } .life.two { grid-template-columns: 1fr 1fr; } .life.two img { aspect-ratio: 16 / 9; }
+  .creeds .creed-in { grid-template-columns: 4rem 1.35fr 1fr; padding-block: 4.5rem; } .creeds .no { font-size: 2.5rem; } .creeds blockquote { grid-column: auto; margin: .5rem 0 0 4rem; padding-left: 1.75rem; align-self: start; font-size: 1.1875rem; } .shepherds { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 3rem; } .shepherds img { aspect-ratio: 1; }
+  /* Five things in the week: two, and three below them. */
+  .week .life { grid-template-columns: repeat(6, 1fr); } .week .life li { grid-column: span 2; } .week .life li:nth-child(-n+2) { grid-column: span 3; } .week .life li:nth-child(-n+2) img { aspect-ratio: 16 / 9; }
+}

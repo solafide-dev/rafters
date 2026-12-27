@@ -1,0 +1,27 @@
+---
+// The church's week and its outreach: below a piece of the harvest.
+import Page from '../layouts/Page.astro';
+import Top from '../components/Top.astro';
+import Scene from '../components/Scene.astro';
+import Photo from '../../kit/Photo.astro';
+import { life, outreach, said } from '../facts.js';
+---
+<Page title="Church life" description="Small groups, prayer, children, youth, music, the fellowship meal, the food pantry and our missionaries.">
+  <Top name="field" title="Church life" ref="Galatians 6:9">Let us not grow weary in well-doing, for in due time we will reap a harvest if we do not give up.</Top>
+  <div class="sheet">
+    <h2>In the week</h2>
+    <ul>{life.map((l) => <li id={l.id}><Photo src={l.photo} alt={l.alt} sizes="(min-width: 56rem) 45vw, 130vw" style={`--at: ${l.at}`} /><div><h3>{l.name}</h3><p class="when">{said(l)}</p><p>{l.says}</p></div></li>)}</ul>
+    <h2>Outreach</h2>
+    <ul>{outreach.map((l) => <li id={l.id}>{l.photo && <Photo src={l.photo} alt={l.alt} sizes="(min-width: 56rem) 45vw, 130vw" style={`--at: ${l.at}`} />}<div><h3>{l.name}</h3><p class="when">{said(l)}</p><p>{l.says}</p></div></li>)}</ul>
+    <p class="sample">All of it is open to members and visitors alike. The days, the times and the events are samples.</p>
+  </div>
+  <Scene name="church" ref="Psalm 27:4">To dwell in the house of the LORD all the days of my life</Scene>
+</Page>
+<style>
+  .sheet { background: var(--sheet); padding: 0 var(--edge) 3.5rem; }
+  .sample { color: var(--quiet); margin: 3rem 0 0; }
+  h2 { font-size: 2.3rem; margin: 2.2rem 0 1rem; } ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.4rem; }
+  ul :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: var(--at) 60%; }
+  h3 { font-size: 1.8rem; font-weight: 600; margin: 0.9rem 0 0; } .when { font-style: italic; color: var(--quiet); margin: 0 0 0.4rem; } li p:last-child { margin: 0; }
+  @media (min-width: 56rem) { .sheet { padding-block: 1rem 5rem; } ul { grid-template-columns: repeat(3, 1fr); gap: 3rem 2rem; } }
+</style>

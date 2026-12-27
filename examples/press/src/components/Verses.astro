@@ -1,0 +1,15 @@
+---
+// Verses set as in a printed Bible, with their numbers in red:   <Verses passage="Romans 3:22-24" />
+// The words come from the Bible that ChurchKit puts in sermon-pages/bible/. With no such file it shows nothing. `most` is how many verses at most.
+import fs from 'node:fs';
+const { passage = '', most = 6 } = Astro.props;
+const [, book, chapter, from, to] = passage.replace(/[–—]/g, '-').match(/^(.+?) (\d+):(\d+)(?:-(\d+))?$/) || [];
+const file = book && `sermon-pages/bible/${book.toLowerCase().replace(/ /g, '-')}/${chapter}.json`;
+const all = file && fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+const verses = all.map((words, i) => ({ n: i + 1, words })).slice(from - 1, Math.min(to || from, +from + most - 1));
+// A quotation that opened before these verses, or closes after them, would leave one mark standing alone.
+const text = verses.map((v) => v.words).join(' '), marks = (c) => text.split(c).length - 1;
+if (marks('”') > marks('“')) verses.at(-1).words = verses.at(-1).words.replace(/”(?=[^”]*$)/, '');
+if (marks('“') > marks('”')) verses[0].words = verses[0].words.replace('“', '');
+---
+{verses.length > 0 && <blockquote class="verses"><p>{verses.map((v) => <><sup>{v.n}</sup>{v.words} </>)}</p><cite>{passage.replace(/-/g, '–')}</cite></blockquote>}

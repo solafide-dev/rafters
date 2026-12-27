@@ -1,0 +1,14 @@
+---
+// The top of an inner page: its name, what stands in the slot, and one line of the psalm with its music.
+//   <Opening title="Sundays" stanza={3} line={1} words="O en- ter then his gates with praise,">…</Opening>
+// `words` is that line in syllables, as Tune.astro wants them. The build stops when they are not the words in psalm.js.
+import Tune from './Tune.astro';
+import { psalm, tune } from '../psalm.js';
+const { title, stanza, line, words } = Astro.props;
+const text = psalm[stanza - 1][line - 1];
+if (words.replace(/- /g, '') !== text) throw new Error(`<Opening>: "${words}" is not line ${line} of stanza ${stanza} in psalm.js, "${text}"`);
+---
+<section class="opening">
+  <div><h1>{title}</h1><slot /></div>
+  <figure><p class="said">{text}</p><Tune notes={tune[line - 1]} {words} no={line === 1 ? String(stanza) : undefined} end={line === 4} /><figcaption>Psalm 100, stanza {stanza}</figcaption></figure>
+</section>

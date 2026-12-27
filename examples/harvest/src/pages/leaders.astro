@@ -1,0 +1,29 @@
+---
+// The elders and the staff: each with a portrait and what they do.
+import Page from '../layouts/Page.astro';
+import Top from '../components/Top.astro';
+import Photo from '../../kit/Photo.astro';
+import { elders, staff } from '../facts.js';
+const groups = [
+  ['The elders', 'The elders are chosen by the congregation. They teach, pray, and care for the members of the church. The pastor is one of them.', elders],
+  ['The staff', 'The staff serve the church through the week.', staff],
+];
+---
+<Page title="Elders and staff" description="The elders and staff of Faith Alone Church, a test church. Their names and portraits are samples.">
+  <Top name="whole" at="10% 34%" title="Elders and staff" ref="1 Corinthians 3:7">So neither he who plants nor he who waters is anything, but only God, who makes things grow.</Top>
+  {groups.map(([name, says, people]) => (
+    <section>
+      <div class="about"><h2>{name}</h2><p>{says}</p></div>
+      <ul>{people.map((p) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 56rem) 45rem, 130vw" style={`--at: ${p.at}`} /><div><h3>{p.name}</h3><p class="role">{p.role}</p><p>{p.about}</p></div></li>)}</ul>
+    </section>))}
+  <p class="sample">The names, the portraits and the duties are samples.</p>
+</Page>
+<style>
+  section { padding: 2rem var(--edge) 1.5rem; } h2 { font-size: clamp(2.3rem, 4vw, 3.2rem); margin-bottom: 0.3em; } .about p { font-size: 1.35rem; line-height: 1.42; }
+  ul { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 1.6rem; } li { display: grid; grid-template-columns: 9rem 1fr; gap: 1.2rem; align-items: center; }
+  li :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: var(--at) 50%; }
+  h3 { font-size: 1.7rem; font-weight: 600; margin: 0; line-height: 1.1; } li p { margin: 0; line-height: 1.35; } .role { font-style: italic; color: var(--quiet); margin-bottom: 0.4rem; }
+  .sample { margin: 0; padding: 1rem var(--edge) 3rem; color: var(--quiet); max-width: none; }
+  @media (max-width: 23rem) { li { grid-template-columns: 6.8rem 1fr; gap: 1rem; } }
+  @media (min-width: 56rem) { section { padding-block: 3.5rem 2rem; } .about { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; border-top: 1px solid var(--line); padding-top: 3rem; } .about h2, .about p { margin: 0; } ul { grid-template-columns: repeat(3, 1fr); gap: 2.5rem 2rem; margin-top: 2.5rem; } li { display: block; } h3 { margin-top: 1rem; } }
+</style>

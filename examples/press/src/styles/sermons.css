@@ -1,0 +1,5 @@
+/* The sermon pages in the book's two inks. ChurchKit makes what is inside them. */
+:root { --ck-text: var(--ink); --ck-muted: var(--quiet); --ck-line: var(--hair); --ck-surface: var(--paper); --ck-accent: var(--red); --ck-on-accent: #fff; --ck-accent-soft: #f1e9dd; --ck-mark: #f0cf7a; --ck-on-mark: var(--ink); --ck-reading: #f1ece1; --ck-shadow: none; --ck-display: var(--serif); --ck-sans: var(--serif); --ck-radius: 0px; --ck-pill-radius: 0px; }
+/* "All 5 sermons →" stays on one line. */
+body .ck a[href$="/all/"] { white-space: nowrap; }
+body .ck h1 { font-size: clamp(2.5rem, 5vw, 4rem); }

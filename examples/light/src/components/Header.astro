@@ -1,0 +1,26 @@
+---
+// The line that says this is a test church, the name, and four places to go: no button to open, on a phone either.
+import Mark from './Mark.astro';
+import { church, menu } from '../../kit/church.mjs';
+import { testChurch } from '../facts.js';
+const items = menu(Astro.url.pathname);
+---
+<p class="test">{testChurch}</p>
+<header>
+  <a class="name" href="/"><Mark /> {church.name}</a>
+  <nav aria-label="Main"><ul>{items.map((i) => <li><a href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>)}</ul></nav>
+</header>
+<style>
+  .test { margin: 0; padding: 0.55rem var(--side); background: #dfe7f2; color: var(--night); font: 600 0.88rem/1.3 var(--sans); }
+  header { background: var(--night); color: #fff; padding: 0.9rem var(--side) 0; }
+  a { color: inherit; text-decoration: none; }
+  .name { display: inline-flex; align-items: center; gap: 0.7rem; font: 600 1.5rem/1.1 var(--serif); }
+  ul { list-style: none; margin: 0.7rem 0 0; padding: 0; display: flex; justify-content: space-between; border-block: 1px solid rgb(255 255 255 / 0.25); }
+  nav a { display: block; padding: 0.65rem 0; font: 600 1rem/1.2 var(--sans); }
+  nav a:hover, nav a[aria-current] { box-shadow: inset 0 -3px var(--lamp); }
+  @media (max-width: 22rem) { nav a { font-size: 0.88rem; } .name { font-size: 1.3rem; } }
+  @media (min-width: 52rem) {
+    header { display: flex; align-items: center; justify-content: space-between; padding-block: 1rem; }
+    ul { margin: 0; gap: 2.2rem; border: 0; }
+  }
+</style>

@@ -1,0 +1,28 @@
+@import '@fontsource-variable/vollkorn';
+@import '@fontsource-variable/figtree';
+
+/* The blue of the evening outside, white walls inside, and the glass (src/windows.js). */
+:root {
+  color-scheme: light;
+  --night: #14233f; --ink: #1a2233; --quiet: #566076; --hair: #d5dae3; --wall: #ffffff; --pale: #eef2f8;
+  --link: #1f4b96; --lamp: #f0c75a;
+  --back: var(--wall); --card: var(--wall);
+  --side: clamp(1.25rem, 5vw, 4.5rem); --wide: 76rem;
+  --serif: 'Vollkorn Variable', Georgia, serif; --sans: 'Figtree Variable', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 1.1rem/1.55 var(--sans); }
+img, svg, video { max-width: 100%; }
+main:focus { outline: none; }
+h1, h2, h3 { font-feature-settings: 'lnum'; font-family: var(--serif); font-weight: 600; line-height: 1.08; margin: 0 0 0.5em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); }
+h2 { font-size: clamp(2.1rem, 4vw, 3.1rem); }
+h3 { font-size: 1.4rem; margin-bottom: 0.2em; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+a { color: var(--link); text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+.button { display: inline-block; padding: 0.75rem 1.3rem; border: 0; border-radius: 0.3rem; background: var(--night); color: #fff; font: 600 1.05rem/1.2 var(--sans); text-decoration: none; cursor: pointer; }
+.button.light { background: var(--lamp); color: var(--night); }
+.skip { position: absolute; z-index: 20; top: 0.5rem; left: 0.5rem; background: #fff; padding: 0.6rem 1rem; }
+.skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }

@@ -1,0 +1,6 @@
+---
+// A stanza of the psalm, with its number in the margin.   <Stanza n={2} />
+import { psalm } from '../psalm.js';
+const { n } = Astro.props;
+---
+<blockquote class="stanza"><span class="no" aria-hidden="true">{n}</span><p>{psalm[n - 1].map((l) => <span>{l} </span>)}</p></blockquote>

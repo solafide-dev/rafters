@@ -1,0 +1,18 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import Opening from '../components/Opening.astro';
+import { elders, staff } from '../facts.js';
+---
+<Page title="Elders and staff" description="The elders and staff of Faith Alone Church, a test church. Their names and portraits are samples.">
+  <Opening title="Elders and staff" stanza={2} line={3} words="We are his flock, he doth us feed,"><p class="lead">The Lord is the shepherd of his church. Under him, elders care for its members and staff serve it through the week.</p></Opening>
+  <section class="part">
+    <div class="flock"><h2>The elders</h2><div><blockquote class="verse">Be shepherds of God’s flock that is among you, watching over them not out of compulsion, but willingly, as God would have you…<cite>1 Peter 5:2</cite></blockquote><p>The congregation chooses its elders. They teach, they pray, and they care for its members. The pastor is one of them.</p></div></div>
+    <ul class="shepherds">{elders.map((p, i) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 60rem) 50rem, 170vw" style={`--at: ${p.at}`} first={i === 0} /><div><h3>{p.name}</h3><p class="when">{p.role}</p><p>{p.about}</p></div></li>)}</ul>
+  </section>
+  <section class="part truth">
+    <h2>The staff</h2>
+    <ul class="shepherds">{staff.map((p) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 60rem) 50rem, 170vw" style={`--at: ${p.at}`} /><div><h3>{p.name}</h3><p class="when">{p.role}</p><p>{p.about}</p></div></li>)}</ul>
+    <p class="samples">The names, the portraits and the duties are samples.</p>
+  </section>
+</Page>

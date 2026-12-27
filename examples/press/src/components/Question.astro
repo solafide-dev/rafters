@@ -1,0 +1,10 @@
+---
+// A question and its answer, as in a catechism. `texts` are the places in Scripture, which stand in the margin.
+//   <Question n={2} asks="When do you worship?" texts={['Psalm 100:2']}>Every Lord’s Day…</Question>
+const { n, asks, texts = [], id } = Astro.props;
+---
+<section class="qa" id={id}>
+  <h2><span class="q">Question {n}</span>{asks}</h2>
+  <div class="answer"><slot /></div>
+  {texts.length > 0 && <p class="texts">{texts.map((t) => <span>{t}</span>)}</p>}
+</section>

@@ -1,0 +1,83 @@
+---
+// The first page. A piece of the harvest (src/scenes.js) with a verse of Scripture, and after it this church's own people doing what the verse says.
+import Page from '../layouts/Page.astro';
+import Harvest from '../components/Harvest.astro';
+import Scene from '../components/Scene.astro';
+import Photo from '../../kit/Photo.astro';
+import { clock, lines } from '../../kit/church.mjs';
+import { latestSermon } from '../../kit/sermons.mjs';
+import { elders, staff, life, outreach, said, school, worship } from '../facts.js';
+const s = latestSermon();
+const [pantry, missions] = outreach;
+---
+<Page>
+  <section class="first">
+    <Harvest name="whole" sizes="(min-width: 56rem) 125vw, 190vw" first />
+    <div class="card"><h1>Give thanks to the LORD, for He is good</h1><p class="ref">Psalm 107:1</p></div>
+  </section>
+
+  <section class="sheet split">
+    <div class="words">
+      <h2>Come and worship</h2>
+      <p class="lead">Faith Alone is a Presbyterian church. Salvation is God’s gift from start to finish, and every Lord’s Day we gather to thank him for it.</p>
+      <dl><div><dt>{clock(school.time)}</dt><dd>Sunday school</dd></div><div><dt>{clock(worship.time)}</dt><dd>Worship, and the Lord’s Supper</dd></div></dl>
+      <p>{lines().join(', ')}</p><p><a class="button" href="/sundays/">Your first Sunday</a></p>
+    </div>
+    <Photo src="after-the-service.webp" alt="People talking outside the stone church after the service, and the pastor shaking hands at the door" sizes="(min-width: 56rem) 60vw, 150vw" style="--at: 45%" />
+  </section>
+
+  <Scene name="meal" ref="Acts 2:46">Sharing their meals with gladness and sincerity of heart</Scene>
+  <section class="sheet split turned">
+    <Photo src="fellowship-meal.webp" alt="People of all ages eating together at long tables in the church hall" sizes="(min-width: 56rem) 60vw, 140vw" style="--at: 68%" />
+    <div class="words">
+      <h2>A church that eats together</h2>
+      <p class="lead">On the first Sunday of the month we stay after worship for a meal. Through the week we meet to learn, to sing and to pray.</p>
+      <ul class="week">{life.filter((l) => l.id !== 'meal').map((l) => <li><a href={`/life/#${l.id}`}>{l.name}</a><span>{said(l)}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <Scene name="gap" ref="Matthew 9:37">The harvest is plentiful, but the workers are few</Scene>
+  <section class="sheet split">
+    <div class="words">
+      <h2>Sent to our neighbors</h2>
+      <h3>{pantry.name}</h3><p class="when">{said(pantry)}</p><p>{pantry.says}</p>
+      <h3>{missions.name}</h3><p class="when">{said(missions)}</p><p>{missions.says}</p>
+      <p><a class="button" href="/life/#pantry">How to help</a></p>
+    </div>
+    <Photo src="food-pantry.webp" alt="A man handing a bag of groceries to a woman across a table" sizes="(min-width: 56rem) 60vw, 140vw" style="--at: 64%" />
+  </section>
+
+  {s && <><Scene name="sheaves" ref="Psalm 126:5">Those who sow in tears will reap with shouts of joy</Scene>
+  <section class="sheet split turned">
+    <Photo src="worship-preaching-near.webp" alt="The pastor preaching from the pulpit" sizes="(min-width: 56rem) 60vw, 140vw" style="--at: 63%" />
+    <div class="words">
+      <h2>The latest sermon</h2>
+      <p class="title"><a href={s.href}>{s.title}</a></p><p>{[s.passage, s.speaker, s.dateText].filter(Boolean).join(', ')}</p>
+      <p><a class="button" href={s.href}>{s.action}</a></p>
+      <form action="/sermons/" role="search"><label for="find">Search every sermon</label><div><input id="find" type="search" name="q" /><button class="button">Search</button></div></form>
+    </div>
+  </section></>}
+
+  <section class="sheet people"><h2>Elders and staff</h2>
+    <ul>{[...elders, ...staff].map((p) => <li><Photo src={p.photo} alt="" sizes="(min-width: 56rem) 30rem, 90vw" style={`--at: ${p.at}`} /><h3>{p.name}</h3><p>{p.role}</p></li>)}</ul>
+    <p class="more"><a href="/leaders/">What each of them does</a></p></section>
+</Page>
+<style>
+  .first { display: flex; flex-direction: column; height: calc(100vh - 6.9rem); height: calc(100svh - 6.9rem); }
+  .first :global(picture) { flex: 1; min-height: 0; } .first :global(.harvest) { flex: 1; min-height: 0; height: 100%; }
+  .card { width: 100%; background: var(--sheet); padding: 1.6rem var(--edge) 1.2rem; } .card h1 { margin-bottom: 0.2em; font-size: clamp(2.9rem, 5vw, 4.6rem); } .ref { margin: 0; color: var(--quiet); }
+  .sheet { background: var(--sheet); } .words { padding: 2.6rem var(--edge) 3rem; } .words h2, .people h2 { font-size: clamp(2.5rem, 4vw, 3.6rem); }
+  .split :global(img) { display: block; width: 100%; height: 100%; aspect-ratio: 6 / 5; object-fit: cover; object-position: var(--at) 60%; }
+  .lead { font-size: 1.4rem; line-height: 1.42; } .when { color: var(--quiet); font-style: italic; margin-bottom: 0.3rem; } h3 { font-size: 1.55rem; font-weight: 600; margin: 1.2rem 0 0; }
+  dl { margin: 1.4rem 0; } dl div { display: grid; grid-template-columns: 5.6rem 1fr; align-items: baseline; border-top: 1px solid var(--line); padding: 0.6rem 0; } dt { font-size: 1.8rem; line-height: 1.1; } dd { margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; } .week li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; border-top: 1px solid var(--line); padding: 0.55rem 0; } .week a { font-weight: 600; } .week span { color: var(--quiet); }
+  .title { font-size: clamp(2.1rem, 3vw, 2.8rem); line-height: 1.1; margin-bottom: 0.4rem; } .title a { color: inherit; }
+  form { margin-top: 2rem; } label { display: block; font-weight: 600; margin-bottom: 0.3rem; } form div { display: flex; gap: 0.5rem; max-width: 32rem; } input { flex: 1; min-width: 0; font: inherit; padding: 0.5rem 0.8rem; border: 1px solid var(--quiet); }
+  .people { padding: 1rem var(--edge) 3.5rem; } .people ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 1rem; } .people h3 { margin: 0.5rem 0 0; } .people li p { margin: 0; color: var(--quiet); }
+  .people :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: var(--at) 50%; }
+  .more { margin: 1.6rem 0 0; font-weight: 600; }
+  @media (min-width: 56rem) {
+    .split { display: grid; grid-template-columns: 1fr 1.25fr; } .turned { grid-template-columns: 1.25fr 1fr; } .words { padding-block: 4.5rem; align-self: center; } .split:not(.turned) .words { padding-right: 3.5rem; } .turned .words { padding-left: 3.5rem; }
+    .people { padding-block: 5rem; } .people ul { grid-template-columns: repeat(6, 1fr); gap: 1.4rem; }
+  }
+</style>

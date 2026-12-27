@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import Opening from '../components/Opening.astro';
+import { life, outreach, said } from '../facts.js';
+const choir = life.find((l) => l.id === 'music');
+const [pantry, missions] = outreach;
+---
+<Page title="Church life" description="Small groups, prayer, the choir, children and youth, and how Faith Alone Church, a test church, serves its neighbors.">
+  <Opening title="Church life" stanza={1} line={3} words="Him serve with mirth, his praise forth tell,"><p class="lead">What we sing on Sunday we try to live from Monday to Saturday: with the Bible open, at the same table, and beside our neighbors.</p></Opening>
+  <Photo class="wide" src="music.webp" alt="Singers around the piano in the church hall" sizes="(min-width: 60rem) 100vw, 150vw" style="--at: 55%" first />
+  <section class="part gather choir" id="music">
+    <div><h2>{choir.name}</h2><p class="when">{said(choir)}</p><p class="lead">{choir.says}</p></div>
+    <blockquote class="verse">Let the word of Christ richly dwell within you as you teach and admonish one another with all wisdom, and as you sing psalms, hymns, and spiritual songs with gratitude in your hearts to God.<cite>Colossians 3:16</cite></blockquote>
+  </section>
+  <section class="part week">
+    <h2>In the week</h2>
+    <ul class="life">{life.filter((l) => l !== choir).map((l) => <li id={l.id}><Photo src={l.photo} alt={l.alt} sizes="(min-width: 60rem) 45vw, 100vw" style={`--at: ${l.at}`} /><h3>{l.name}</h3><p class="when">{said(l)}</p><p>{l.says}</p></li>)}</ul>
+    <p class="samples">The days, the times and the events are samples.</p>
+  </section>
+  <section class="gates" id={pantry.id}>
+    <Photo src={pantry.photo} alt={pantry.alt} sizes="(min-width: 60rem) 80vw, 170vw" style={`--at: ${pantry.at}`} />
+    <div class="gates-words"><h2>{pantry.name}</h2><p class="when">{said(pantry)}</p><p>{pantry.says}</p><blockquote class="verse">Therefore, as we have opportunity, let us do good to everyone, and especially to the family of faith.<cite>Galatians 6:10</cite></blockquote></div>
+  </section>
+  <section class="part asked" id={missions.id}><div><h2>{missions.name}</h2><p class="when">{said(missions)}</p></div><p class="lead">{missions.says}</p></section>
+</Page>
