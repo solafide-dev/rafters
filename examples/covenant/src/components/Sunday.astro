@@ -1,0 +1,12 @@
+---
+// The green panel: when and where the church meets, from church.js. What stands inside <Sunday> comes after the address.
+import { church, clock } from '../../kit/church.mjs';
+import { school, worship } from '../facts.js';
+---
+<div class="sunday">
+  <h2>This Sunday</h2>
+  <dl>{[school, worship].map((m) => <div><dt>{clock(m.time)}</dt><dd>{m.name}<span>{m.note}</span></dd></div>)}</dl>
+  <p>{church.place.street}, {church.place.city}</p>
+  <slot />
+  <p class="sample">The times and the address are samples.</p>
+</div>

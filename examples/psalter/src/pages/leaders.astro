@@ -1,0 +1,14 @@
+---
+import Page from '../layouts/Page.astro';
+import Opening from '../components/Opening.astro';
+import Photo from '../../kit/Photo.astro';
+import { elders, staff } from '../facts.js';
+---
+<Page title="Elders and staff" description="The elders and staff of Faith Alone Church, a test church. Their names and portraits are samples.">
+  <Opening title="Elders and staff" says="The LORD is my shepherd; I shall not want." from="Psalm 23:1" />
+  {[['The elders', 'The elders are chosen by the congregation. They teach, pray, and care for the members of the church. The pastor is one of them.', elders], ['The staff', 'The staff serve the church through the week.', staff]].map(([h, says, people], part) => (
+    <section class:list={['leaders', { stone: part }]}><h2>{h}</h2><p class="centre">{says}</p>
+      <ul>{people.map((p, i) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 60rem) 45rem, 140vw" style={`--at: ${p.at}`} first={!part && !i} /><h3>{p.name}</h3><p class="ital">{p.role}</p><p>{p.about}</p></li>)}</ul>
+      {part > 0 && <p class="centre small">The names, the portraits and the duties are samples.</p>}
+    </section>))}
+</Page>

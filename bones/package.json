@@ -1,0 +1,19 @@
+{
+  "name": "church-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "node kit/run.mjs dev",
+    "build": "node kit/run.mjs build",
+    "look": "node kit/look.mjs"
+  },
+  "dependencies": {
+    "astro": "7.5.3",
+    "node-html-parser": "9.0.23",
+    "postcss": "8.5.35",
+    "sharp": "0.35.6"
+  }
+}

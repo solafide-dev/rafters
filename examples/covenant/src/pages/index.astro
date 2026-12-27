@@ -1,0 +1,63 @@
+---
+import Page from '../layouts/Page.astro';
+import Sunday from '../components/Sunday.astro';
+import Week from '../components/Week.astro';
+import Photo from '../../kit/Photo.astro';
+import { sermons } from '../../kit/sermons.mjs';
+import { beliefs, elders, staff, life, outreach } from '../facts.js';
+const [s, ...before] = sermons(4);
+const tiles = [...life, ...outreach].filter((l) => l.photo && l.id !== 'prayer');
+---
+<Page>
+  <section class="open">
+    <div class="open-words">
+      <h1>Come, let us worship the Lord together</h1>
+      <p class="lead">Faith Alone is a Presbyterian church. We believe the Bible, we preach Christ, and we would be glad to have you with us on Sunday.</p>
+    </div>
+    <Photo src="after-the-service.webp" alt="People talking outside the stone church after the service, and the pastor shaking hands at the door" sizes="(min-width: 60rem) max(82rem, 66vw), 150vw" first />
+    <Sunday><p><a class="button" href="/sundays/">Plan your visit</a></p></Sunday>
+  </section>
+
+  <section class="part">
+    <h2>Life together</h2>
+    <p class="intro">So in Christ we who are many are one body, and each member belongs to one another.<cite>Romans 12:5</cite></p>
+    <ul class="tiles">
+      {tiles.map((l) => <li><a href={`/life/#${l.id}`}><Photo src={l.photo} alt="" sizes="(min-width: 60rem) 34rem, 90vw" style={`--at: ${l.at}`} /><span>{l.name}</span></a></li>)}
+    </ul>
+  </section>
+
+  <section class="part tint two">
+    <div><h2>In the week</h2><p class="intro">Everything here is open to members and visitors alike.</p><Photo src="inside-from-the-side.webp" alt="Light from the side windows across the empty pews and the pulpit" sizes="(min-width: 60rem) 45vw, 90vw" class="beside" /></div>
+    <Week />
+  </section>
+
+  {s && <section class="part two sermons">
+    <div>
+      <h2>Sermons</h2>
+      <div class="newest"><Photo src="worship-preaching-near.webp" alt="The pastor preaching from the pulpit" sizes="(min-width: 60rem) 50vw, 110vw" style="--at: 62%" />
+      <h3><a href={s.href}>{s.title}</a></h3>{s.passage && <p>{s.passage}</p>}<p class="quiet">{[s.speaker, s.dateText].filter(Boolean).join(', ')}</p><p><a class="button" href={s.href}>{s.action} to the sermon</a></p></div>
+    </div>
+    <div class="earlier">
+      {before.length > 0 && <><h3>Earlier sermons</h3><ul>{before.map((b) => <li><a href={b.href}>{b.title}</a><span>{b.passage || b.dateText}</span></li>)}</ul></>}
+      <form action="/sermons/" role="search"><label for="find">Search every sermon</label><div><input id="find" type="search" name="q" /><button class="button">Search</button></div></form>
+    </div>
+  </section>}
+
+  <section class="creed">
+    <div>
+      <h2>What we believe</h2>
+      <p class="intro">Salvation is a gift from start to finish. God gives it to people who have not earned it, through faith in his Son, Jesus Christ, who died for sinners and rose from the dead.</p>
+      <ul>{beliefs.map((b) => <li><a href={`/what-we-believe/#${b.id}`}>{b.name}</a></li>)}</ul>
+    </div>
+    <Photo src="worship-open-bibles.webp" alt="Three people in a pew following the reading in their Bibles" sizes="(min-width: 60rem) 80vw, 130vw" style="--at: 72%" />
+  </section>
+
+  <section class="part">
+    <h2>Elders and staff</h2>
+    <p class="intro">Our elders teach the Scriptures and care for the church. Our staff serve alongside them.</p>
+    <ul class="people">
+      {[...elders, ...staff].map((p) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 60rem) 28rem, 100vw" style={`--at: ${p.at}`} /><h3>{p.name}</h3><p>{p.role}</p></li>)}
+    </ul>
+    <p><a href="/leaders/">More about the elders and staff</a></p>
+  </section>
+</Page>

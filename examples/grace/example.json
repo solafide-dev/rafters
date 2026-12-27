@@ -1,0 +1,41 @@
+{
+  "packages": {
+    "@fontsource-variable/cormorant-garamond": "6.0.0",
+    "@fontsource-variable/inter": "6.0.0"
+  },
+  "photos": [
+    "CREDITS.md",
+    "after-the-service.webp",
+    "childrens-class.webp",
+    "fellowship-meal.webp",
+    "food-pantry.webp",
+    "lords-supper.webp",
+    "music.webp",
+    "outside-autumn.webp",
+    "outside-evening.webp",
+    "outside-front.webp",
+    "portrait-james-poe.webp",
+    "portrait-jane-stiles.webp",
+    "portrait-john-doe.webp",
+    "portrait-mark-moe.webp",
+    "portrait-mary-major.webp",
+    "portrait-richard-roe.webp",
+    "pulpit-bible.webp",
+    "small-group.webp",
+    "worship-open-bibles.webp",
+    "worship-prayer.webp",
+    "worship-preaching.webp",
+    "worship-singing.webp",
+    "youth.webp"
+  ],
+  "words": [
+    "Faith Alone",
+    "Anytown",
+    "John Doe",
+    "Richard Roe",
+    "James Poe",
+    "Mary Major",
+    "Mark Moe",
+    "Jane Stiles"
+  ]
+}

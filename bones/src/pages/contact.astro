@@ -1,0 +1,11 @@
+---
+import Page from '../layouts/Page.astro';
+import Place from '../components/Place.astro';
+import { church } from '../../kit/church.mjs';
+---
+<Page title="Contact" description="[[One sentence for a search result: Contact]]">
+  <h1>Contact</h1>
+  {church.phone && <p><a href={`tel:${church.phone.replace(/[^+\d]/g, '')}`}>{church.phone}</a></p>}
+  {church.email && <p><a href={`mailto:${church.email}`}>{church.email}</a></p>}
+  <Place />
+</Page>

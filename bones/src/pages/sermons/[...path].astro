@@ -1,0 +1,32 @@
+---
+// Every page under /sermons/. ChurchKit makes what is inside; what is around it is this website's.
+// This layout is plain and whole: a width, space at the sides, a row of links. Make it your own, or
+// keep it. One layout serves them all. page.kind says which is being shown, if some should differ.
+import Page from '../../layouts/Page.astro';
+import SermonBody from '../../../kit/SermonBody.astro';
+import { sermonPage, sermonPaths } from '../../../kit/sermons.mjs';
+export const getStaticPaths = () => sermonPaths();
+const page = sermonPage(Astro.params.path);
+---
+<Page title={page.title} description={page.description} picture={page.picture} kind={page.kind === 'sermon' ? 'article' : 'website'}>
+  <div class="around-sermons">
+    <nav aria-label="Sermons">
+      <ul>{page.nav.map((n) => <li><a href={n.href} aria-current={n.current ? 'page' : undefined}>{n.label}</a></li>)}</ul>
+    </nav>
+    <SermonBody page={page} />
+    <aside aria-label="About these pages">
+      {page.listen && <p><a href={page.listen.href}>{page.listen.label}</a></p>}
+      {page.notes.map((n) => <p set:html={n} />)}
+    </aside>
+  </div>
+</Page>
+<style>
+  /* If your <main> has a width and side space of its own, take the first line out. */
+  .around-sermons { width: min(100% - 2.5rem, 64rem); margin-inline: auto; }
+  .around-sermons { padding-block: 1.5rem 4rem; }
+  ul { list-style: none; margin: 0 0 2.5rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  nav a { display: block; padding-block: 0.6rem; }
+  nav a[aria-current] { font-weight: 700; }
+  aside { margin-top: 3.5rem; font-size: 0.9em; }
+  aside p { margin: 0 0 0.4em; }
+</style>

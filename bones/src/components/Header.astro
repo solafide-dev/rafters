@@ -1,0 +1,32 @@
+---
+import Menu from '../../kit/Menu.astro';
+import { church, menu } from '../../kit/church.mjs';
+const items = menu(Astro.url.pathname);
+---
+<header>
+  <a href="/">{church.name}</a>
+  <Menu>
+    <button type="button" data-menu-button>Menu</button>
+    <nav aria-label="Main" data-menu>
+      <ul>
+        {items.map((item) => (
+          <li>
+            {item.items ? (
+              <details>
+                <summary>{item.label}</summary>
+                <ul>{item.items.map((sub) => <li><a href={sub.href} aria-current={sub.current ? 'page' : undefined}>{sub.label}</a></li>)}</ul>
+              </details>
+            ) : (
+              <a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </Menu>
+</header>
+<style>
+  /* Only what makes it work. At what width the button gives way to the list is yours to choose. */
+  @media (min-width: 50rem) { [data-menu-button] { display: none; } }
+  @media (max-width: 49.99rem) { :global(kit-menu:defined:not([data-open])) [data-menu] { display: none; } }
+</style>

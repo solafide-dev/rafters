@@ -1,0 +1,24 @@
+---
+import Page from '../layouts/Page.astro';
+import Opening from '../components/Opening.astro';
+import Photo from '../../kit/Photo.astro';
+import { clock } from '../../kit/church.mjs';
+import { life, outreach, said, week } from '../facts.js';
+const [pantry] = outreach;
+---
+<Page title="Church life" description="Small groups, prayer, children, youth, choir, meals and outreach at Faith Alone Church, a test church.">
+  <Opening title="Church life" says="Magnify the LORD with me; let us exalt His name together." from="Psalm 34:3" />
+  <section class="page centre days">
+    <h2>The week</h2>
+    <p>Everything here is open to members and visitors alike.</p>
+    <ul>{week.map((w) => <li><span class="ital">{w.day}, {clock(w.time)}</span><a href={w.href}>{w.name}</a></li>)}</ul>
+    <p class="small">The days, the times and the events are samples.</p>
+  </section>
+  <section class="things">
+    {life.map((l) => <article id={l.id}><Photo src={l.photo} alt={l.alt} sizes="(min-width: 60rem) 52vw, 130vw" style={`--at: ${l.at}`} /><div><h2>{l.name}</h2><p class="ital">{said(l)}</p><p>{l.says}</p></div></article>)}
+  </section>
+  <section class="split">
+    <Photo src={pantry.photo} alt={pantry.alt} sizes="(min-width: 60rem) 80vw, 130vw" style={`--at: ${pantry.at}`} />
+    <div><h2>Serving our neighbors</h2>{outreach.map((o) => <div class="serve" id={o.id}><h3>{o.name}</h3><p class="ital">{said(o)}</p><p>{o.says}</p></div>)}</div>
+  </section>
+</Page>

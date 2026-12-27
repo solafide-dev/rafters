@@ -1,0 +1,8 @@
+---
+// The week as a list: the day, what it is, and the time. It is put together in src/facts.js.
+import { clock } from '../../kit/church.mjs';
+import { week } from '../facts.js';
+---
+<ul class="week">
+  {week.map((w, i) => <li><span class:list={['day', { again: i && week[i - 1].day === w.day }]}>{w.day}</span><a href={w.href}>{w.name}</a><span class="time">{clock(w.time)}</span></li>)}
+</ul>

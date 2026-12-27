@@ -1,0 +1,67 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import { latestSermon } from '../../kit/sermons.mjs';
+import { church, clock } from '../../kit/church.mjs';
+import { elders, life, order, outreach, said, school, worship } from '../facts.js';
+const s = latestSermon();
+const [pantry, missions] = outreach;
+---
+<Page>
+  <section class="open">
+    <Photo src="worship-singing.webp" alt="The congregation standing to sing from hymn books" sizes="(min-width: 60rem) 100vw, 165vw" style="--at: 43%" first />
+    <div class="open-words">
+      <h1>Come, let us sing for joy to the LORD</h1>
+      <p class="ref">Psalm 95:1</p>
+      <p class="when">Worship every Sunday at {clock(worship.time)}</p>
+      <p>{church.place.street}, {church.place.city}</p>
+    </div>
+  </section>
+
+  <section class="page centre">
+    <p class="large">Faith Alone Church is a Presbyterian congregation. We are sinners saved by the grace of God, and we meet each Lord’s Day to worship him.</p>
+    <p>Sunday school begins at {clock(school.time)}, with classes for adults, youth and children. Visitors are welcome at both.</p>
+    <p class="small">The times and the address are samples.</p>
+  </section>
+
+  <section class="order" id="order">
+    <div class="page">
+      <h2>The order of worship</h2>
+      <ol>{order.map((o) => <li><h3>{o.name}</h3><p>{o.says}</p></li>)}</ol>
+      <p class="centre"><a class="button" href="/sundays/">Coming for the first time</a></p>
+    </div>
+    <Photo src="lords-supper.webp" alt="Elders passing the bread along the pews while the pastor stands behind the table" sizes="(min-width: 60rem) 90vw, 120vw" style="--at: 50%" />
+  </section>
+
+  <section class="gospel">
+    <h2>What we believe</h2>
+    <blockquote>For it is by grace you have been saved through faith, and this not from yourselves; it is the gift of God, not by works, so that no one can boast.</blockquote>
+    <p class="ref">Ephesians 2:8–9</p>
+    <p><a class="button light" href="/what-we-believe/">Read what we believe</a></p>
+  </section>
+
+  {s && <section class="page centre sermon">
+    <h2>The latest sermon</h2>
+    <p class="title"><a href={s.href}>{s.title}</a></p>
+    {s.passage && <p>{s.passage}</p>}
+    <p class="quiet">{[s.speaker, s.dateText].filter(Boolean).join(', ')}</p>
+    <p class="acts"><a class="button" href={s.href}>{s.action} to the sermon</a><a href="/sermons/">All sermons</a></p>
+  </section>}
+
+  <section class="split">
+    <Photo src={pantry.photo} alt={pantry.alt} sizes="(min-width: 60rem) 80vw, 130vw" style={`--at: ${pantry.at}`} />
+    <div><h2>Serving our neighbors</h2>{[pantry, missions].map((o) => <div class="serve"><h3>{o.name}</h3><p class="ital">{said(o)}</p><p>{o.says}</p></div>)}</div>
+  </section>
+
+  <section class="page">
+    <h2>Through the week</h2>
+    <ul class="week">{life.map((l) => <li><h3><a href={`/life/#${l.id}`}>{l.name}</a></h3><p class="ital">{said(l)}</p></li>)}</ul>
+  </section>
+  <div class="pair"><Photo src="fellowship-meal.webp" alt="People of all ages eating together at a long table in the church hall" sizes="(min-width: 60rem) 50vw, 110vw" style="--at: 65%" /><Photo src="small-group.webp" alt="A small group in a living room with open Bibles" sizes="(min-width: 60rem) 50vw, 110vw" style="--at: 50%" /></div>
+
+  <section class="page">
+    <h2>Our elders</h2>
+    <ul class="elders">{elders.map((p) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 60rem) 40rem, 70vw" style={`--at: ${p.at}`} /><div><h3>{p.name}</h3><p class="ital">{p.role}</p><p>{p.about}</p></div></li>)}</ul>
+    <p class="centre"><a href="/leaders/">The elders and staff</a></p>
+  </section>
+</Page>

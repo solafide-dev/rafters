@@ -1,0 +1,6 @@
+---
+import { church, when } from '../../kit/church.mjs';
+---
+<ul>
+  {church.services.map((s) => <li>{s.name}: {when(s)}{s.note && <>. {s.note}</>}</li>)}
+</ul>

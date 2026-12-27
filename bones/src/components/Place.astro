@@ -1,0 +1,20 @@
+---
+// Where the church meets. While a temporary place is in use, the usual one is not shown; before that,
+// it comes first, with the other announced under it. The day decides, with no rebuild.
+import Dated from '../../kit/Dated.astro';
+import { church, day, lines, mapLink } from '../../kit/church.mjs';
+const { place, temporaryPlace: other } = church;
+const monthDay = { month: 'long', day: 'numeric' };
+---
+<Dated from={other?.from} until={other?.until} not={!!other}>
+  <address>{lines(place).map((l) => <>{l}<br /></>)}</address>
+  {place.note && <p>{place.note}</p>}
+  {mapLink(place) && <p><a href={mapLink(place)}>Map</a></p>}
+</Dated>
+{other && (
+  <Dated until={other.until}>
+    <p><strong>From {day(other.from, monthDay)} to {day(other.until, monthDay)} we meet somewhere else.</strong> {other.note}</p>
+    <address>{lines(other).map((l) => <>{l}<br /></>)}</address>
+    {mapLink(other) && <p><a href={mapLink(other)}>Map to {other.name || other.street}</a></p>}
+  </Dated>
+)}

@@ -1,0 +1,10 @@
+---
+// The top of an inner page: its name, and a verse. What stands inside <Opening> comes under the verse.
+const { title, says, from } = Astro.props;
+---
+<section class="opening">
+  <h1>{title}</h1>
+  {says && <p class="large">{says}</p>}
+  {from && <p class="ref">{from}</p>}
+  <slot />
+</section>

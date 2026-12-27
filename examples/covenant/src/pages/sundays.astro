@@ -1,0 +1,47 @@
+---
+import Page from '../layouts/Page.astro';
+import Sunday from '../components/Sunday.astro';
+import Photo from '../../kit/Photo.astro';
+import { clock } from '../../kit/church.mjs';
+import { order, school } from '../facts.js';
+---
+<Page title="Sundays" description="A visit to Faith Alone Church, a test church: the times, what happens in the service, the Lord’s Supper, and what there is for children.">
+  <section class="open visit">
+    <div class="open-words">
+      <h1>Sundays</h1>
+      <p class="lead">Sunday is the day Christ rose from the dead. On it the whole church comes together to worship God, and visitors are welcome.</p>
+    </div>
+    <Photo src="outside-front.webp" alt="The stone church in summer, with its square tower and oak door" sizes="(min-width: 60rem) max(82rem, 66vw), 150vw" first />
+    <Sunday />
+  </section>
+
+  <section class="part ask">
+    <h2>What happens in the service?</h2>
+    <div>
+      <p class="lead">The service follows the same order each week, and all of it comes from the Bible or is measured by it.</p>
+      <ol class="order">{order.map((o) => <li><h3>{o.name}</h3><p>{o.says}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="creed table">
+    <div>
+      <h2>The Lord’s Supper</h2>
+      <p class="intro">For as often as you eat this bread and drink this cup, you proclaim the Lord’s death until He comes.<cite>1 Corinthians 11:26</cite></p>
+      <p class="intro">We come to the Lord’s Table every Lord’s Day.</p>
+    </div>
+    <Photo src="lords-supper.webp" alt="Elders taking the bread along the pews while the pastor stands behind the table" sizes="(min-width: 60rem) 80vw, 130vw" style="--at: 50%" />
+  </section>
+
+  <section class="part ask">
+    <h2>What about my children?</h2>
+    <div class="cards">
+      <div><Photo src="childrens-class.webp" alt="A teacher reading the Bible to a class of children" sizes="(min-width: 60rem) 34rem, 110vw" style="--at: 22%" /><h3>Sunday school, {clock(school.time)}</h3><p>There are classes for children, youth and adults. The children learn the whole Bible, and the catechism alongside it.</p></div>
+      <div><Photo src="worship-prayer.webp" alt="People in the pews with their heads bowed, a father holding a sleeping child" sizes="(min-width: 60rem) 34rem, 110vw" style="--at: 72%" /><h3>In worship</h3><p>Children worship with their parents. They are part of the church, and a little noise is no trouble.</p></div>
+    </div>
+  </section>
+
+  <section class="part tint ask">
+    <h2>What if I am not a Christian?</h2>
+    <div><p class="lead">Come and listen. Whether you have followed Christ for many years or have only begun to ask who he is, you are welcome to worship with us.</p><p><a class="button" href="/what-we-believe/">Read what we believe</a></p></div>
+  </section>
+</Page>

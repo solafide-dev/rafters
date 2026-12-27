@@ -1,0 +1,7 @@
+/* Yours. The kit has put nothing here but what every page needs to work. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+img, video { max-width: 100%; height: auto; }
+
+/* The link that lets a keyboard skip the menu: out of sight until it is reached. */
+.skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Faith Alone Church Sermons</title>
+  <meta name="description" content="Search every Faith Alone Church sermon since 2026 by word, topic or Scripture passage. Audio and full transcripts.">
+  <meta property="og:site_name" content="Faith Alone Church Sermons">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Faith Alone Church Sermons">
+  <meta property="og:description" content="Search every Faith Alone Church sermon since 2026 by word, topic or Scripture passage. Audio and full transcripts.">
+  <meta property="og:url" content="https://faithalone.dev/sermons/">
+  <meta property="og:image" content="https://faithalone.dev/sermons/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Faith Alone Church sermon archive">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://faithalone.dev/sermons/">
+  <link rel="icon" href="/sermons/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/sermons/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/sermons/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/sermons/assets/style.css">
+  <script>window.SITE_BASE = "/sermons/";</script>
+</head>
+<body>
+  <header class="band">
+    <div class="wrap bar">
+      <a class="brand" href="/sermons/" aria-label="Faith Alone Church sermon archive">
+<img class="mark" src="/sermons/assets/mark.svg" alt="">        <span class="wordmark"><b>Faith Alone</b> Church</span>
+      </a>
+      <nav>
+        <a href="/sermons/">Search</a>
+        <a href="/sermons/scripture/">Scripture</a>
+        <a href="/sermons/topics/">Topics</a>
+        <a href="/sermons/all/">Sermons</a>
+      </nav>
+    </div>
+<div class="wrap hero">
+  <h1>Search every sermon</h1>
+  <p class="lede">5 sermons since 2026, word for word.</p>
+  <form id="search-form" role="search" onsubmit="return false">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" autocomplete="off" autofocus
+             placeholder="A word, a topic, or a passage like John 3:16" aria-label="Search sermons">
+    </div>
+    <div class="filters">
+      <select id="f-topic" aria-label="Topic"><option value="">Any topic</option></select>
+      <select id="f-speaker" aria-label="Speaker"><option value="">Any speaker</option></select>
+      <select id="f-book" aria-label="Sermon text"><option value="">Any sermon text</option></select>
+      <select id="f-year" aria-label="Year"><option value="">Any year</option></select>
+      <select id="f-sort" aria-label="Sort">
+        <option value="">Best match</option>
+        <option value="desc">Newest first</option>
+        <option value="asc">Oldest first</option>
+      </select>
+    </div>
+  </form>
+</div>
+  </header>
+  <main class="wrap">
+
+<section id="ref-hits" hidden>
+  <div class="section-head"><h2 id="ref-title"></h2><a id="ref-all"></a></div>
+  <div id="ref-body"></div>
+</section>
+
+<section id="topic-hits" hidden>
+  <p class="section-label">Topics</p>
+  <ul id="topic-hit-list" class="topic-grid"></ul>
+</section>
+
+<section id="results" hidden>
+  <p id="result-count" class="section-label" aria-live="polite"></p>
+  <ol id="result-list" class="results"></ol>
+  <button id="more" class="button" hidden>Show more</button>
+</section>
+
+<section id="recent">
+  <div class="section-head">
+    <h2>Recent sermons</h2>
+    <a href="/sermons/all/">All 5 sermons →</a>
+  </div>
+  <ul class="rows">
+<li class="row">
+  <time class="row-date" datetime="2026-12-13"><b>Dec 13</b> 2026</time>
+  <div class="row-main">
+    <a class="row-title" href="/sermons/sermon/2026-12-13-to-him-be-the-glory-forever/">To Him Be the Glory Forever</a>
+<span class="row-speaker">John Doe</span>    
+  </div>
+<span class="pill">Romans 11:33-36</span></li>
+<li class="row">
+  <time class="row-date" datetime="2026-12-06"><b>Dec 6</b> 2026</time>
+  <div class="row-main">
+    <a class="row-title" href="/sermons/sermon/2026-12-06-no-other-name/">No Other Name</a>
+<span class="row-speaker">John Doe</span>    
+  </div>
+<span class="pill">Acts 4:5-12</span></li>
+<li class="row">
+  <time class="row-date" datetime="2026-11-29"><b>Nov 29</b> 2026</time>
+  <div class="row-main">
+    <a class="row-title" href="/sermons/sermon/2026-11-29-faith-alone/">Faith Alone</a>
+<span class="row-speaker">John Doe</span>    
+  </div>
+<span class="pill">Romans 3:21-28</span></li>
+<li class="row">
+  <time class="row-date" datetime="2026-11-22"><b>Nov 22</b> 2026</time>
+  <div class="row-main">
+    <a class="row-title" href="/sermons/sermon/2026-11-22-saved-by-grace-alone/">Saved by Grace Alone</a>
+<span class="row-speaker">John Doe</span>    
+  </div>
+<span class="pill">Ephesians 2:1-10</span></li>
+<li class="row">
+  <time class="row-date" datetime="2026-11-15"><b>Nov 15</b> 2026</time>
+  <div class="row-main">
+    <a class="row-title" href="/sermons/sermon/2026-11-15-scripture-alone/">Scripture Alone</a>
+<span class="row-speaker">John Doe</span>    
+  </div>
+<span class="pill">2 Timothy 3:14-17</span></li>
+</ul>
+
+  <a class="cta" href="/sermons/scripture/">
+    <span><b>Browse by Scripture</b>See every sermon preached from, or mentioning, any book and chapter.</span>
+    <span aria-hidden="true">→</span>
+  </a>
+</section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="https://faithalone.dev">Faith Alone Church</a> · <a href="https://open.spotify.com/show/04wrST8mw6FGVw96keAFzP">Listen on Spotify</a></p>
+      <p class="fine bible-credit">Scripture text is from the <a href="https://berean.bible">Berean Standard Bible</a> (public domain).</p>
+      <p class="fine">Transcripts are machine-generated and may contain errors. Listen to the audio to confirm a quote.</p>
+<p class="fine">Created with the Sermon Indexer tool from <a href="https://solafide.dev">solafide.dev</a>.</p>    </div>
+  </footer>
+<script>window.TOPICS = [{"about": "His steadfast love, compassion and kindness toward sinners.", "name": "God\u0027s Love and Mercy", "sections": 0, "sermons": 1, "synonyms": ["loved", "compassion", "kindness", "lovingkindness", "steadfast love", "merciful", "tender", "Father\u0027s love"], "url": "topics/gods-love-and-mercy/"}, {"about": "God\u0027s rule over all things, and his plan that cannot fail.", "name": "God\u0027s Sovereignty", "sections": 0, "sermons": 1, "synonyms": ["sovereign", "providence", "control", "God\u0027s will", "God\u0027s plan", "election", "predestination", "purpose"], "url": "topics/gods-sovereignty/"}, {"about": "His power, majesty and glory, and our smallness before him.", "name": "God\u0027s Greatness", "sections": 0, "sermons": 1, "synonyms": ["majesty", "glory", "power", "almighty", "holy", "awesome", "omnipotent", "Creator"], "url": "topics/gods-greatness/"}, {"about": "The person of Christ: his deity, humanity and offices.", "name": "Who Jesus Is", "sections": 0, "sermons": 1, "synonyms": ["Christ", "Messiah", "Son of God", "deity", "incarnation", "Lord", "Savior", "high priest", "identity of Jesus"], "url": "topics/who-jesus-is/"}, {"about": "The authority, truth and sufficiency of God\u0027s Word.", "name": "The Bible", "sections": 0, "sermons": 1, "synonyms": ["Scripture", "Word of God", "God\u0027s Word", "truth", "inspiration", "authority", "Bible reading", "study", "doctrine"], "url": "topics/the-bible/"}, {"about": "Praising God, alone and gathered with his people.", "name": "Worship", "sections": 0, "sermons": 1, "synonyms": ["praise", "singing", "adoration", "glorify", "exalt", "music", "worship service"], "url": "topics/worship/"}, {"about": "The good news of salvation in Jesus Christ.", "name": "The Gospel", "sections": 0, "sermons": 2, "synonyms": ["good news", "salvation", "saved", "justification", "redemption", "born again", "believe", "faith in Christ"], "url": "topics/the-gospel/"}, {"about": "God\u0027s undeserved favor that saves and sustains us.", "name": "Grace", "sections": 0, "sermons": 2, "synonyms": ["unmerited favor", "gift", "mercy", "undeserved", "works", "legalism", "earning", "free"], "url": "topics/grace/"}, {"about": "Christ\u0027s death for sinners and what it accomplished.", "name": "The Cross", "sections": 1, "sermons": 0, "synonyms": ["crucifixion", "atonement", "blood", "sacrifice", "substitution", "Calvary", "death of Christ", "propitiation"], "url": "topics/the-cross/"}, {"about": "Being set apart for God in how we think and live.", "name": "Holiness", "sections": 1, "sermons": 0, "synonyms": ["holy", "sanctification", "godliness", "purity", "righteous living", "set apart", "obedience"], "url": "topics/holiness/"}, {"about": "The nature of sin, and how to fight it.", "name": "Sin and Temptation", "sections": 1, "sermons": 0, "synonyms": ["sin", "tempted", "temptation", "struggle", "flesh", "addiction", "idolatry", "idols", "lust of the flesh"], "url": "topics/sin-and-temptation/"}]; window.BOOKS = {"1 chr": ["1 Chronicles", "1-chronicles"], "1 chron": ["1 Chronicles", "1-chronicles"], "1 chronicles": ["1 Chronicles", "1-chronicles"], "1 cor": ["1 Corinthians", "1-corinthians"], "1 corinthians": ["1 Corinthians", "1-corinthians"], "1 jn": ["1 John", "1-john"], "1 john": ["1 John", "1-john"], "1 kgs": ["1 Kings", "1-kings"], "1 kings": ["1 Kings", "1-kings"], "1 pet": ["1 Peter", "1-peter"], "1 peter": ["1 Peter", "1-peter"], "1 sam": ["1 Samuel", "1-samuel"], "1 samuel": ["1 Samuel", "1-samuel"], "1 thess": ["1 Thessalonians", "1-thessalonians"], "1 thessalonians": ["1 Thessalonians", "1-thessalonians"], "1 tim": ["1 Timothy", "1-timothy"], "1 timothy": ["1 Timothy", "1-timothy"], "1st chr": ["1 Chronicles", "1-chronicles"], "1st chron": ["1 Chronicles", "1-chronicles"], "1st chronicles": ["1 Chronicles", "1-chronicles"], "1st cor": ["1 Corinthians", "1-corinthians"], "1st corinthians": ["1 Corinthians", "1-corinthians"], "1st jn": ["1 John", "1-john"], "1st john": ["1 John", "1-john"], "1st kgs": ["1 Kings", "1-kings"], "1st kings": ["1 Kings", "1-kings"], "1st pet": ["1 Peter", "1-peter"], "1st peter": ["1 Peter", "1-peter"], "1st sam": ["1 Samuel", "1-samuel"], "1st samuel": ["1 Samuel", "1-samuel"], "1st thess": ["1 Thessalonians", "1-thessalonians"], "1st thessalonians": ["1 Thessalonians", "1-thessalonians"], "1st tim": ["1 Timothy", "1-timothy"], "1st timothy": ["1 Timothy", "1-timothy"], "2 chr": ["2 Chronicles", "2-chronicles"], "2 chron": ["2 Chronicles", "2-chronicles"], "2 chronicles": ["2 Chronicles", "2-chronicles"], "2 cor": ["2 Corinthians", "2-corinthians"], "2 corinthians": ["2 Corinthians", "2-corinthians"], "2 jn": ["2 John", "2-john"], "2 john": ["2 John", "2-john"], "2 kgs": ["2 Kings", "2-kings"], "2 kings": ["2 Kings", "2-kings"], "2 pet": ["2 Peter", "2-peter"], "2 peter": ["2 Peter", "2-peter"], "2 sam": ["2 Samuel", "2-samuel"], "2 samuel": ["2 Samuel", "2-samuel"], "2 thess": ["2 Thessalonians", "2-thessalonians"], "2 thessalonians": ["2 Thessalonians", "2-thessalonians"], "2 tim": ["2 Timothy", "2-timothy"], "2 timothy": ["2 Timothy", "2-timothy"], "2nd chr": ["2 Chronicles", "2-chronicles"], "2nd chron": ["2 Chronicles", "2-chronicles"], "2nd chronicles": ["2 Chronicles", "2-chronicles"], "2nd cor": ["2 Corinthians", "2-corinthians"], "2nd corinthians": ["2 Corinthians", "2-corinthians"], "2nd jn": ["2 John", "2-john"], "2nd john": ["2 John", "2-john"], "2nd kgs": ["2 Kings", "2-kings"], "2nd kings": ["2 Kings", "2-kings"], "2nd pet": ["2 Peter", "2-peter"], "2nd peter": ["2 Peter", "2-peter"], "2nd sam": ["2 Samuel", "2-samuel"], "2nd samuel": ["2 Samuel", "2-samuel"], "2nd thess": ["2 Thessalonians", "2-thessalonians"], "2nd thessalonians": ["2 Thessalonians", "2-thessalonians"], "2nd tim": ["2 Timothy", "2-timothy"], "2nd timothy": ["2 Timothy", "2-timothy"], "3 jn": ["3 John", "3-john"], "3 john": ["3 John", "3-john"], "3rd jn": ["3 John", "3-john"], "3rd john": ["3 John", "3-john"], "acts": ["Acts", "acts"], "amos": ["Amos", "amos"], "col": ["Colossians", "colossians"], "colossians": ["Colossians", "colossians"], "dan": ["Daniel", "daniel"], "daniel": ["Daniel", "daniel"], "deut": ["Deuteronomy", "deuteronomy"], "deuteronomy": ["Deuteronomy", "deuteronomy"], "ecc": ["Ecclesiastes", "ecclesiastes"], "eccl": ["Ecclesiastes", "ecclesiastes"], "ecclesiastes": ["Ecclesiastes", "ecclesiastes"], "eph": ["Ephesians", "ephesians"], "ephesians": ["Ephesians", "ephesians"], "esth": ["Esther", "esther"], "esther": ["Esther", "esther"], "ex": ["Exodus", "exodus"], "exod": ["Exodus", "exodus"], "exodus": ["Exodus", "exodus"], "ezek": ["Ezekiel", "ezekiel"], "ezekiel": ["Ezekiel", "ezekiel"], "ezra": ["Ezra", "ezra"], "first chr": ["1 Chronicles", "1-chronicles"], "first chron": ["1 Chronicles", "1-chronicles"], "first chronicles": ["1 Chronicles", "1-chronicles"], "first cor": ["1 Corinthians", "1-corinthians"], "first corinthians": ["1 Corinthians", "1-corinthians"], "first jn": ["1 John", "1-john"], "first john": ["1 John", "1-john"], "first kgs": ["1 Kings", "1-kings"], "first kings": ["1 Kings", "1-kings"], "first pet": ["1 Peter", "1-peter"], "first peter": ["1 Peter", "1-peter"], "first sam": ["1 Samuel", "1-samuel"], "first samuel": ["1 Samuel", "1-samuel"], "first thess": ["1 Thessalonians", "1-thessalonians"], "first thessalonians": ["1 Thessalonians", "1-thessalonians"], "first tim": ["1 Timothy", "1-timothy"], "first timothy": ["1 Timothy", "1-timothy"], "gal": ["Galatians", "galatians"], "galatians": ["Galatians", "galatians"], "gen": ["Genesis", "genesis"], "genesis": ["Genesis", "genesis"], "hab": ["Habakkuk", "habakkuk"], "habakkuk": ["Habakkuk", "habakkuk"], "hag": ["Haggai", "haggai"], "haggai": ["Haggai", "haggai"], "heb": ["Hebrews", "hebrews"], "hebrews": ["Hebrews", "hebrews"], "hos": ["Hosea", "hosea"], "hosea": ["Hosea", "hosea"], "i chr": ["1 Chronicles", "1-chronicles"], "i chron": ["1 Chronicles", "1-chronicles"], "i chronicles": ["1 Chronicles", "1-chronicles"], "i cor": ["1 Corinthians", "1-corinthians"], "i corinthians": ["1 Corinthians", "1-corinthians"], "i jn": ["1 John", "1-john"], "i john": ["1 John", "1-john"], "i kgs": ["1 Kings", "1-kings"], "i kings": ["1 Kings", "1-kings"], "i pet": ["1 Peter", "1-peter"], "i peter": ["1 Peter", "1-peter"], "i sam": ["1 Samuel", "1-samuel"], "i samuel": ["1 Samuel", "1-samuel"], "i thess": ["1 Thessalonians", "1-thessalonians"], "i thessalonians": ["1 Thessalonians", "1-thessalonians"], "i tim": ["1 Timothy", "1-timothy"], "i timothy": ["1 Timothy", "1-timothy"], "ii chr": ["2 Chronicles", "2-chronicles"], "ii chron": ["2 Chronicles", "2-chronicles"], "ii chronicles": ["2 Chronicles", "2-chronicles"], "ii cor": ["2 Corinthians", "2-corinthians"], "ii corinthians": ["2 Corinthians", "2-corinthians"], "ii jn": ["2 John", "2-john"], "ii john": ["2 John", "2-john"], "ii kgs": ["2 Kings", "2-kings"], "ii kings": ["2 Kings", "2-kings"], "ii pet": ["2 Peter", "2-peter"], "ii peter": ["2 Peter", "2-peter"], "ii sam": ["2 Samuel", "2-samuel"], "ii samuel": ["2 Samuel", "2-samuel"], "ii thess": ["2 Thessalonians", "2-thessalonians"], "ii thessalonians": ["2 Thessalonians", "2-thessalonians"], "ii tim": ["2 Timothy", "2-timothy"], "ii timothy": ["2 Timothy", "2-timothy"], "iii jn": ["3 John", "3-john"], "iii john": ["3 John", "3-john"], "isa": ["Isaiah", "isaiah"], "isaiah": ["Isaiah", "isaiah"], "james": ["James", "james"], "jas": ["James", "james"], "jer": ["Jeremiah", "jeremiah"], "jeremiah": ["Jeremiah", "jeremiah"], "jn": ["John", "john"], "job": ["Job", "job"], "joel": ["Joel", "joel"], "john": ["John", "john"], "jonah": ["Jonah", "jonah"], "josh": ["Joshua", "joshua"], "joshua": ["Joshua", "joshua"], "jude": ["Jude", "jude"], "judg": ["Judges", "judges"], "judges": ["Judges", "judges"], "lam": ["Lamentations", "lamentations"], "lamentations": ["Lamentations", "lamentations"], "lev": ["Leviticus", "leviticus"], "leviticus": ["Leviticus", "leviticus"], "lk": ["Luke", "luke"], "luke": ["Luke", "luke"], "mal": ["Malachi", "malachi"], "malachi": ["Malachi", "malachi"], "mark": ["Mark", "mark"], "matt": ["Matthew", "matthew"], "matthew": ["Matthew", "matthew"], "mic": ["Micah", "micah"], "micah": ["Micah", "micah"], "mk": ["Mark", "mark"], "mt": ["Matthew", "matthew"], "nah": ["Nahum", "nahum"], "nahum": ["Nahum", "nahum"], "neh": ["Nehemiah", "nehemiah"], "nehemiah": ["Nehemiah", "nehemiah"], "num": ["Numbers", "numbers"], "numbers": ["Numbers", "numbers"], "obad": ["Obadiah", "obadiah"], "obadiah": ["Obadiah", "obadiah"], "phil": ["Philippians", "philippians"], "philemon": ["Philemon", "philemon"], "philippians": ["Philippians", "philippians"], "phlm": ["Philemon", "philemon"], "prov": ["Proverbs", "proverbs"], "proverbs": ["Proverbs", "proverbs"], "ps": ["Psalms", "psalms"], "psa": ["Psalms", "psalms"], "psalm": ["Psalms", "psalms"], "psalms": ["Psalms", "psalms"], "rev": ["Revelation", "revelation"], "revelation": ["Revelation", "revelation"], "revelations": ["Revelation", "revelation"], "rom": ["Romans", "romans"], "romans": ["Romans", "romans"], "ruth": ["Ruth", "ruth"], "second chr": ["2 Chronicles", "2-chronicles"], "second chron": ["2 Chronicles", "2-chronicles"], "second chronicles": ["2 Chronicles", "2-chronicles"], "second cor": ["2 Corinthians", "2-corinthians"], "second corinthians": ["2 Corinthians", "2-corinthians"], "second jn": ["2 John", "2-john"], "second john": ["2 John", "2-john"], "second kgs": ["2 Kings", "2-kings"], "second kings": ["2 Kings", "2-kings"], "second pet": ["2 Peter", "2-peter"], "second peter": ["2 Peter", "2-peter"], "second sam": ["2 Samuel", "2-samuel"], "second samuel": ["2 Samuel", "2-samuel"], "second thess": ["2 Thessalonians", "2-thessalonians"], "second thessalonians": ["2 Thessalonians", "2-thessalonians"], "second tim": ["2 Timothy", "2-timothy"], "second timothy": ["2 Timothy", "2-timothy"], "song": ["Song of Solomon", "song-of-solomon"], "song of solomon": ["Song of Solomon", "song-of-solomon"], "song of songs": ["Song of Solomon", "song-of-solomon"], "third jn": ["3 John", "3-john"], "third john": ["3 John", "3-john"], "titus": ["Titus", "titus"], "zech": ["Zechariah", "zechariah"], "zechariah": ["Zechariah", "zechariah"], "zeph": ["Zephaniah", "zephaniah"], "zephaniah": ["Zephaniah", "zephaniah"]};</script>
+<script type="module" src="/sermons/assets/search.js"></script></body>
+</html>

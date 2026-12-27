@@ -1,0 +1,9 @@
+/* The sermon pages in this website's look. ChurchKit makes what is inside them. */
+:root {
+  --ck-text: var(--ink); --ck-muted: var(--quiet); --ck-line: var(--line); --ck-surface: #fff;
+  --ck-accent: var(--green); --ck-on-accent: #fff; --ck-accent-soft: var(--tint);
+  --ck-mark: #f6e3a1; --ck-on-mark: var(--ink); --ck-reading: #f1f4f0; --ck-shadow: none;
+  --ck-display: var(--serif); --ck-sans: var(--sans); --ck-radius: 4px; --ck-pill-radius: 4px;
+}
+/* The heading stands on the pale green. */
+.ck-top { --ck-line: #aebcb4; --ck-accent-soft: #fff; }

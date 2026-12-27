@@ -1,0 +1,9 @@
+---
+import Mark from './Mark.astro';
+import { church, menu } from '../../kit/church.mjs';
+const items = menu(Astro.url.pathname);
+---
+<header class="top">
+  <a class="name" href="/"><Mark /><span>{church.name}</span></a>
+  <nav aria-label="Main"><ul>{items.map((i) => <li><a href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>)}</ul></nav>
+</header>

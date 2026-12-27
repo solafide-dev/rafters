@@ -1,0 +1,15 @@
+/* The sermon pages in this website's look. ChurchKit makes what is inside them. */
+:root {
+  --ck-text: var(--ink); --ck-muted: var(--quiet); --ck-line: var(--line); --ck-surface: #fff;
+  --ck-accent: var(--red); --ck-on-accent: #fff; --ck-accent-soft: var(--stone);
+  --ck-mark: #f3dfa2; --ck-on-mark: var(--ink); --ck-reading: #f3efe9; --ck-shadow: none;
+  --ck-display: var(--text); --ck-sans: var(--sans); --ck-radius: 0px; --ck-pill-radius: 0px;
+}
+/* The heading stands on the dark red. */
+.ck-top { --ck-text: #fff; --ck-muted: #f0dcd9; --ck-line: #ffffff55; --ck-accent: #fff; --ck-on-accent: var(--deep); --ck-accent-soft: #ffffff24; --ck-surface: var(--deep); }
+body .ck.ck-main h2 { text-align: left; }
+body .ck .ck-topic-card :is(b, h3), body .ck .ck-row-title { font-family: var(--text); letter-spacing: 0; }
+/* The heading in the middle, and its links in white. */
+body .ck.ck-top h1 { font-size: clamp(2.75rem, 5.5vw, 4.5rem); }
+body .ck.ck-top .ck-crumbs a { color: #fff; }
+body .ck.ck-top .ck-byline, body .ck.ck-top .ck-filters { justify-content: center; }

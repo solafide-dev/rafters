@@ -1,0 +1,24 @@
+{
+ "base": "/sermons/",
+ "kit": "0.8.4",
+ "at": "2026-12-26T13:54:49+00:00",
+ "from": "9b78783c73",
+ "of": "8e9b70095155",
+ "sermons": {
+  "2026-11-15-scripture-alone": {
+   "as": "638b145d437e"
+  },
+  "2026-11-22-saved-by-grace-alone": {
+   "as": "c38c7fd72822"
+  },
+  "2026-11-29-faith-alone": {
+   "as": "5d8333ed28a8"
+  },
+  "2026-12-06-no-other-name": {
+   "as": "3dd8c2093d36"
+  },
+  "2026-12-13-to-him-be-the-glory-forever": {
+   "as": "3e7804185970"
+  }
+ }
+}

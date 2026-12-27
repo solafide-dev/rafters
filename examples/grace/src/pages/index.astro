@@ -1,0 +1,75 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import { latestSermon } from '../../kit/sermons.mjs';
+import { clock, church } from '../../kit/church.mjs';
+import { beliefs, elders, staff, life, outreach, school, worship } from '../facts.js';
+const s = latestSermon();
+const of = (id) => [...life, ...outreach].find((l) => l.id === id);
+const show = ['meal', 'groups', 'pantry'].map(of);
+---
+<Page over>
+  <section class="hero">
+    <Photo src="worship-preaching.webp" alt="The congregation in the pews, listening to the pastor preach" sizes="(min-width: 60rem) 100vw, 220vw" first />
+    <div class="hero-words">
+      <h1><span>By grace alone, </span><span>through faith alone, </span><span>in Christ alone</span></h1>
+      <p class="hero-when">Worship on Sundays at {clock(worship.time)}<br /><span>{church.place.street}, {church.place.city}</span></p>
+      <p><a class="button" href="/sundays/">What a Sunday is like</a></p>
+    </div>
+  </section>
+
+  <section class="band wide-two">
+    <div>
+      <h2>We gather to worship God</h2>
+      <p class="lead">Faith Alone is a Presbyterian church. Each Lord’s Day we read God’s word and hear it preached. We pray, we sing psalms and hymns, and we come to the Lord’s Table.</p>
+      <p>Whether you have followed Christ for many years or have only begun to ask who he is, you are welcome to worship with us.</p>
+    </div>
+    <div>
+      <dl class="times">
+        {[school, worship].map((m) => <div><dt>{clock(m.time)}</dt><dd>{m.name}<span>{m.note}</span></dd></div>)}
+      </dl>
+      <p class="small sample">The times and the address are samples.</p>
+    </div>
+  </section>
+
+  <figure class="full"><Photo src="worship-singing.webp" alt="The congregation standing to sing from hymn books" sizes="(min-width: 60rem) 100vw, 170vw" style="--at: 44%" /></figure>
+
+  <section class="band">
+    <h2>What we believe</h2>
+    <p class="lead narrow">Five short phrases that Christians have used for five hundred years to say what the good news is.</p>
+    <ul class="solas">
+      {beliefs.map((b) => <li><a href={`/what-we-believe/#${b.id}`}><strong>{b.name}</strong><span>{b.asks}</span></a></li>)}
+    </ul>
+  </section>
+
+  {s && <section class="sermon">
+    <Photo src="pulpit-bible.webp" alt="An open Bible on the pulpit" sizes="(min-width: 60rem) 55vw, 100vw" style="--at: 68%" />
+    <div>
+      <p class="label">The latest sermon</p>
+      <h2><a href={s.href}>{s.title}</a></h2>
+      <p class="sermon-of">{s.passage && <>{s.passage}<br /></>}{[s.speaker, s.dateText].filter(Boolean).join(', ')}</p>
+      <p class="acts"><a class="button" href={s.href}>{s.action} to the sermon</a> <a href="/sermons/">All sermons</a></p>
+    </div>
+  </section>}
+
+  <section class="band">
+    <h2>The life of the church</h2>
+    <p class="lead narrow">They devoted themselves to the apostles’ teaching and to the fellowship, to the breaking of bread and to prayer.<cite>Acts 2:42</cite></p>
+    <ul class="life">
+      {show.map((l) => <li><Photo src={l.photo} alt={l.alt} sizes="(min-width: 60rem) 30vw, 100vw" style={`--at: ${l.at}`} /><h3>{l.name}</h3><p class="when">{l.when}</p><p>{l.says}</p></li>)}
+    </ul>
+    <p><a class="more" href="/life/">Everything in the week, and our outreach</a></p>
+  </section>
+
+  <section class="band lead-band">
+    <h2>Elders and staff</h2>
+    <div class="pastor">
+      <Photo src="portrait-john-doe.webp" alt="John Doe" sizes="(min-width: 60rem) 60rem, 190vw" style="--at: 32%" />
+      <div><h3>John Doe</h3><p class="when">Pastor</p><p>John preaches most Sundays, and serves with two other elders, Richard Roe and James Poe, who shepherd the church with him.</p></div>
+    </div>
+    <ul class="others">
+      {[...elders.slice(1), ...staff].map((p) => <li><Photo src={p.photo} alt={p.name} sizes="24rem" style={`--at: ${p.at}`} /><h3>{p.name}</h3><p>{p.role}</p></li>)}
+    </ul>
+    <p><a class="more" href="/leaders/">Meet the elders and staff</a></p>
+  </section>
+</Page>

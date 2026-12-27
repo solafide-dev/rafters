@@ -1,0 +1,19 @@
+---
+// The newest sermon. Shows nothing while there are none. sermons(4) in kit/sermons.mjs gives four, with the same parts.
+import { latestSermon } from '../../kit/sermons.mjs';
+const s = latestSermon();
+---
+{s && (
+  <section>
+    <h2>Latest sermon</h2>
+    {s.picture && <img src={s.picture} alt="" width="1280" height="720" loading="lazy" />}
+    <h3><a href={s.href}>{s.title}</a></h3>
+    <p>{s.passage && <><a href={s.passageHref || s.href}>{s.passage}</a> · </>}{[s.speaker, s.dateText].filter(Boolean).join(' · ')}</p>
+    <p>{s.summary}</p>
+    <p><a href={s.href} aria-label={`${s.action}: ${s.title}`}>{s.action}</a></p>
+    <form action="/sermons/" role="search">
+      <label>Search every sermon <input type="search" name="q" /></label>
+      <button>Search</button>
+    </form>
+  </section>
+)}

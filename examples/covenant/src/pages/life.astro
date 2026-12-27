@@ -1,0 +1,23 @@
+---
+import Page from '../layouts/Page.astro';
+import Week from '../components/Week.astro';
+import Photo from '../../kit/Photo.astro';
+import { life, outreach, said } from '../facts.js';
+---
+<Page title="Church life" description="Small groups, prayer, children, youth, choir, meals and outreach at Faith Alone Church, a test church.">
+  <section class="inner-top two">
+    <div>
+      <h1>Church life</h1>
+      <p class="lead">On Sunday we worship. In the week we study, pray, sing, eat and serve together. Everything here is open to members and visitors alike.</p>
+      <p class="sample">The days, the times and the events are samples.</p>
+    </div>
+    <Week />
+  </section>
+  <section class="part things">
+    {life.map((l, i) => <article id={l.id}><Photo src={l.photo} alt={l.alt} sizes="(min-width: 60rem) 48vw, 110vw" style={`--at: ${l.at}`} first={i === 0} /><h2>{l.name}</h2><p class="when">{said(l)}</p><p>{l.says}</p></article>)}
+  </section>
+  <section class="part tint ask">
+    <div><h2>Outreach</h2><p class="intro">Therefore, as we have opportunity, let us do good to everyone, and especially to the family of faith.<cite>Galatians 6:10</cite></p></div>
+    <div class="reach">{outreach.map((l) => <article id={l.id}>{l.photo && <Photo src={l.photo} alt={l.alt} sizes="(min-width: 60rem) 60vw, 110vw" style={`--at: ${l.at}`} />}<h3>{l.name}</h3><p class="when">{said(l)}</p><p>{l.says}</p></article>)}</div>
+  </section>
+</Page>

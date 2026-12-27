@@ -1,0 +1,10 @@
+{
+  "name": "rafters",
+  "description": "A website kit for churches",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

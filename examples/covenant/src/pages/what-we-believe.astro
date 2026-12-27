@@ -1,0 +1,29 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import { sermons } from '../../kit/sermons.mjs';
+import { beliefs } from '../facts.js';
+const all = sermons();
+---
+<Page title="What we believe" description="What Faith Alone Church believes: Scripture alone, grace alone, faith alone, Christ alone, to the glory of God alone.">
+  <section class="inner-top">
+    <h1>What we believe</h1>
+    <p class="lead">Five short phrases that Christians have used for five hundred years to say what the good news is. Each one answers a question.</p>
+  </section>
+  <div class="part believe">
+    <nav aria-label="On this page"><ul>{beliefs.map((b) => <li><a href={`#${b.id}`}>{b.name}</a></li>)}</ul></nav>
+    <div>
+      {beliefs.map((b) => { const s = all.find((x) => x.id === b.sermon); return (
+        <article id={b.id}>
+          <p class="asks">{b.asks}</p>
+          <h2>{b.name}</h2>
+          <p class="lead">{b.says}</p>
+          {s && <p class="hear">Hear a sermon{s.passage && ` on ${s.passage}`}: <a href={s.href}>{s.title}</a></p>}
+        </article>); })}
+    </div>
+  </div>
+  <section class="creed verse">
+    <div><blockquote>For it is by grace you have been saved through faith, and this not from yourselves; it is the gift of God, not by works, so that no one can boast.</blockquote><cite>Ephesians 2:8–9</cite></div>
+    <Photo src="pulpit-bible.webp" alt="An open Bible on the pulpit" sizes="(min-width: 60rem) 80vw, 130vw" style="--at: 60%" />
+  </section>
+</Page>

@@ -1,0 +1,16 @@
+---
+import Page from '../layouts/Page.astro';
+import Services from '../components/Services.astro';
+import Place from '../components/Place.astro';
+import LatestSermon from '../components/LatestSermon.astro';
+import { church } from '../../kit/church.mjs';
+---
+<Page>
+  <h1>{church.name}</h1>
+  <p>[[What someone who has never come should know first]]</p>
+  <h2>When and where</h2>
+  <Services />
+  <Place />
+  <p><a href="/visit/">What to expect</a></p>
+  <LatestSermon />
+</Page>

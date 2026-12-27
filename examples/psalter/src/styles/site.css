@@ -1,0 +1,71 @@
+@import '@fontsource/libre-caslon-text/400.css';
+@import '@fontsource/libre-caslon-text/400-italic.css';
+@import '@fontsource/libre-caslon-text/700.css';
+@import '@fontsource/libre-caslon-display/400.css';
+@import '@fontsource-variable/libre-franklin';
+:root {
+  --red: #6f1d26; --deep: #571019; --paper: #fdfcfa; --stone: #ece8e2; --ink: #251d1c; --quiet: #665a56; --line: #cbbfb8; --mark-cross: #6f1d26;
+  --display: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif; --text: 'Libre Caslon Text', Georgia, serif; --sans: 'Libre Franklin Variable', system-ui, sans-serif;
+  --side: max(clamp(1.375rem, 5vw, 5rem), (100vw - 90rem) / 2);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.7 var(--text); }
+img, video { display: block; max-width: 100%; height: auto; } picture { display: contents; } source { display: none; }
+h1, h2, h3, p, ul, ol, dl, dd, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+h1, h2, .title { font-family: var(--display); font-weight: 400; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(3rem, 6vw, 5.5rem); } h2 { font-size: clamp(2.375rem, 4vw, 3.5rem); color: var(--red); text-align: center; } h3 { font: 700 1.1875rem/1.35 var(--text); }
+a { color: var(--red); text-underline-offset: .22em; text-decoration-thickness: 1px; } a:hover { text-decoration-thickness: 2px; } :focus-visible { outline: 3px solid #b4535d; outline-offset: 3px; }
+.skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.centre { text-align: center; } .large { font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.55; text-wrap: pretty; } .small { font-size: .875rem; line-height: 1.6; color: var(--quiet); } .ital { font-style: italic; color: var(--quiet); } .quiet { color: var(--quiet); } .ref { font-style: italic; }
+.button { display: inline-block; background: var(--red); color: #fff; padding: .7rem 1.5rem .75rem; text-decoration: none; font: 600 1rem/1.4 var(--sans); } .button:hover { background: var(--deep); } .button.light { background: #fff; color: var(--deep); }
+
+.test { background: var(--stone); font: 600 .84375rem/1.4 var(--sans); text-align: center; padding: .6rem var(--side); text-wrap: balance; }
+.top { text-align: center; padding: 1.1rem 1rem .5rem; } .name { display: inline-flex; align-items: center; gap: .7rem; color: var(--ink); text-decoration: none; font: 400 1.875rem/1 var(--display); } .name svg { height: 2.3rem; }
+.top ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.25rem; margin-top: .45rem; } .top li a { display: block; padding: .5rem 0; font: 500 1rem/1.5 var(--sans); color: var(--ink); text-decoration: none; } .top li a:hover, .top a[aria-current] { color: var(--red); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
+@media (min-width: 60rem) { .top { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem var(--side); } .top ul { margin: 0; gap: 2.25rem; } }
+
+.open img { width: 100%; height: 21rem; object-fit: cover; object-position: var(--at) 75%; }
+.open-words { background: var(--red); color: #fff; text-align: center; padding: 2.25rem var(--side) 2.5rem; } .open-words .ref { margin: .9rem 0 1.4rem; } .when { font: 700 1.1875rem/1.5 var(--text); }
+@media (min-width: 60rem) { .open img { height: min(40rem, 62vh); } .open-words { padding-block: 3.5rem; } }
+.page { width: min(100% - 2 * var(--side), 44rem); margin-inline: auto; padding-block: 3.75rem; } .page > p + p { margin-top: 1rem; } .page > h2 + * { margin-top: 1.5rem; }
+.order { background: var(--stone); } .order li { text-align: center; padding: 1rem 0; } .order li + li { border-top: 1px solid var(--line); } .order li p { max-width: 24rem; margin-inline: auto; } .order .button { margin-top: 1.25rem; }
+.order img { width: 100%; height: 20rem; object-fit: cover; object-position: var(--at) 100%; }
+.gospel { background: var(--red); color: #fff; text-align: center; padding: 4rem var(--side); } .gospel h2 { color: #fff; } .gospel blockquote { font: 400 clamp(1.5rem, 2.6vw, 2.125rem)/1.45 var(--text); max-width: 46rem; margin: 1.5rem auto 1rem; text-wrap: pretty; } .gospel .button { margin-top: 1.75rem; }
+.sermon .title { font-size: clamp(2rem, 4vw, 3.25rem); } .sermon .title a { color: var(--ink); text-decoration: none; } .sermon > p + p { margin-top: .35rem; } .sermon .title + p { margin-top: .9rem; } .sermon .acts { display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin-top: 1.5rem; }
+.split { background: var(--stone); } .split img { width: 100%; height: 20rem; object-fit: cover; object-position: var(--at) 60%; } .split > div { padding: 2.75rem var(--side) 3.5rem; text-align: center; } .serve { max-width: 30rem; margin: 1.5rem auto 0; } .serve p:last-child { margin-top: .35rem; }
+.week { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; border-top: 1px solid var(--line); } .week li { padding: 1rem 0; border-bottom: 1px solid var(--line); } .week .ital { font-size: .9375rem; line-height: 1.5; }
+.pair img { width: 100%; height: 17rem; object-fit: cover; object-position: var(--at) 60%; } .pair img + img { margin-top: 4px; }
+.elders li { display: grid; grid-template-columns: 7.75rem 1fr; gap: 1.1rem; align-items: center; } .elders li + li { margin-top: 1.5rem; } .elders img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--at) 0; } .elders p { line-height: 1.55; } .elders li p:last-child { margin-top: .3rem; } .elders + p { margin-top: 2rem !important; }
+@media (min-width: 60rem) {
+  .page { padding-block: 6rem; } .order { display: grid; grid-template-columns: 1fr 1fr; } .order img { height: 100%; } .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; } .split img { height: 42rem; } .gospel { padding-block: 6.5rem; }
+  .week { grid-template-columns: repeat(3, 1fr); } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; } .pair img { height: 30rem; } .pair img + img { margin: 0; } .page:has(.week), .page:has(.elders) { width: min(100% - 2 * var(--side), 72rem); }
+  .elders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; } .elders li, .elders li + li { display: block; margin: 0; text-align: center; } .elders img { margin-bottom: 1rem; }
+}
+.foot { background: var(--deep); color: #f3e9e7; text-align: center; } .foot img { width: 100%; height: 19rem; object-fit: cover; object-position: 46% 60%; } .foot-in { padding: 2.75rem var(--side) 2.5rem; } .foot h2 { color: #fff; margin-bottom: .75rem; } .foot a { color: #fff; } .foot ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.4rem; margin: 1.5rem auto; max-width: 48rem; } .foot li a { display: block; padding: .4rem 0; font: 500 1rem var(--sans); } .foot .small { color: #e2cfcc; max-width: 46rem; margin-inline: auto; }
+@media (min-width: 60rem) { .foot img { height: 34rem; } }
+.ital, .ref { font-variant-ligatures: none; }
+.order img { height: 16.5rem; }
+
+/* The inner pages */
+.opening { text-align: center; padding: 2rem var(--side) 2.5rem; } .opening h1 { color: var(--red); font-size: clamp(2.75rem, 6vw, 5.5rem); } .opening .large { max-width: 40rem; margin: 1rem auto 0; } .opening .ref { margin-top: .6rem; color: var(--quiet); }
+.acts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.5rem; margin-top: 1.75rem !important; }
+.wide img { width: 100%; height: 20rem; object-fit: cover; object-position: var(--at) 60%; }
+.times { border-block: 1px solid var(--line); } .times div { padding: 1.4rem 0; } .times div + div { border-top: 1px solid var(--line); } .times dt { font: 400 2.75rem/1 var(--display); color: var(--red); } .times strong { font-size: 1.1875rem; } .times span { display: block; font-style: italic; color: var(--quiet); } .times dd { margin-top: .5rem; } .where { margin: 1.5rem 0 .3rem; font-size: 1.1875rem; }
+.gospel .after { margin-top: 1.5rem; font-size: 1.1875rem; } .gospel blockquote:first-child { margin-top: 0; }
+.believe article { padding: 2.75rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1rem; } .believe .large + article { margin-top: 2.75rem; } .believe article:last-child { padding-bottom: 0; } .believe .large:first-child + article, .believe article:first-child { padding-top: 2.75rem; } .believe article:first-child { border: 0; padding-top: 0; }
+.believe h2 { margin: .3rem 0 .9rem; } .hear { margin-top: 1.3rem; } .hear a { font-weight: 700; } .hear span { display: block; font-size: .9375rem; color: var(--quiet); }
+.leaders { padding: 3.25rem var(--side); } .leaders.stone { background: var(--stone); } .leaders > .centre { max-width: 36rem; margin: 1rem auto 0; } .leaders ul { display: grid; gap: 2.5rem; margin: 2.25rem auto 0; max-width: 72rem; } .leaders li { text-align: center; } .leaders img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: var(--at) 0; margin-bottom: 1rem; } .leaders h3 { font: 400 1.75rem/1.2 var(--display); } .leaders .ital + p { margin-top: .35rem; } .leaders ul + .small { margin-top: 2.25rem; }
+.days > ul { border-top: 1px solid var(--line); } .days li { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: baseline; border-bottom: 1px solid var(--line); text-align: right; } .days li a { text-align: left; padding: .75rem 0; font-weight: 700; } .days > .small { margin-top: 1.25rem; }
+.things img { width: 100%; height: 17.5rem; object-fit: cover; object-position: var(--at) 60%; } .things article { scroll-margin-top: 0; } .things article > div { text-align: center; padding: 1.75rem var(--side) 2.75rem; } .things h2 { font-size: 2rem; } .things .ital + p { margin: .4rem auto 0; max-width: 26rem; }
+.serve { scroll-margin-top: 1rem; }
+@media (min-width: 60rem) {
+  .opening { padding-block: 4rem 4.5rem; } .wide img { height: min(38rem, 60vh); }
+  .times { display: grid; grid-template-columns: 1fr 1fr; } .times div + div { border-top: 0; border-left: 1px solid var(--line); } .times div { padding: 2rem 1rem; }
+  .leaders { padding-block: 5.5rem; } .leaders ul { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .things { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4px; } .things img { height: 30rem; } .things article > div { padding: 2.25rem 2rem 4.5rem; } .things h2 { font-size: 2.75rem; }
+}
+.days > ul { margin-top: 1.5rem; } .opening .large { text-wrap: balance; }
+/* Where no picture stands between the opening and what follows. */
+.opening + .page, .opening + .leaders { padding-top: 1rem; }
+@media (min-width: 60rem) { .order img { height: 100%; object-position: 20% 50%; } .opening + .page, .opening + .leaders { padding-top: 1.5rem; } }

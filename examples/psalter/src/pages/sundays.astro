@@ -1,0 +1,40 @@
+---
+import Page from '../layouts/Page.astro';
+import Opening from '../components/Opening.astro';
+import Photo from '../../kit/Photo.astro';
+import { church, clock } from '../../kit/church.mjs';
+import { school, worship } from '../facts.js';
+---
+<Page title="Sundays" description="Sunday school and worship at Faith Alone Church, a test church: the times, the Lord’s Supper, and what there is for children.">
+  <Opening title="Sundays" says="Enter His gates with thanksgiving and His courts with praise; give thanks to Him and bless His name." from="Psalm 100:4" />
+  <div class="wide"><Photo src="outside-front.webp" alt="The stone church in summer, with its square tower and oak door" sizes="(min-width: 60rem) 100vw, 150vw" style="--at: 38%" first /></div>
+
+  <section class="page centre">
+    <h2>The Lord’s Day</h2>
+    <dl class="times">{[school, worship].map((m) => <div><dt>{clock(m.time)}</dt><dd><strong>{m.name}</strong><span>{m.note}</span></dd></div>)}</dl>
+    <p class="where">{church.place.street}, {church.place.city}</p>
+    <p class="small">The times and the address are samples.</p>
+  </section>
+
+  <section class="gospel">
+    <h2>The Lord’s Supper</h2>
+    <blockquote>For as often as you eat this bread and drink this cup, you proclaim the Lord’s death until He comes.</blockquote>
+    <p class="ref">1 Corinthians 11:26</p>
+    <p class="after">We come to the Lord’s Table every Lord’s Day.</p>
+  </section>
+
+  <section class="page centre">
+    <h2>Coming for the first time</h2>
+    <p class="large">Sunday is the day Christ rose from the dead. On it the whole church comes together to worship God, and visitors are welcome.</p>
+    <p>The service follows the same order each week, and all of it comes from the Bible or is measured by it. If you are not a Christian, or are not sure, come and listen.</p>
+    <p class="acts"><a class="button" href="/#order">The order of worship</a><a href="/what-we-believe/">What we believe</a></p>
+  </section>
+
+  <section class="split">
+    <Photo src="childrens-class.webp" alt="A teacher reading the Bible to a class of children" sizes="(min-width: 60rem) 80vw, 130vw" style="--at: 22%" />
+    <div><h2>For children</h2>
+      <div class="serve"><h3>Sunday school</h3><p class="ital">{clock(school.time)}</p><p>The children learn the whole Bible, and the catechism alongside it.</p></div>
+      <div class="serve"><h3>In worship</h3><p class="ital">{clock(worship.time)}</p><p>Children worship with their parents. They are part of the church, and a little noise is no trouble.</p></div>
+    </div>
+  </section>
+</Page>

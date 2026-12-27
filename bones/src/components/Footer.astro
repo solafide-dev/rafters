@@ -1,0 +1,13 @@
+---
+import Services from './Services.astro';
+import Place from './Place.astro';
+import { church } from '../../kit/church.mjs';
+---
+<footer>
+  <p>{church.name}</p>
+  <Services />
+  <Place />
+  {church.phone && <p><a href={`tel:${church.phone.replace(/[^+\d]/g, '')}`}>{church.phone}</a></p>}
+  {church.email && <p><a href={`mailto:${church.email}`}>{church.email}</a></p>}
+  {church.elsewhere.length > 0 && <ul>{church.elsewhere.map((e) => <li><a href={e.href}>{e.label}</a></li>)}</ul>}
+</footer>

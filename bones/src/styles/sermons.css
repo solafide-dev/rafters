@@ -1,0 +1,26 @@
+/* The sermon pages in this website's look. ChurchKit makes what is inside them; the colours and
+   fonts are yours. Point each name at one of your own colours, and they follow it, dark mode too.
+   One left out follows the text around it. */
+:root {
+  /* --ck-text: ;          words */
+  /* --ck-muted: ;         quieter words: dates, speakers */
+  /* --ck-line: ;          fine lines and borders */
+  /* --ck-surface: ;       a box, the player and the passage that opens over the text. Not see-through */
+  /* --ck-accent: ;        links, buttons, verse numbers */
+  /* --ck-on-accent: ;     words on that colour */
+  /* --ck-accent-soft: ;   behind a passage's label, and the line a search landed on */
+  /* --ck-mark: ;          behind a word that was searched for, and --ck-on-mark the word itself */
+  /* --ck-reading: ;       behind Scripture read aloud */
+  /* --ck-shadow: ;        a box-shadow, or none */
+  /* --ck-display: ;       the font of headings inside a box */
+  /* --ck-sans: ;          the font of small labels */
+  /* --ck-radius: ;        corners of boxes */
+  /* --ck-pill-radius: ;   corners of small labels */
+  /* --ck-sticky-top: ;    how far from the top the player stays as the page scrolls: more, if your header stays too */
+}
+
+/* To change more than that, start each rule with `body .ck`, and it wins:
+   body .ck .ck-row { … }     .ck-row a sermon in a list  .ck-pill a passage  .ck-player  .ck-transcript
+   .ck-fold a part that opens  .ck-topic-card  .ck-books a  .ck-jump a  .ck-pager a  .ck-cta  .ck-result  #ck-q the search box
+   .ck-top is the heading of a page, and .ck-main the rest: a heading on a coloured ground has its own values,
+   .ck-top { --ck-text: …; --ck-muted: … } */
