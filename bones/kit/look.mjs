@@ -2,6 +2,7 @@
 // npm run look -- /visit/ /         only these pages
 // npm run look -- --no-build        the site as it was last built
 // npm run look -- --no-pictures     only build and measure: the quick way to see whether a fault is gone
+// npm run look -- --help            all it takes. What it does not know it refuses, before it builds or opens a browser
 //
 // Pictures and report.md go into look/. What it reports are facts a program can measure, and what it is not
 // sure of it leaves out. Whether the website is any good is for you to see in the pictures.
@@ -19,6 +20,18 @@ import { inside } from './look-page.mjs';
 
 sharp.concurrency(1);
 const args = process.argv.slice(2);
+const HELP = `npm run look                      build, measure every page at many widths, take pictures, and say what is broken
+npm run look -- /visit/ /         only these pages, by their address. /404/ is the one for a page that is not there
+npm run look -- --no-build        the website as it was last built
+npm run look -- --no-pictures     only build and measure: quicker, to see whether a fault is gone
+npm run look -- --help            this
+
+They can be put together. Pictures and report.md go into look/.
+PLAYWRIGHT_DIR=/a/folder          where Playwright is, when it is not in this folder
+LOOK_TABS=1                       how many pages to look at side by side, when it should not decide that itself`;
+if (args.some((a) => a === '--help' || a === '-h')) { console.log(HELP); process.exit(0); }
+const unknown = args.filter((a) => !a.startsWith('/') && !['--no-build', '--no-pictures'].includes(a));
+if (unknown.length) { console.error(`Not known here: ${unknown.join(' ')}. A page is named by its address, which begins with /. Nothing was looked at.\n\n${HELP}`); process.exit(1); }
 const only = args.filter((a) => a.startsWith('/')).map((a) => a.replace(/\/?$/, '/'));
 const DIST = path.resolve('dist'), OUT = path.resolve('look');
 const SIZES = { phone: { width: 390, height: 844 }, desktop: { width: 1440, height: 900 } };

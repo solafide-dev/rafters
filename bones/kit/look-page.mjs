@@ -231,6 +231,8 @@ export function inside() {
       const s = style(el);
       if (s.visibility !== 'visible' || !words.trim()) return;
       let opacity = 1, unsure = false;
+      // Only for reading aloud, or a skip link that waits for the keyboard: a box of one dot shows none of its words.
+      for (let e = el; e && e !== document.body; e = e.parentElement) if (/hidden|clip/.test(style(e).overflowX)) { const b = e.getBoundingClientRect(); if (b.width <= 1 || b.height <= 1) return; }
       for (let e = el; e; e = e.parentElement) { const c = style(e); opacity *= +c.opacity; if (c.filter !== 'none' || c.mixBlendMode !== 'normal' || /text/.test(c.backgroundClip)) unsure = true; }
       if (opacity < 0.05) { if (!el.closest('nav, dialog, kit-menu, [aria-hidden="true"], [popover]')) hidden.push(words.trim().slice(0, 50)); return; }
       if (unsure || px(s.webkitTextStrokeWidth) || el.closest('svg, option, [aria-hidden="true"], :disabled')) return;
@@ -292,7 +294,8 @@ export function inside() {
 
   /** Everything loaded: fonts, and pictures also where they wait to be scrolled to. */
   async function ready(scroll) {
-    for (const i of document.images) i.loading = 'eager';
+    // Drawn together with the page and not a moment after it, or a photograph is missing from one picture and there in the next.
+    for (const i of document.images) { i.loading = 'eager'; i.decoding = 'sync'; }
     if (scroll) for (let y = 0; y < Math.min(document.body.scrollHeight, 12000); y += innerHeight * 0.8) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 25)); }
     scrollTo(0, 0);
     await document.fonts.ready;

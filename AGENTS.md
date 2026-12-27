@@ -98,6 +98,7 @@ folder and build again. With no folder there are no sermons, and the menu leaves
 npm run look                     # builds, measures every page, takes pictures, reports what is broken: about half a minute
 npm run look -- /visit/          # this page only
 npm run look -- --no-pictures    # builds and measures only: quicker, to see whether a fault is gone
+npm run look -- --help           # all it takes
 ```
 
 **Then open the pictures in `look/` and look at them.** It names four to open first: the first page and the sermons, on a desktop and
