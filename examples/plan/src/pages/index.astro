@@ -1,0 +1,63 @@
+---
+// The church, place by place: a plan of it, and what happens at each number.
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import FloorPlan from '../components/FloorPlan.astro';
+import { places } from '../places.js';
+import { latestSermon } from '../../kit/sermons.mjs';
+import { church, clock } from '../../kit/church.mjs';
+import { beliefs, elders, staff, life, outreach, said, school, worship } from '../facts.js';
+const s = latestSermon();
+---
+<Page>
+  <section class="open">
+    <Photo src="outside-front.webp" alt="The stone church with its square tower and oak door" sizes="(min-width: 60rem) 100vw, 170vw" style="--at: 44%" first />
+    <div class="open-words">
+      <h1>Let us go to the house of the LORD</h1>
+      <p class="ref">Psalm 122:1</p>
+      <p class="when">Worship every Sunday at {clock(worship.time)}<br />{church.place.street}, {church.place.city}</p>
+    </div>
+  </section>
+
+  <section class="part intro">
+    <h2>We gather to worship God</h2>
+    <p class="lead">Faith Alone is a Presbyterian church. On the Lord’s Day we come together to sing and pray, to hear God’s word, and to share the Lord’s Supper. Here is the church, and what we do in it.</p>
+  </section>
+
+  <section class="walk">
+    <div class="map">
+      <FloorPlan />
+      <ol class="key">{places.map((p) => <li><a href={`#${p.id}`}>{p.name}</a></li>)}</ol>
+    </div>
+    <ol class="stops">
+      {places.map((p, i) => <li id={p.id}>
+        <Photo src={p.photo} alt={p.alt} sizes="(min-width: 60rem) 60vw, 140vw" style={`--at: ${p.at}`} />
+        <div class="stop">
+          <h2><span class="num">{i + 1}</span>{p.name}</h2>
+          {p.id === 'door' && <><p>Sunday school begins at {clock(school.time)}, with classes for every age, and worship at {clock(worship.time)}. You are welcome at both.</p><p class="sample">The times and the address are samples.</p><p><a class="button" href="/sundays/">Your first Sunday</a></p></>}
+          {p.id === 'pews' && <p>We stand to sing psalms and hymns, confess our sins, and hear God’s promise that in Christ they are forgiven. We pray for one another and for the world. Children worship with their parents.</p>}
+          {p.id === 'pulpit' && <><p>The pulpit stands in the middle because God’s word is at the center of our worship. Each Lord’s Day a passage of the Bible is read, explained and applied to our lives.</p>
+            {s && <div class="latest"><p class="label">The latest sermon</p><h3><a href={s.href}>{s.title}</a></h3><p>{[s.passage.replace(/-/g, '–'), s.speaker].filter(Boolean).join(', ')}</p><p class="acts"><a class="button" href={s.href}>{s.action} to the sermon</a><a href="/sermons/">All sermons</a></p></div>}</>}
+          {p.id === 'table' && <><p>We come to the Lord’s Supper every Lord’s Day.</p><blockquote>For as often as you eat this bread and drink this cup, you proclaim the Lord’s death until He comes.<cite>1 Corinthians 11:26</cite></blockquote></>}
+          {p.id === 'font' && <p>Baptism is in the name of the Father, and of the Son, and of the Holy Spirit. If you would like to be baptized, or to know what it means, please speak with one of the elders.</p>}
+          {p.id === 'hall' && <><p>The life of the church goes on through the week, here and in our homes.</p><ul class="week">{[...life.filter((l) => l.id !== 'children'), outreach[0]].map((l) => <li><a href={`/life/#${l.id}`}>{l.name}</a><span>{said(l)}</span></li>)}</ul></>}
+        </div>
+      </li>)}
+    </ol>
+  </section>
+
+  <section class="part built">
+    <div>
+      <h2>What we are built on</h2>
+      <blockquote>…built on the foundation of the apostles and prophets, with Christ Jesus Himself as the cornerstone.<cite>Ephesians 2:20</cite></blockquote>
+    </div>
+    <ul class="courses">{beliefs.map((b) => <li><a href={`/what-we-believe/#${b.id}`}><strong>{b.name}</strong><span>{b.asks}</span></a></li>)}</ul>
+  </section>
+
+  <section class="part">
+    <h2>The church is its people</h2>
+    <blockquote>…you also, like living stones, are being built into a spiritual house…<cite>1 Peter 2:5</cite></blockquote>
+    <ul class="people">{[...elders, ...staff].map((p) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 60rem) 28rem, 90vw" style={`--at: ${p.at}`} /><h3>{p.name}</h3><p>{p.role}</p></li>)}</ul>
+    <p><a href="/leaders/">Meet the elders and staff</a></p>
+  </section>
+</Page>

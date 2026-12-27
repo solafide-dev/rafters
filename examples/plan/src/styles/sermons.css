@@ -1,0 +1,6 @@
+/* The sermon pages in this website's look. ChurchKit makes what is inside them. */
+:root { --ck-text: var(--ink); --ck-muted: var(--quiet); --ck-line: var(--line); --ck-surface: var(--plaster); --ck-accent: var(--slate); --ck-on-accent: #fff; --ck-accent-soft: var(--stone); --ck-mark: #f0d79a; --ck-on-mark: var(--ink); --ck-reading: #ece8df; --ck-shadow: none; --ck-display: var(--display); --ck-sans: var(--sans); --ck-radius: 0px; --ck-pill-radius: 0px; }
+/* "All 5 sermons →" stays on one line. */
+body .ck a[href$="/all/"] { white-space: nowrap; }
+/* Marcellus has one weight: a made-up bold of it would be drawn otherwise. */
+body .ck { font-synthesis-weight: none; }

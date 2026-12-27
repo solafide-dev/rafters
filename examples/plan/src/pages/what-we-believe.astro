@@ -1,0 +1,38 @@
+---
+// Five courses of stone. In each a picture and a block of stone lie side by side, and the joint between them moves from course to course, as in a wall.
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import { sermons } from '../../kit/sermons.mjs';
+import { beliefs } from '../facts.js';
+// The verse in each course, word for word from the Berean Standard Bible, and the picture beside it.
+const with_ = {
+  scripture: { verse: 'All Scripture is God-breathed…', from: '2 Timothy 3:16', photo: 'pulpit-bible.webp', at: '62%', alt: 'An open Bible on the pulpit' },
+  grace: { verse: 'For it is by grace you have been saved through faith, and this not from yourselves; it is the gift of God…', from: 'Ephesians 2:8', photo: 'lords-supper.webp', at: '50%', alt: 'Elders bringing the bread along the pews, and the pastor behind the table' },
+  faith: { verse: 'For we maintain that a man is justified by faith apart from works of the law.', from: 'Romans 3:28', photo: 'worship-prayer.webp', at: '20%', alt: 'People in the pews with their heads bowed in prayer' },
+  christ: { verse: 'Salvation exists in no one else, for there is no other name under heaven given to men by which we must be saved.', from: 'Acts 4:12', photo: 'worship-preaching-near.webp', at: '62%', alt: 'The pastor preaching from the pulpit' },
+  glory: { verse: 'For from Him and through Him and to Him are all things. To Him be the glory forever! Amen.', from: 'Romans 11:36', photo: 'worship-singing.webp', at: '38%', alt: 'The congregation standing in the pews to sing' },
+};
+const all = sermons();
+---
+<Page title="What we believe" description="What Faith Alone Church believes: Scripture alone, grace alone, faith alone, Christ alone, to the glory of God alone.">
+  <section class="part page-top">
+    <h1>What we believe</h1>
+    <div><p class="lead">A church stands on something. These five short phrases have said for five hundred years what the good news is, and we build on them because the Bible teaches them.</p></div>
+  </section>
+  <ol class="wall">
+    {beliefs.map((b, i) => { const w = with_[b.id], s = all.find((x) => x.id === b.sermon); return (
+      <li id={b.id}>
+        <Photo src={w.photo} alt={w.alt} sizes="(min-width: 60rem) 70vw, 130vw" style={`--at: ${w.at}`} first={i === 0} />
+        <div class="block">
+          <h2>{b.name}</h2>
+          <p class="asks">{b.asks}</p>
+          <p>{b.says}</p>
+          <blockquote>{w.verse}<cite>{w.from}</cite></blockquote>
+          {s && <p class="hear">A sermon{s.passage && ` on ${s.passage.replace(/-/g, '–')}`}: <a href={s.href}>{s.title}</a></p>}
+        </div>
+      </li>); })}
+  </ol>
+  <section class="cornerstone">
+    <div class="part"><h2>The cornerstone</h2><blockquote>For no one can lay a foundation other than the one already laid, which is Jesus Christ.<cite>1 Corinthians 3:11</cite></blockquote><p class="acts"><a class="button light" href="/sundays/">Worship with us</a><a href="/sermons/">Listen to the sermons</a></p></div>
+  </section>
+</Page>

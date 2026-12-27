@@ -1,0 +1,24 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import { elders, staff } from '../facts.js';
+---
+<Page title="Elders and staff" description="The elders and staff of Faith Alone Church, a test church. Their names and portraits are samples.">
+  <section class="part page-top">
+    <h1>Elders and staff</h1>
+    <div><p class="lead">Jesus Christ is the head of his church. Under him it is led by elders, whom the congregation chooses, and served through the week by its staff.</p></div>
+  </section>
+  <section class="part stones">
+    <div class="stones-top"><h2>The elders</h2><p>They teach, they pray, and they care for the members of the church. The pastor is one of them.</p></div>
+    <ul class="faces">{elders.map((p, i) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 60rem) 50rem, 170vw" style={`--at: ${p.at}`} first={i === 0} /><div class="block"><h3>{p.name}</h3><p class="role">{p.role}</p><p>{p.about}</p></div></li>)}</ul>
+  </section>
+  <section class="shepherd">
+    <Photo src="inside-from-the-side.webp" alt="The church inside, with its pulpit, table and font, seen across the empty pews" sizes="(min-width: 60rem) 100vw, 170vw" style="--at: 40%" />
+    <blockquote>Be shepherds of God’s flock that is among you, watching over them not out of compulsion, but willingly, as God would have you…<cite>1 Peter 5:2</cite></blockquote>
+  </section>
+  <section class="part stones">
+    <div class="stones-top"><h2>The staff</h2><p>For a baptism, a wedding or a funeral, ask in the church office.</p></div>
+    <ul class="faces">{staff.map((p) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 60rem) 50rem, 170vw" style={`--at: ${p.at}`} /><div class="block"><h3>{p.name}</h3><p class="role">{p.role}</p><p>{p.about}</p></div></li>)}</ul>
+    <p class="sample">The names, the portraits and the duties are samples.</p>
+  </section>
+</Page>

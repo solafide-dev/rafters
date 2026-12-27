@@ -1,0 +1,32 @@
+---
+// The week, place by place: what happens in the church, in its hall, in the members' homes and beyond. `rooms` says what is where.
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import FloorPlan from '../components/FloorPlan.astro';
+import { life, outreach, said } from '../facts.js';
+const rooms = [
+  { name: 'In the hall', says: 'The door behind the pulpit leads through to it.', ids: ['meal', 'youth', 'music', 'pantry'], mark: 'hall' },
+  { name: 'In the church', says: 'We meet to pray in the pews, and the children’s class gathers before worship.', ids: ['prayer', 'children'], mark: 'pews' },
+  { name: 'In our homes', says: 'Ask an elder which group meets near you.', ids: ['groups'] },
+];
+const all = [...life, ...outreach], missions = outreach.find((l) => l.id === 'missions');
+const left = all.filter((l) => l !== missions && !rooms.some((r) => r.ids.includes(l.id)));
+if (left.length) throw new Error(`src/pages/life.astro: rooms does not say where ${left.map((l) => l.id).join(', ')} is`);
+---
+<Page title="Church life" description="Small groups, prayer, children, youth, choir, meals and the food pantry at Faith Alone Church, a test church.">
+  <section class="part page-top">
+    <h1>Church life</h1>
+    <div><p class="lead">The church is not only a building. It is a people who pray, learn, eat and serve together all week long, in these rooms and well beyond them.</p><p class="sample">The days, the times and the events are samples.</p></div>
+  </section>
+  {rooms.map((r, i) => { const here = r.ids.map((id) => all.find((l) => l.id === id)).filter(Boolean); return (
+    <section class:list={['part', 'room', { alone: here.length === 1 }]}>
+      <div class="room-top">
+        <div><h2>{r.name}</h2><p>{r.says}</p></div>
+        {r.mark && <div class="small-plan"><FloorPlan only={r.mark} /></div>}
+      </div>
+      <ul>{here.map((l, j) => <li id={l.id}><Photo src={l.photo} alt={l.alt} sizes="(min-width: 60rem) 50vw, 120vw" style={`--at: ${l.at}`} first={!i && !j} /><div><h3>{l.name}</h3><p class="role">{said(l)}</p><p>{l.says}</p></div></li>)}</ul>
+    </section>); })}
+  <section class="cornerstone beyond" id={missions.id}>
+    <div class="part"><h2>Beyond our walls</h2><blockquote>Therefore go and make disciples of all nations…<cite>Matthew 28:19</cite></blockquote><p>{missions.says} They are prayed for each Wednesday.</p></div>
+  </section>
+</Page>

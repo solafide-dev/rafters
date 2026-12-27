@@ -1,0 +1,40 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import FloorPlan from '../components/FloorPlan.astro';
+import { places } from '../places.js';
+import { church, clock } from '../../kit/church.mjs';
+import { order, school, worship } from '../facts.js';
+---
+<Page title="Your first Sunday" description="When and where Faith Alone Church worships, and what happens in the service.">
+  <section class="part sunday-top">
+    <div>
+      <h1>Your first Sunday</h1>
+      <p class="lead">You need not know anything beforehand, or bring anything with you. Come in, take a seat, and worship God with us.</p>
+      <dl class="facts">
+        <div><dt>{school.name}</dt><dd>{clock(school.time)}</dd></div>
+        <div><dt>{worship.name}</dt><dd>{clock(worship.time)}</dd></div>
+        <div><dt>Where</dt><dd>{church.place.street}, {church.place.city}</dd></div>
+      </dl>
+      <p class="sample">The times and the address are samples.</p>
+    </div>
+    <Photo src="worship-open-bibles.webp" alt="Three people in a pew following the reading in their Bibles" sizes="(min-width: 60rem) 50vw, 120vw" style="--at: 74%" first />
+  </section>
+  <section class="part service">
+    <div>
+      <h2>The service, in order</h2>
+      <ol class="order">{order.map((o) => <li><h3>{o.name}</h3><p>{o.says}</p></li>)}</ol>
+    </div>
+    <div><h2>Finding your way</h2><p>The door is at the front, beside the tower. The hall is behind the church.</p><FloorPlan links={false} /><ol class="key">{places.map((p) => <li><a href={`/#${p.id}`}>{p.name}</a></li>)}</ol></div>
+  </section>
+  <section class="part room pairs">
+    <div class="room-top"><div><h2>Your children</h2><p>They are part of the church, and we are glad to hear them in it.</p></div></div>
+    <ul>
+      <li><Photo src="childrens-class.webp" alt="A teacher reading the Bible to a class of children" sizes="(min-width: 60rem) 50vw, 120vw" style="--at: 22%" /><div><h3>Sunday school</h3><p class="role">{clock(school.time)}</p><p>There is a class for every age. The children learn the whole Bible, and the catechism alongside it.</p></div></li>
+      <li><Photo src="worship-prayer.webp" alt="People in the pews with their heads bowed, a father holding a sleeping child" sizes="(min-width: 60rem) 50vw, 120vw" style="--at: 78%" /><div><h3>Worship</h3><p class="role">{clock(worship.time)}</p><p>Children sit with their parents. If a little one needs to step out for a while, nobody will mind.</p></div></li>
+    </ul>
+  </section>
+  <section class="cornerstone">
+    <div class="part"><h2>If you do not believe</h2><blockquote>Come to Me, all you who are weary and burdened, and I will give you rest.<cite>Matthew 11:28</cite></blockquote><p>You are welcome here with all your questions. The elders will be glad to talk with you, before the service or after it.</p><p class="acts"><a class="button light" href="/what-we-believe/">What we believe</a><a href="/sermons/">Listen to a sermon first</a></p></div>
+  </section>
+</Page>

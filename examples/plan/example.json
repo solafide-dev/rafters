@@ -1,0 +1,40 @@
+{
+  "packages": {
+    "@fontsource/alegreya-sans": "6.0.0",
+    "@fontsource/marcellus": "6.0.0"
+  },
+  "photos": [
+    "after-the-service.webp",
+    "childrens-class.webp",
+    "fellowship-meal.webp",
+    "food-pantry.webp",
+    "inside-from-the-side.webp",
+    "lords-supper.webp",
+    "music.webp",
+    "outside-evening.webp",
+    "outside-front.webp",
+    "portrait-james-poe.webp",
+    "portrait-jane-stiles.webp",
+    "portrait-john-doe.webp",
+    "portrait-mark-moe.webp",
+    "portrait-mary-major.webp",
+    "portrait-richard-roe.webp",
+    "pulpit-bible.webp",
+    "small-group.webp",
+    "worship-open-bibles.webp",
+    "worship-prayer.webp",
+    "worship-preaching-near.webp",
+    "worship-singing.webp",
+    "youth.webp"
+  ],
+  "words": [
+    "Faith Alone",
+    "Anytown",
+    "John Doe",
+    "Richard Roe",
+    "James Poe",
+    "Mary Major",
+    "Mark Moe",
+    "Jane Stiles"
+  ]
+}
