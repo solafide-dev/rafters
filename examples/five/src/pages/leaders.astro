@@ -1,0 +1,29 @@
+---
+// The elders and the staff, one below another, each with a portrait and what they do.
+import Page from '../layouts/Page.astro';
+import Top from '../components/Top.astro';
+import Photo from '../../kit/Photo.astro';
+import { elders, staff } from '../facts.js';
+const groups = [
+  ['The elders', 'The elders are chosen by the congregation. They teach, pray, and care for the members of the church. The pastor is one of them.', elders],
+  ['The staff', 'The staff serve the church through the week.', staff],
+];
+---
+<Page title="Elders and staff" description="The elders and staff of Faith Alone Church, a test church. Their names and portraits are samples.">
+  <Top ribbon="christ" title="Elders and staff" ref="2 Corinthians 4:5">For we do not proclaim ourselves, but Jesus Christ as Lord, and ourselves as your servants for Jesus’ sake.</Top>
+  {groups.map(([name, says, people], g) => (
+    <section class="group">
+      <div class="about"><h2>{name}</h2><p>{says}</p></div>
+      <ul>{people.map((p, i) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 60rem) 50rem, 180vw" style={`--at: ${p.at}`} first={!g && !i} /><div><h3>{p.name}</h3><p class="role">{p.role}</p><p>{p.about}</p></div></li>)}</ul>
+    </section>))}
+  <p class="sample">The names, the portraits and the duties are samples.</p>
+</Page>
+<style>
+  .group { padding: 0 var(--side) 2.5rem; } .about { border-top: 3px solid var(--ink); padding-top: 1.4rem; } .about p { max-width: 36rem; font-size: 1.15rem; }
+  ul { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 2.2rem; }
+  li :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: var(--at) 30%; }
+  h3 { font-size: 1.7rem; margin: 0.9rem 0 0; letter-spacing: -0.025em; } li p { margin: 0; } .role { font-weight: 650; margin-bottom: 0.4rem; }
+  .sample { margin: 0; padding: 1.2rem var(--side) 2.5rem; color: var(--quiet); }
+  @media (min-width: 36rem) { li { display: grid; grid-template-columns: 15rem 1fr; gap: 2rem; align-items: center; } h3 { margin-top: 0; } }
+  @media (min-width: 60rem) { .group { padding-bottom: 4.5rem; } .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 6rem; padding-top: 2rem; } .about h2 { margin: 0; } ul { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 2.5rem; } li { display: block; } h3 { margin-top: 1rem; } }
+</style>

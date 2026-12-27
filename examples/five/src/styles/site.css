@@ -1,0 +1,30 @@
+@import '@fontsource-variable/libre-franklin';
+
+/* White paper, black leather, and the five ribbons. Each ribbon's colour carries white words. */
+:root {
+  color-scheme: light;
+  --ink: #1d1716; --quiet: #645a57; --line: #dcd6d3; --leather: #231a19; --ground: #ffffff; --box: #ffffff; --paper: #f5f2f0;
+  --r-scripture: #1f3f77; --r-grace: #9a6410; --r-faith: #9e1f2b; --r-christ: #5a2a63; --r-glory: #1f5f45;
+  --link: #1f3f77;
+  --side: clamp(1.25rem, 5vw, 5rem);
+  --font: 'Libre Franklin Variable', 'Helvetica Neue', Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 1.08rem/1.55 var(--font); }
+img, svg, video { max-width: 100%; }
+main:focus { outline: none; }
+h1, h2, h3 { font-weight: 780; line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 0.5em; text-wrap: balance; }
+h1 { font-size: clamp(2.7rem, 7vw, 6.2rem); }
+h2 { font-size: clamp(2.3rem, 5.2vw, 4.4rem); }
+h3 { font-size: 1.3rem; letter-spacing: -0.015em; line-height: 1.2; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+a { color: var(--link); text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.go { display: inline-block; padding: 0.8rem 1.2rem; background: var(--ink); color: #fff; font-weight: 650; text-decoration: none; line-height: 1.2; }
+.go:hover { text-decoration: underline; }
+/* The cut end of a ribbon. */
+.tail { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 1rem), 0 100%); }
+.skip { position: absolute; z-index: 20; top: 0.5rem; left: 0.5rem; background: #fff; padding: 0.6rem 1rem; }
+.skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }

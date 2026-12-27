@@ -1,0 +1,41 @@
+---
+// The five, in full: each in its colour with the words of Scripture it rests on. A row of ribbons at the top leads to them.
+import Page from '../layouts/Page.astro';
+import { sermons } from '../../kit/sermons.mjs';
+import { five } from '../five.js';
+const all = sermons();
+---
+<Page title="What we believe" description="What Faith Alone Church believes: Scripture alone, grace alone, faith alone, Christ alone, to the glory of God alone.">
+  <section class="top">
+    <nav aria-label="On this page">{five.map((f) => <a class="tail" href={`#${f.id}`} style={`background: var(--r-${f.id})`}><span>{f.ribbon}</span></a>)}</nav>
+    <h1>What we believe</h1>
+    <p class="lead">Five short phrases that Christians have used for five hundred years to say what the good news is. Each one answers a question.</p>
+  </section>
+  {five.map((f) => { const s = all.find((x) => x.id === f.sermon); return (
+    <section class="one" id={f.id} style={`--c: var(--r-${f.id})`}>
+      <div class="belief"><p class="asks">{f.asks}</p><h2>{f.name}</h2><p class="says">{f.says}</p></div>
+      <div class="ground"><i class="tail" aria-hidden="true"></i>
+        <blockquote><p>{f.verse}</p><cite>{f.ref}</cite></blockquote>
+        {s && <p class="hear"><a href={s.href}>{s.title}</a><span>{[s.passage, s.speaker].filter(Boolean).join(' · ')}</span></p>}
+      </div>
+    </section>); })}
+  <section class="last"><h2>Come and ask</h2><p>You do not have to believe all of this before you come. Hear it read and preached on a Sunday, and ask us whatever you like afterwards.</p><p><a class="go" href="/sundays/">Plan a visit</a></p></section>
+</Page>
+<style>
+  .top { padding: 0 var(--side) 2.6rem; }
+  nav { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; min-height: 9.6rem; }
+  nav a { display: flex; justify-content: center; width: 3.1rem; padding: 0.9rem 0 2rem; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.12rem; line-height: 1; height: 9.2rem; }
+  nav a:nth-child(even) { height: 8rem; } nav a:hover { padding-top: 1.4rem; } nav span { writing-mode: vertical-rl; }
+  .lead { font-size: 1.3rem; line-height: 1.4; margin: 0; max-width: 40rem; }
+  .belief { background: var(--c); color: #fff; padding: 2.6rem var(--side) 2.4rem; }
+  .asks { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.8rem; } .belief h2 { font-size: clamp(2.9rem, 6vw, 5.4rem); margin-bottom: 0.35em; } .says { font-size: 1.2rem; line-height: 1.5; max-width: 34rem; margin: 0; }
+  .ground { position: relative; padding: 2rem calc(var(--side) + 3.6rem) 2.6rem var(--side); } .ground i { position: absolute; top: -1px; right: var(--side); width: 2.6rem; height: 5.4rem; background: var(--c); }
+  blockquote { margin: 0 0 1.6rem; } blockquote p { font-size: 1.4rem; line-height: 1.35; font-weight: 550; letter-spacing: -0.012em; margin: 0 0 0.4rem; } cite { font-style: normal; font-weight: 600; color: var(--c); }
+  .hear { margin: 0; } .hear a { font-weight: 650; color: var(--ink); } .hear span { display: block; color: var(--quiet); }
+  .last { background: var(--paper); padding: 3rem var(--side); } .last p { max-width: 36rem; } .last p:last-child { margin: 1.4rem 0 0; }
+  @media (min-width: 60rem) {
+    .top { position: relative; padding: 4.5rem calc(var(--side) + 32rem) 4.5rem var(--side); min-height: 24rem; } nav { position: absolute; top: 0; right: var(--side); gap: 1.6rem; margin: 0; } nav a { width: 4.2rem; font-size: 1.35rem; height: 17rem; } nav a:nth-child(even) { height: 14rem; } .lead { font-size: 1.5rem; }
+    .one { display: grid; grid-template-columns: 1.2fr 1fr; } .belief { padding-block: 4.5rem; } .ground { padding: 4.5rem calc(var(--side) + 6rem) 4rem 4rem; align-self: center; } .one { position: relative; } .ground { position: static; } .ground i { top: 0; width: 4.2rem; height: 9rem; } blockquote p { font-size: 1.65rem; }
+    .one + .one .ground { border-top: 0; } .last { padding-block: 5rem; }
+  }
+</style>

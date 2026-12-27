@@ -1,0 +1,98 @@
+---
+// The first page: the pulpit Bible with its five ribbons, Sunday, and then the five, each with where it is seen in the church's life.
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import { clock, lines } from '../../kit/church.mjs';
+import { sermons } from '../../kit/sermons.mjs';
+import { elders, staff, school, worship } from '../facts.js';
+import { five } from '../five.js';
+const all = sermons(), latest = all[0];
+const preached = (f) => all.find((s) => s.id === f.sermon);
+---
+<Page>
+  <section class="open">
+    <Photo src="pulpit-bible.webp" alt="The open Bible on the reading desk of the pulpit" sizes="(min-width: 60rem) 100vw, 220vw" first />
+    <nav class="ribbons" aria-label="What we believe">{five.map((f) => <a class="tail" href={`#${f.id}`} style={`background: var(--r-${f.id})`}><span>{f.ribbon}</span></a>)}</nav>
+    <div class="say"><h1>The word of our God stands forever</h1><p>Isaiah 40:8</p></div>
+  </section>
+
+  <section class="sunday">
+    <p class="lead">Faith Alone is a Presbyterian church. We are sinners saved by grace, and we meet every Lord’s Day to worship the God who saved us.</p>
+    <div>
+      <dl><div><dt>{clock(school.time)}</dt><dd>Sunday school</dd></div><div><dt>{clock(worship.time)}</dt><dd>Worship, and the Lord’s Supper</dd></div></dl>
+      <p>{lines().join(', ')}</p>
+      <a class="go" href="/sundays/">Plan a visit</a>
+    </div>
+  </section>
+
+  <div class="five">
+    <div class="intro"><h2>What we believe, and how we live</h2><p>Five short phrases have told the good news for five hundred years. Each one shapes what we do together.</p></div>
+    {five.map((f) => (
+      <section id={f.id} style={`--c: var(--r-${f.id})`}>
+        <div class="belief">
+          <p class="asks">{f.asks}</p>
+          <h2>{f.name}</h2>
+          <p class="says">{f.says}</p>
+          {preached(f) && <p><a href={preached(f).href}>Hear the sermon<span class="hide">: {preached(f).title}</span></a></p>}
+        </div>
+        <div class="seen">
+          <div class="pic"><i class="tail" aria-hidden="true"></i><Photo src={f.photo} alt={f.alt} sizes="(min-width: 60rem) 60vw, 150vw" style={`--at: ${f.at}`} /></div>
+          <div class="life"><h3>{f.seen}</h3><ul>{f.links.map(([name, when, href]) => <li><a href={href}>{name}</a><span>{when}</span></li>)}</ul></div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  {latest && <section class="latest">
+    <div><h2>The latest sermon</h2></div>
+    <div><h3><a href={latest.href}>{latest.title}</a></h3><p>{[latest.passage, latest.speaker, latest.dateText].filter(Boolean).join(' · ')}</p><p><a class="go" href={latest.href}>{latest.action}</a> <a class="all" href="/sermons/">All sermons</a></p></div>
+  </section>}
+
+  <section class="people">
+    <h2>Elders and staff</h2>
+    <ul>{[...elders, ...staff].map((p) => <li><Photo src={p.photo} alt="" sizes="(min-width: 60rem) 30rem, 50vw" style={`--at: ${p.at}`} /><div><h3>{p.name}</h3><p>{p.role}</p></div></li>)}</ul>
+    <p class="more"><a href="/leaders/">What each of them does</a></p>
+  </section>
+</Page>
+<style>
+  .open { position: relative; overflow: hidden; background: var(--leather); color: #fff; }
+  .open :global(img) { display: block; width: 100%; height: 31rem; object-fit: cover; object-position: 62% 100%; }
+  .ribbons { position: absolute; top: 0; left: var(--side); right: var(--side); display: flex; justify-content: space-between; align-items: flex-start; }
+  .ribbons a { display: flex; justify-content: center; width: 3.1rem; padding: 0.9rem 0 2rem; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.12rem; line-height: 1; box-shadow: inset 0.35rem 0 0.4rem -0.3rem rgb(255 255 255 / 0.35), inset -0.35rem 0 0.4rem -0.3rem rgb(0 0 0 / 0.35); }
+  .ribbons span { writing-mode: vertical-rl; }
+  .ribbons a:nth-child(1) { height: 11.5rem; } .ribbons a:nth-child(2) { height: 9.4rem; } .ribbons a:nth-child(3) { height: 12.4rem; } .ribbons a:nth-child(4) { height: 10.2rem; } .ribbons a:nth-child(5) { height: 8.8rem; }
+  .ribbons a:hover { padding-top: 1.4rem; }
+  .say { padding: 1.6rem var(--side) 2rem; } .say h1 { margin-bottom: 0.3em; } .say p { margin: 0; font-weight: 600; color: #e6dcd8; }
+  .sunday { padding: 3rem var(--side); display: grid; gap: 1.5rem; }
+  .lead { font-size: 1.45rem; line-height: 1.35; font-weight: 550; letter-spacing: -0.012em; margin: 0; }
+  dl { margin: 0 0 1rem; } dl div { display: grid; grid-template-columns: 6rem 1fr; align-items: baseline; border-top: 2px solid var(--ink); padding: 0.7rem 0; }
+  dt { font-weight: 780; font-size: 1.6rem; letter-spacing: -0.03em; } dd { margin: 0; font-weight: 600; }
+  .intro { padding: 1rem var(--side) 2.2rem; } .intro p { font-size: 1.15rem; max-width: 34rem; margin: 0; }
+  .five section { scroll-margin-top: 0; }
+  .belief { background: var(--c); color: #fff; padding: 2.6rem var(--side) 2.2rem; } .belief a { color: #fff; font-weight: 650; }
+  .asks { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.8rem; } .belief h2 { font-size: clamp(2.9rem, 6vw, 5.4rem); margin-bottom: 0.35em; } .says { font-size: 1.2rem; line-height: 1.5; max-width: 34rem; } .belief p:last-child { margin: 0; }
+  .pic { position: relative; } .pic :global(img) { display: block; width: 100%; aspect-ratio: 5 / 4; height: auto; object-fit: cover; object-position: var(--at) 50%; }
+  .pic i { position: absolute; z-index: 1; top: -1px; right: var(--side); width: 2.6rem; height: 4.6rem; background: var(--c); }
+  .life { padding: 1.8rem var(--side) 3rem; } .life h3 { font-size: 1.6rem; color: var(--c); }
+  .life ul, .people ul { list-style: none; margin: 0; padding: 0; } .life li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.75rem 0; border-top: 1px solid var(--line); } .life li a { color: var(--ink); font-weight: 650; } .life li span { color: var(--quiet); }
+  .hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .latest { background: var(--paper); padding: 3rem var(--side); } .latest h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); } .latest h3 { font-size: clamp(2.2rem, 5vw, 4rem); letter-spacing: -0.03em; line-height: 1.03; } .latest h3 a { color: inherit; text-decoration: none; } .latest h3 a:hover { text-decoration: underline; }
+  .all { margin-left: 1rem; font-weight: 600; }
+  .people { padding: 3rem var(--side) 3.5rem; }
+  .people li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.1rem; align-items: center; border-top: 1px solid var(--line); padding: 0.8rem 0; } .people li h3, .people li p { margin: 0; } .people li p { color: var(--quiet); }
+  .people :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: var(--at) 30%; }
+  .more { margin: 1.5rem 0 0; font-weight: 600; }
+  @media (min-width: 60rem) {
+    .open :global(img) { height: min(44rem, 82vh); object-position: 50% 78%; }
+    .open { background: none; } .say { position: absolute; left: 0; bottom: 0; width: 50%; background: var(--leather); padding: 2.5rem 3rem 2.5rem var(--side); } .say h1 { font-size: clamp(3rem, 4.6vw, 5rem); }
+    .ribbons { left: auto; gap: 1.6rem; } .ribbons a { width: 4.2rem; font-size: 1.35rem; } 
+    .ribbons a:nth-child(1) { height: 17rem; } .ribbons a:nth-child(2) { height: 13rem; } .ribbons a:nth-child(3) { height: 18.5rem; } .ribbons a:nth-child(4) { height: 14.5rem; } .ribbons a:nth-child(5) { height: 12rem; }
+    .sunday { grid-template-columns: 1.3fr 1fr; gap: 6rem; padding-block: 5rem; } .lead { font-size: 2rem; }
+    .intro { padding-block: 2rem 4rem; display: grid; grid-template-columns: 1.3fr 1fr; gap: 6rem; align-items: end; } .intro h2 { margin: 0; }
+    .five section { display: grid; grid-template-columns: 1fr 1.2fr; } .five section:nth-of-type(even) { grid-template-columns: 1.2fr 1fr; } .five section:nth-of-type(even) .belief { order: 2; }
+    .belief { padding-block: 4rem; } .pic i { right: auto; left: 3rem; } .five section:nth-of-type(even) .pic i { left: auto; right: 3rem; width: 4.2rem; } .pic i { width: 4.2rem; height: 9rem; } .pic :global(img) { aspect-ratio: 16 / 9; }
+    .life { padding: 2rem 3rem 3rem; }
+    .latest { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; padding-block: 5rem; }
+    .people { padding-block: 5rem; } .people ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2.5rem; }
+  }
+</style>

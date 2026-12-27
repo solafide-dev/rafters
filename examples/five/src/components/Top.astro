@@ -1,0 +1,18 @@
+---
+// The top of an inner page: its name and a verse, with one ribbon hanging beside them.
+//   <Top ribbon="glory" title="Church life" ref="Hebrews 10:24">the verse</Top>
+const { ribbon = 'scripture', title, ref } = Astro.props;
+---
+<section class="top">
+  <i class="tail" aria-hidden="true" style={`background: var(--r-${ribbon})`}></i>
+  <h1>{title}</h1>
+  <p class="lead"><slot />{ref && <cite>{ref}</cite>}</p>
+</section>
+<style>
+  .top { position: relative; padding: 2.4rem calc(var(--side) + 4.2rem) 2.6rem var(--side); min-height: 13rem; }
+  i { position: absolute; top: 0; right: var(--side); width: 3.1rem; height: 11rem; }
+  h1 { margin-bottom: 0.35em; } .lead { font-size: 1.3rem; line-height: 1.4; margin: 0; max-width: 36rem; }
+  cite { display: block; margin-top: 0.4rem; font-style: normal; font-weight: 600; color: var(--quiet); font-size: 1.05rem; }
+  @media (max-width: 23rem) { .top { padding-right: calc(var(--side) + 2.8rem); } i { width: 2.3rem; } h1 { font-size: 2.35rem; } }
+  @media (min-width: 60rem) { .top { padding-block: 4.5rem; padding-right: calc(var(--side) + 12rem); min-height: 22rem; } i { width: 4.2rem; height: 18.5rem; } .lead { font-size: 1.6rem; max-width: 44rem; } }
+</style>

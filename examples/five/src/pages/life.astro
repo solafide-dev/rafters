@@ -1,0 +1,47 @@
+---
+// The church's life, sorted by the five: what each belief leads the church to do. Which thing is where: `things` in src/five.js.
+import Page from '../layouts/Page.astro';
+import Top from '../components/Top.astro';
+import Photo from '../../kit/Photo.astro';
+import { clock } from '../../kit/church.mjs';
+import { hasSermons } from '../../kit/sermons.mjs';
+import { life, outreach, said, week, worship } from '../facts.js';
+import { five } from '../five.js';
+const all = [...life, ...outreach];
+const thingsOf = (f) => f.things.map((id) => all.find((l) => l.id === id)).filter(Boolean);
+---
+<Page title="Church life" description="The week at Faith Alone Church, a test church: small groups, prayer, children, youth, choir, meals, a food pantry and missionaries.">
+  <Top ribbon="glory" title="Church life" ref="Hebrews 10:24">And let us consider how to spur one another on to love and good deeds.</Top>
+  <section class="week">
+    <h2>The week</h2>
+    <ul>{week.map((w) => <li><b>{w.day}</b><a href={w.href}>{w.name}</a><span>{w.clock}</span></li>)}</ul>
+  </section>
+  {five.map((f) => (
+    <section class="part" style={`--c: var(--r-${f.id})`}>
+      <h2><span>{f.name}</span> {f.seen}</h2>
+      <div class="things">
+        {f.id === 'christ' && <article><div class="pic"><Photo src={f.photo} alt={f.alt} sizes="(min-width: 60rem) 50vw, 150vw" style={`--at: ${f.at}`} /></div><h3>Preaching</h3><p class="when">Sundays, {clock(worship.time)}</p><p>Every Lord’s Day a passage of the Bible is read, explained and applied.{hasSermons() && <> <a href="/sermons/">Hear the sermons</a></>}</p></article>}
+        {thingsOf(f).map((l) => (
+        <article id={l.id}>
+          {l.photo && <div class="pic"><Photo src={l.photo} alt={l.alt} sizes={thingsOf(f).length > 1 ? '(min-width: 60rem) 50vw, 150vw' : '(min-width: 60rem) 80vw, 150vw'} style={`--at: ${l.at}`} /></div>}
+          <h3>{l.name}</h3><p class="when">{said(l)}</p><p>{l.says}</p>
+        </article>))}</div>
+    </section>))}
+  <p class="sample">All of it is open to members and visitors alike. The days, the times and the events are samples.</p>
+</Page>
+<style>
+  .week { padding: 0 var(--side) 3rem; } .week h2 { font-size: 1.6rem; }
+  ul { list-style: none; margin: 0; padding: 0; } .week li { display: grid; grid-template-columns: 7rem 1fr auto; gap: 0 0.6rem; border-top: 1px solid var(--line); padding: 0.7rem 0; } .week li a { color: var(--ink); font-weight: 600; } .week li span { color: var(--quiet); } .week b { font-weight: 650; }
+  .part > h2 { background: var(--c); color: #fff; margin: 0; padding: 1.7rem var(--side) 1.8rem; font-size: clamp(2rem, 4.4vw, 3.6rem); } .part > h2 span { display: block; font-size: 1.12rem; font-weight: 600; letter-spacing: 0; margin-bottom: 0.7rem; }
+  .things { display: grid; gap: 0; padding-bottom: 1.2rem; } article { padding: 0 var(--side) 2rem; }
+  .pic { margin: 0 calc(-1 * var(--side)) 1.3rem; } .pic :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: var(--at) 60%; }
+  article:not(:has(.pic)) { padding-top: 1.8rem; }
+  h3 { font-size: 1.7rem; margin: 0; letter-spacing: -0.025em; } .when { color: var(--c); font-weight: 650; margin: 0 0 0.4rem; } article p:last-child { margin: 0; max-width: 36rem; }
+  .sample { margin: 0; padding: 1.5rem var(--side) 2.5rem; color: var(--quiet); border-top: 1px solid var(--line); }
+  @media (max-width: 23rem) { .week li { grid-template-columns: 6.2rem 1fr auto; font-size: 0.98rem; } }
+  @media (min-width: 60rem) {
+    .week { display: grid; grid-template-columns: 1fr 1.3fr; gap: 6rem; padding-bottom: 5rem; } .week h2 { font-size: 2.4rem; }
+    .part { display: grid; grid-template-columns: 1fr 2.6fr; } .part > h2 { padding-block: 3rem; font-size: clamp(2.2rem, 3.1vw, 3rem); } .things { grid-template-columns: 1fr 1fr; padding: 0; } article { padding: 0 2rem 3rem; } .pic { margin: 0 -2rem 1.5rem; } .pic :global(img) { aspect-ratio: 3 / 2; }
+    article:only-child { grid-column: 1 / -1; } article:only-child .pic :global(img) { aspect-ratio: 21 / 9; } article:not(:has(.pic)) { padding: 3rem 2rem; }
+  }
+</style>
