@@ -63,6 +63,7 @@ const FINE = {
   'only-four-lines': `<p style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;width:200px">${two} ${two}</p>`,
   'behind-the-words': '<div style="position:relative"><span aria-hidden="true" style="position:absolute;font-size:60px;color:#eee;z-index:-1">1517</span><p>Words upon a large pale number</p></div>',
   'for-readers-aloud': '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Only read aloud</span><a href="/" style="position:absolute;left:-9999px">Skip</a><p>.</p>',
+  'skip-link-that-waits': '<div style="position:relative;height:110px"><a href="/" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);color:#888">Skip to the content</a><p style="position:absolute;left:0;top:0;margin:0;font-size:30px;line-height:1.2;color:#888">Large words where it waits<br>and more of them below<br>and a third line</p></div>',
   'label-over-picture': '<div style="position:relative;width:200px"><img src="/dark.jpg" alt="" style="width:200px;display:block"><b style="position:absolute;left:10px;bottom:10px;background:#fff">On the picture</b></div>',
   'one-over-one-hidden': '<div style="position:relative;height:40px"><p style="position:absolute;margin:0">Under it, not seen</p><p style="position:absolute;margin:0;background:#fff;width:200px;height:30px">Over it</p></div>',
   'words-on-dark-picture': '<div style="background:url(/dark.jpg);padding:20px;color:#fff;text-shadow:0 1px 2px #000">White on a dark picture</div>',
@@ -106,6 +107,11 @@ ok('a menu that does not open: found', said.some(([w, , what]) => w === '/' && /
 for (const what of ['no <title>', 'no description', 'no lang', 'viewport']) ok(`${what}: found`, about('bare').some(([, , w]) => w.includes(what)));
 { const all = whole.flatMap((f) => (Array.isArray(f.on) ? f.on : Object.keys(f.on)).map((w) => [w.split(' ')[0], f.what])), on = (n) => all.filter(([w]) => w === `/${n}/`).map(([, what]) => what);
   ok('a page that only sends on: let alone', !on('sends-on').length, on('sends-on').join(' | ')); ok('a page that sends on to nowhere: found, and only that', on('sends-nowhere').length === 1 && on('sends-nowhere')[0].includes('/not-there/'), on('sends-nowhere').join(' | ')); }
+// What it takes, said without a look; and what it does not know, refused without one.
+{ const ask = (...a) => spawnSync(process.execPath, ['kit/look.mjs', ...a], { cwd: at, encoding: 'utf8', env: { ...process.env, PLAYWRIGHT_DIR: '' } }), looked = () => fs.statSync(path.join(at, 'look/report.json')).mtimeMs, before = looked();
+  for (const a of ['--help', '-h']) { const r = ask(a); ok(`${a} says what it takes`, r.status === 0 && ['--no-build', '--no-pictures', '/visit/'].every((x) => r.stdout.includes(x)), r.stdout + r.stderr); }
+  for (const a of [['--no-picture'], ['--no-build', '--fast'], ['visit/']]) { const r = ask(...a); ok(`${a.join(' ')} is refused, by name`, r.status === 1 && r.stderr.includes(`Not known here: ${a.at(-1)}.`), r.stdout + r.stderr); }
+  ok('neither looked at anything', looked() === before); }
 console.log(`the report: ${Object.keys(FAULTS).length + 6} faults and ${Object.keys(FINE).length + 1} things that are none, ${bad} wrong`);
 console.log(`The pages are in ${at}`);
 process.exit(bad ? 1 : 0);
